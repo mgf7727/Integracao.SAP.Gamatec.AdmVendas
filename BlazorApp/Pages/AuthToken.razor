@@ -1,0 +1,103 @@
+﻿@page "/"
+
+@using BlazorAppConsumoAPI.Data
+@inject AuthTokenService AuthTokenService
+@inject TAB_010_ConsultaEmpresaService TAB_010_ConsultaEmpresaService
+
+<h1>Auth Token</h1>
+
+<p>This component demonstrates fetching data from a service.</p>
+
+
+<div class="container">
+    <h1>Log in to JWT Authentication!</h1>
+    <div class="form-group">
+        <label for="User">User</label>
+        <input type="text" name="user" placeholder="User" class="form-control" @bind="User" />
+    </div>
+    <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" name="password" placeholder="Password" class="form-control" @bind="Password" />
+    </div>
+    <p>Current count: @($"{User} and {Password}")</p>
+    <p>Token: @res</p>
+    <p>Payload: @res2</p>
+
+
+    @if (MODEL_TAB_010_ConsultaEmpresas == null)
+    {
+        <p><em>Carregando...</em></p>
+    }
+    else
+    {
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Empresa</th>
+                    <th>Descrição</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var MODEL_TAB_010_ConsultaEmpresa in MODEL_TAB_010_ConsultaEmpresas)
+                {
+                    <tr>
+                        <td>@MODEL_TAB_010_ConsultaEmpresa.BURKS</td>
+                        <td>@MODEL_TAB_010_ConsultaEmpresa.BUTXT</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+
+
+
+
+    <button @onclick="SubmitForm">Submit</button>
+</div>
+
+
+@functions
+{
+    TokenViewModel tokenViewModel;
+
+
+    public string User { get; set; } = "";
+    public string Password { get; set; } = "";
+    public string Token { get; set; } = "";
+    public string res { get; set; } = "";
+    public string res2 { get; set; } = "";
+    public List<MODEL_TAB_010_ConsultaEmpresa> MODEL_TAB_010_ConsultaEmpresas { get; set; }
+
+
+    private async Task SubmitForm()
+    {
+        //var vm = new TokenViewModel
+        //{
+        //    userName = User,
+        //    password = Password
+        //};
+
+        AuthTokenViewModel _token = await AuthTokenService.GetToken(new TokenViewModel { userName = User, password = Password });
+
+        res = _token.token;
+
+      //  MODEL_TAB_010_ConsultaEmpresas = await TAB_010_ConsultaEmpresaService.GetTAB_010_ConsultaEmpresa(_token.token, new MODEL_TAB_010_ConsultaEmpresa { BURKS = "", BUTXT = "" });
+
+        //   MODEL_TAB_010_ConsultaEmpresas = X1;
+        res2 = "";
+
+        //  res2 = $"{X1.BURKS} - {X1.BUTXT}";
+
+        //await load();
+    }
+
+    //protected override async Task OnInitializedAsync()
+    //{
+    //    await load();
+    //}
+    //protected async Task load()
+    //{
+    //    await AuthTokenService.GetTokenAsync(vm);
+    //}
+}
+
