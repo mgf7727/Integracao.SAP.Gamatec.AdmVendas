@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 namespace SAP.Controllers
 {
     [Route("api/[controller]")]
-    [ApiController]
+    [ApiController] 
     [Authorize(Roles = "Administrator")]
     public class ZSY_000_LogApisController : ControllerBase
     {
