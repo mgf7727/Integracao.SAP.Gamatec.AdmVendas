@@ -14,7 +14,7 @@ using SAP.Model;
 
 namespace SAP.Controllers
 {
-    [Route("api/[controller]")]
+    [Route("api/[controller]")] 
     [ApiController]
     [Authorize(Roles = "Administrator,System")]
     public class RFC_510_ClienteController : ControllerBase
