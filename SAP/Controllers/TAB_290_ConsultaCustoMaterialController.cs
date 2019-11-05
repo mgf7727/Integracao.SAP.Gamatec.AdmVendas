@@ -29,7 +29,6 @@ namespace SAP.Controllers
         /// * CSMOD         - Custo Mao de Obra
         /// * CSGGFF        - Gastos Gerais Fabr.Fixo
         /// </remarks>
-        /// <param name="I_TATYP">Caterogia Imposto</param>
         /// <returns>A string status</returns>
         /// <response code="200">Success</response>
         /// <response code="400">Data not valid</response>

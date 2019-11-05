@@ -22,7 +22,6 @@ namespace SAP.Controllers
         /// * TXT30     - Significado 
         /// 
         /// </remarks>
-        /// <param name="I_TATYP">Caterogia Imposto</param>
         /// <returns>A string status</returns>
         /// <response code="200">Success</response>
         /// <response code="400">Data not valid</response>

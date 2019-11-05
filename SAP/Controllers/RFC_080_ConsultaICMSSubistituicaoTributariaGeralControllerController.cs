@@ -39,7 +39,6 @@ namespace SAP.Controllers
         /// * FCP_BASERED2     - Base Red. 2 for FCP
         ///        
         /// </remarks>
-        /// <param name="I_TATYP">Caterogia Imposto</param>
         /// <returns>A string status</returns>
         /// <response code="200">Success</response>
         /// <response code="400">Data not valid</response>

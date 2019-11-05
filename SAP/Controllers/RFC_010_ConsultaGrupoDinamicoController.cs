@@ -30,7 +30,6 @@ namespace SAP.Controllers
         /// * ACTIVCO                   - COFINS
         /// * ACTIVWT                   - IMPOSTO_RETIDO      
         /// </remarks>
-        /// <param name="I_TATYP">Caterogia Imposto</param>
         /// <returns>A string status</returns>
         /// <response code="200">Success</response>
         /// <response code="400">Data not valid</response>

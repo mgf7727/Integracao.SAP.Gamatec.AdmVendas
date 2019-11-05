@@ -31,7 +31,7 @@ namespace SAP.SAPERPConnect.RFCs
                     RFCFunction func = _con.CreateFunction("ZSDFV_RFC_PUT_CLIENTE");
 
                     #region HEADER
-                    bool m;
+                    // bool m;
                     // Fill header structure
                     RFCStructure RFCHeader = func.Exports["I_ZSDFV_CLIENTE"].ToStructure();
 

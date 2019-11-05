@@ -234,9 +234,7 @@ namespace SAP.Controllers
         ///           "GBDAT": "00.00.0000",
         ///           "NAME1": "",
         ///           "TELF1": "21 3338 7020-...",
-        ///           "EMAIL_CONTATO": "nfe.realengo@chatuba.com.br",
-        ///           "CTLPC": "030",
-        ///           "CRBLB": ""
+        ///           "EMAIL_CONTATO": "nfe.realengo@chatuba.com.br"
         ///         }
         ///       ]
         ///     }
@@ -421,9 +419,7 @@ namespace SAP.Controllers
         ///           "GBDAT": "00.00.0000",
         ///           "NAME1": "",
         ///           "TELF1": "21 3338 7020-...",
-        ///           "EMAIL_CONTATO": "nfe.realengo@chatuba.com.br",
-        ///           "CTLPC": "030",
-        ///           "CRBLB": ""
+        ///           "EMAIL_CONTATO": "nfe.realengo@chatuba.com.br"
         ///         }
         ///       ]
         ///     }

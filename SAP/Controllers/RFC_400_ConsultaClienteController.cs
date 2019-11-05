@@ -71,7 +71,6 @@ namespace SAP.Controllers
         ///     }         
         /// </remarks>
         /// <param name="I_BUKRS">Código da empresa</param> 
-        /// <param name="I_KUNNR">Código do Cliente</param>
         /// 
         /// <returns>A string status</returns>
         /// <response code="200">Success</response>

@@ -1,7 +1,5 @@
 ﻿using ERPConnect;
 using ERPConnect.Utils;
-using Microsoft.Extensions.Configuration;
-using SAP.Controllers;
 using SAP.Model;
 using System.Collections.Generic;
 using System.Data;
@@ -10,29 +8,26 @@ namespace SAP.SAPERPConnect.Tables
 {
     public class SAPReadTableGeneral
     {
-        /// <summary>
-        /// LE TABELA DIRETO DO SAP
-        ///     Ex.:
-        ///         //Nome da tabela
-        ///           TableName = "MARA";
-        ///         
-        ///         //Fields
-        ///           List<string> Fields = new List<string>();
-        ///           Fields.Add("MATNR");
-        ///           Fields.Add("GEWEI");
-        ///        
-        ///         //Filters
-        ///          List<string> Filters = new List<string>();
-        ///           Filters.Add("MATNR LIKE '%310042445%'");
-        ///           Filters.Add("AND GEWEI = 'KG'");
-        ///        
-        ///         var returnAPI = SAP.SAPERPConnect.Tables.SAPReadTableGeneral.Get_Table_General("MARA", Fields, Filters );
-        ///         
-        /// </summary>
-        /// <param name="TableName"></param>
-        /// <param name="Fields">List<fields></param>
-        /// <param name="Filters">List<filters></param>
-        /// <returns></returns>
+        // LE TABELA DIRETO DO SAP
+        //     Ex.:
+        //         //Nome da tabela
+        //           TableName = "MARA";
+        //         
+        //         //Fields
+        //           List<string> Fields = new List<string>();
+        //           Fields.Add("MATNR");
+        //           Fields.Add("GEWEI");
+        //        
+        //         //Filters
+        //          List<string> Filters = new List<string>();
+        //           Filters.Add("MATNR LIKE '%310042445%'");
+        //           Filters.Add("AND GEWEI = 'KG'");
+        //        
+        //         var returnAPI = SAP.SAPERPConnect.Tables.SAPReadTableGeneral.Get_Table_General("MARA", Fields, Filters );       
+        // <param name="TableName"></param>
+        // <param name="Fields">List<fields></param>
+        // <param name="Filters">List<filters></param>
+        // <returns></returns> 
         public static OBJReturn Get_Table_General(string TableName, List<string> Fields, List<string> Filters)
         {
             using (R3Connection _con = new R3Connection(vg.IP, vg.SN, vg.User, vg.Password, vg.Language, vg.Client))

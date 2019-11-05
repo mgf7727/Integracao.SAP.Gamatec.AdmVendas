@@ -26,7 +26,6 @@ namespace SAP.Controllers
         /// * TAXJURCODE    - Cód.domicílio fiscal
         /// * LINE_INDEX    - Entrada em tabela
         /// </remarks>
-        /// <param name="I_TATYP">Caterogia Imposto</param>
         /// <returns>A string status</returns>
         /// <response code="200">Success</response>
         /// <response code="400">Data not valid</response>

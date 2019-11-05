@@ -31,7 +31,6 @@ namespace SAP.Controllers
         /// * PERCENTUAL    - Montante ou porcentagem da condição
         ///     
         /// </remarks>
-        /// <param name="I_TATYP">Caterogia Imposto</param>
         /// <returns>A string status</returns>
         /// <response code="200">Success</response>
         /// <response code="400">Data not valid</response>
