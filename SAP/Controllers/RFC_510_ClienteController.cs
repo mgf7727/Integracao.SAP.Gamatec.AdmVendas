@@ -2,8 +2,10 @@
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
+using System.Net.Http;
 using System.Net.Mime;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
@@ -11,15 +13,16 @@ using Microsoft.AspNetCore.Mvc;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using SAP.Model;
+using static SAP.Helpers.ConvertStringToJson;
 
 namespace SAP.Controllers
 {
-    [Route("api/[controller]")] 
+    [Route("api/[controller]")]
     [ApiController]
     [Authorize(Roles = "Administrator,System")]
     public class RFC_510_ClienteController : ControllerBase
     {
-        #region GET -- ZSDFV_RFC_GET_CLIENTE --> LÊ PEDIDO DO SAP
+        #region GET -- ZSDFV_RFC_GET_CLIENTE --> LÊ CLIENTE DO SAP
         /// <summary>
         /// *** CONSULTA CLIENTE EXISTENTE NO SAP ***
         /// </summary>
@@ -147,7 +150,7 @@ namespace SAP.Controllers
         }
         #endregion
 
-        #region POST -- ZSDFV_RFC_UPD_CLIENTE --> MODIFICA PEDIDO NO SAP
+        #region POST -- ZSDFV_RFC_UPD_CLIENTE --> MODIFICA CLIENTE NO SAP
         /// <summary>
         /// *** MODIFICAR CLIENTE NO SAP ***
         /// </summary>
@@ -159,17 +162,18 @@ namespace SAP.Controllers
         ///       
         /// Campos para entrada(CABEÇALHO) - I_ZSDFV_CLIENTE
         /// 
-        /// * KUNNR         - Código do Cliente
-        /// * VKORG         - Organização de Vendas
-        /// * VTWEG         - Código do Canal de Distribuição
-        /// * SPART         - Código do Setor de Atividade
-        /// * BZIRK         - Região de Venda
-        /// * VKBUR         - Escritório de Vendas
-        /// * VKGRP         - Código do Representante
-        /// * KDGRP         - Código do Grupo do Cliente
-        /// * VERSG         - Grupo Estatístico do Cliente
-        /// * ORT01         - Nome da Cidade do Cliente
-        /// * MC_STREET     - Endereço Principal do Cliente
+        /// * KUNNR         - [CHAVE] Código do Cliente        
+        /// * VKORG         - [CHAVE] Organização de Vendas
+        /// * VTWEG         - [CHAVE] Código do Canal de Distribuição
+        /// * SPART         - [CHAVE] Código do Setor de Atividade	
+        /// * BZIRK         - ** Região de Venda
+        /// * VKBUR         - ** Escritório de Vendas
+        /// * VKGRP         - ** Código do Representante
+        /// * KDGRP         - ** Código do Grupo do Cliente
+        /// * VERSG         - ** Grupo Estatístico do Cliente
+        /// * ORT01         - ** Nome da Cidade do Cliente
+        /// * MC_STREET     - ** Endereço Principal do Cliente
+        /// * STCD3         - IE/RG do Cliente
         /// * TELF1         - Telefone do Cliente
         /// * EMAIL_CONTATO - Endereço de e-mail
         /// * NOME          - Nome do Cliente
@@ -181,60 +185,49 @@ namespace SAP.Controllers
         /// * HOUSE_NUM1    - Número do Endereço do Cliente
         /// * VWERK         - Código do Centro de Distribuição
         /// * TELFX         - Número do Telefone Celular
-        /// * SMTP_SRCH     - E-mail Comercial do Cliente
+        /// * EMAIL_NOTA    - E-mail Comercial do Cliente
         /// * COUNTRY       - País
         /// * TRANSPZONE    - Zona de Transporte
         /// * GBDAT	        - Data de Nascimento
         /// * NAME1	        - Nome 1
         /// 
+        /// LEGENDA: 
+        ///  * [CHAVE] - É um campo obrigatório e não pode é modificavel
+        ///  * **       - É um campo obrigatório e pode ser modificado por um novo valor
+        /// 
         ///  Exemplo:     POST / Body
-        ///
         ///    
         ///     {
         ///       "I_ZSDFV_CLIENTE": [
         ///         {
-        ///           "KUNNR": "0000034212",
-        ///           "CNPJ": "29911559000821",
-        ///           "CPF": "",
-        ///           "STCD3": "76071675",
-        ///           "NOME": "FORNECEDORA CHATUBA DE NILOPOLIS LT",
-        ///           "SORTL": "CHATUBA",
-        ///           "ORT01": "RIO DE JANEIRO",
-        ///           "REGIO": "RJ",
-        ///           "TAXJURCODE": "RJ23304557",
-        ///           "PSTLZ": "21710-231",
-        ///           "ORT02": "REALENGO",
-        ///           "HOUSE_NUM1": "1301",
-        ///           "MC_STREET": "AV SANTA CRUZ",
-        ///           "BUKRS": "BM20",
-        ///           "VKORG": "RELE",
-        ///           "VTWEG": "01",
-        ///           "SPART": "01",
-        ///           "VWERK": "ET36",
-        ///           "VKGRP": "265",
-        ///           "VKBUR": "RJFE",
-        ///           "XSUBT": "01",
-        ///           "TAXKD": "1",
-        ///           "KALKS": "A",
-        ///           "KDGRP": "24",
-        ///           "VERSG": "1",
-        ///           "KONDA": "N1",
-        ///           "PLTYP": "01",
-        ///           "KTONR": "0000570853",
-        ///           "KTOKD": "ZITJ",
-        ///           "KUNN2": "0000034212",
-        ///           "TELFX": "",
-        ///           "EMAIL_NOTA": "nfe.realengo@chatuba.com.br",
-        ///           "KLIMK": 1066000.00,
-        ///           "LIMITECREDITO": 554374.52,
-        ///           "COUNTRY": "BR",
-        ///           "TRANSPZONE": "0000000000",
-        ///           "BZIRK": "20000",
-        ///           "STKZN": "",
-        ///           "GBDAT": "00.00.0000",
-        ///           "NAME1": "",
-        ///           "TELF1": "21 3338 7020-...",
-        ///           "EMAIL_CONTATO": "nfe.realengo@chatuba.com.br"
+        ///          "KUNNR": "0000034212",
+        ///          "VKORG": "RELE", 
+        ///          "VTWEG": "01",
+        ///          "SPART": "01",
+        ///          "BZIRK": "20000",
+        ///          "VKBUR": "RJFE",
+        ///          "VKGRP": "265",
+        ///          "KDGRP": "24",
+        ///          "VERSG": "1",
+        ///          "ORT01": "RIO DE JANEIRO",
+        ///          "MC_STREET": "AV SANTA CRUZ",
+        ///          "STCD3": "76071675",
+        ///          "TELF1": "21 3338 7020-...",
+        ///          "EMAIL_CONTATO": "nfe.realengo@chatuba.com.br",
+        ///          "NOME": "FORNECEDORA CHATUBA DE NILOPOLIS LT",
+        ///          "SORTL": "CHATUBA",
+        ///          "REGIO": "RJ",
+        ///          "TAXJURCODE": "RJ23304557",
+        ///          "PSTLZ": "21710-231",
+        ///          "ORT02": "REALENGO",
+        ///          "HOUSE_NUM1": "1301",
+        ///          "VWERK": "ET36",
+        ///          "TELFX": "",
+        ///          "EMAIL_NOTA": "nfe.realengo@chatuba.com.br",
+        ///          "COUNTRY": "BR",
+        ///          "TRANSPZONE": "0000000000",
+        ///          "GBDAT": "00.00.0000",
+        ///          "NAME1": ""
         ///         }
         ///       ]
         ///     }
@@ -288,48 +281,49 @@ namespace SAP.Controllers
 
                 if (returnAPI.Message != null)
                 {
-                    return StatusCode(returnAPI.StCode, returnAPI.Message);
+                    return StatusCode(returnAPI.StCode, StringToJson("E", returnAPI.Message));
                 }
 
                 if (returnAPI.ErrorMsg != null)
                 {
-                    return StatusCode(returnAPI.StCode, returnAPI.ErrorMsg);
+                    return StatusCode(400, ListToJson(returnAPI.ErrorMsg));
                 }
 
                 if (returnAPI.Table.Count > 0)
                 {
                     if (returnAPI.Table[0].TableName == "E_RETURN")
                     {
+
                         if (returnAPI.Table[0].Rows.Count > 0)
                         {
-                            string json2 = JsonConvert.SerializeObject(returnAPI.Table[0]);
-                            return StatusCode(400, json2);
+                            if (returnAPI.DocNumber == null)
+                            {
+                                return StatusCode(400, TableToJson(returnAPI.Table[0]));
+                            }
+                            else
+                            {
+                                return Ok(TableToJson(returnAPI.Table[0]));
+                            }
                         }
-                        else
-                        {
-                            return StatusCode(200, "Cliente modificado com sucesso.");
-                        }
+
                     }
                 }
 
-                //if (!string.IsNullOrWhiteSpace(returnAPI.Table[0].Rows[0][0].ToString()))
-                //{
-                //    return StatusCode(200, $"Número da ordem de vendas criada no SAP {returnAPI.Table[0].Rows[0][0]}");
-                //} 
-                return StatusCode(400, "Falaha!!!!" + JsonConvert.SerializeObject(returnAPI));
-
+                // return StatusCode(400, "Erro no Json passado no body como parâmetro.");
+                return StatusCode(returnAPI.StCode, StringToJson("E", "Erro no Json passado no body como parâmetro."));
             }
             catch (Exception e)
             {
-                var msg = e.Message;
-                return StatusCode(400, "Erro no Json passado no body como parâmetro.");
+                //var msg = e.Message;
+                //return StatusCode(400, "Erro no Json passado no body como parâmetro.");
+                return StatusCode(400, StringToJson("E", "Erro no Json passado no body como parâmetro."));
             }
             #endregion
 
         }
         #endregion
 
-        #region PUT -- ZSDFV_RFC_PUT_CLIENTE --> CRIA PEDIDO NO SAP
+        #region PUT -- ZSDFV_RFC_PUT_CLIENTE --> CRIA CLIENTE NO SAP
         /// <summary>
         /// *** CRIA CLIENTE NO SAP ***
         /// </summary>
@@ -337,91 +331,95 @@ namespace SAP.Controllers
         /// Detalhe da estrutura de dados
         ///       
         /// Campos para entrada(CABEÇALHO) - I_ZSDFV_CLIENTE 
-        /// 
-        /// * VKORG         - Organização de Vendas
-        /// * VTWEG         - Código do Canal de Distribuição
-        /// * SPART         - Código do Setor de Atividade
-        /// * KTOKD         - Tipo de Pessoal
-        /// * NOME          - Nome do Cliente
-        /// * SORTL         - Nome Fantasia do Cliente
-        /// * MC_STREET     - Endereço Principal do Cliente
-        /// * HOUSE_NUM1    - Número do Endereço do Cliente
-        /// * ORT01         - Nome da Cidade do Cliente
-        /// * PSTLZ         - CEP do Endereço Principal do Cliente
-        /// * ORT02         - Bairro do Endereço Principal do Cliente
-        /// * COUNTRY       - País
-        /// * REGIO         - UF do Endereço Principal do Cliente
-        /// * TAXJURCODE    - Código do Domicílio Fiscal
-        /// * TRANSPZONE    - Zona de Transporte
+        ///  
+        /// * VKORG         - [CHAVE] Organização de Vendas
+        /// * VTWEG         - [CHAVE] Código do Canal de Distribuição
+        /// * SPART         - [CHAVE] Código do Setor de Atividade	
+        /// * CNPJ          - ** CNPJ do Cliente
+        /// * CPF           - ** CPF do Cliente
+        /// * BZIRK         - ** Região de Venda
+        /// * STKZN         - ** [PF] Pessoa Física	(Obrigatório para Pessoa Física)	
+        /// * VKBUR         - ** Escritório de Vendas 
+        /// * KALKS		    - ** Esquema do cliente	 
+        /// * VKGRP         - ** Código do Representante
+        /// * KDGRP         - ** Código do Grupo do Cliente
+        /// * VERSG         - ** Grupo Estatístico do Cliente 
+        /// * KONDA         - ** CodigoGrupoPrecoCliente
+        /// * PLTYP         - ** CodigoListaPreco
+        /// * KTONR         - Código REDE
+        /// * KTOKD         - ** TipoPessoa - Grupo de Contas (Ex.: ZITJ - Pessoa Juridica, ZITF - Pessoa Física)
+        /// * KUNN2         - ** [CR] Código Recebedor Mercadoria (Obrigatório somente se inforMado codigo REDE - [KTONR]) 
+        /// * ORT01         - ** Nome da Cidade do Cliente
+        /// * MC_STREET     - ** Endereço Principal do Cliente
+        /// * STCD3         - **IE/RG do Cliente
         /// * TELF1         - Telefone do Cliente
-        /// * TELFX         - Número do Telefone Celular
-        /// * EMAIL_NOTA    - E-mail do XML do Cliente
-        /// * CNPJ          - CNPJ do Cliente
-        /// * CPF           - CPF do Cliente
-        /// * STCD3         - IE / RG do Cliente
-        /// * NAME1         - Nome Contato
-        /// * EMAIL_CONTATO - E-mail do Contato
-        /// * BZIRK         - Região de Venda
-        /// * VKBUR         - Escritório de Vendas
-        /// * VKGRP         - Código do Representante
-        /// * KDGRP         - Código do Grupo do Cliente
-        /// * KONDA         - Código do Grupo de Preços do Cliente
-        /// * KALKS         - Esquema do Cliente
-        /// * PLTYP         - Código da Lista de Preços
-        /// * VERSG         - Grupo Estatístico do Cliente
-        /// * VWERK         - Código do Centro de Distribuição
-        /// * KTONR         - Código da Rede
-        /// * STKZN         - Pessoa Física
-        /// * GBDAT         - Data de nascimento
+        /// * EMAIL_CONTATO - ** Endereço de e-mail
+        /// * NOME          - ** Nome do Cliente
+        /// * SORTL         - ** Nome Fantasia do Cliente
+        /// * REGIO         - ** UF do Endereço Principal do Cliente
+        /// * TAXJURCODE    - ** Código do Domicílio Fiscal
+        /// * PSTLZ         - ** CEP do Endereço
+        /// * ORT02         - ** Bairro do Endereço Principal do Cliente
+        /// * HOUSE_NUM1    - ** Número do Endereço do Cliente
+        /// * VWERK         - ** Código do Centro de Distribuição
+        /// TELFX         - Número do Telefone Celular
+        /// EMAIL_NOTA    - E-mail Comercial do Cliente
+        /// * COUNTRY       - ** País
+        /// * TRANSPZONE    - ** Zona de Transporte
+        /// GBDAT	        - Data de Nascimento
+        /// NAME1	        - Nome 1    
+        /// 
+        /// LEGENDA: 
+        ///  * [CHAVE] - É um campo obrigatório e não pode é modificavel
+        ///  * **       - É um campo obrigatório e pode ser modificado por um novo valor
+        ///  * [PF]    - Obrigatório para Pessoa Física
+        ///  * [CR]    - Obrigatório somente se infomrado codigo REDE - [KTONR]
+        /// 
         /// 
         ///  Exemplo:     PUT / Body
-        ///
+        ///  
         ///     {
-        ///       "I_ZSDFV_CLIENTE": [
-        ///         {
-        ///           "CNPJ": "29911559000821",
-        ///           "CPF": "",
-        ///           "STCD3": "76071675",
-        ///           "NOME": "FORNECEDORA CHATUBA DE NILOPOLIS LT",
-        ///           "SORTL": "CHATUBA",
-        ///           "ORT01": "RIO DE JANEIRO",
-        ///           "REGIO": "RJ",
-        ///           "TAXJURCODE": "RJ23304557",
-        ///           "PSTLZ": "21710-231",
-        ///           "ORT02": "REALENGO",
-        ///           "HOUSE_NUM1": "1301",
-        ///           "MC_STREET": "AV SANTA CRUZ",
-        ///           "BUKRS": "BM20",
-        ///           "VKORG": "RELE",
-        ///           "VTWEG": "01",
-        ///           "SPART": "01",
-        ///           "VWERK": "ET36",
-        ///           "VKGRP": "265",
-        ///           "VKBUR": "RJFE",
-        ///           "XSUBT": "01",
-        ///           "TAXKD": "1",
-        ///           "KALKS": "A",
-        ///           "KDGRP": "24",
-        ///           "VERSG": "1",
-        ///           "KONDA": "N1",
-        ///           "PLTYP": "01",
-        ///           "KTONR": "0000570853",
-        ///           "KTOKD": "ZITJ",
-        ///           "KUNN2": "0000034212",
-        ///           "TELFX": "",
-        ///           "EMAIL_NOTA": "nfe.realengo@chatuba.com.br",
-        ///           "KLIMK": 1066000.00,
-        ///           "LIMITECREDITO": 554374.52,
-        ///           "COUNTRY": "BR",
-        ///           "TRANSPZONE": "0000000000",
-        ///           "BZIRK": "20000",
-        ///           "STKZN": "",
-        ///           "GBDAT": "00.00.0000",
-        ///           "NAME1": "",
-        ///           "TELF1": "21 3338 7020-...",
-        ///           "EMAIL_CONTATO": "nfe.realengo@chatuba.com.br"
-        ///         }
-        ///       ]
+        ///         "I_ZSDFV_CLIENTE": 
+        ///         [
+        ///             {
+        ///                 "VKORG": "RELE", 
+        ///                 "VTWEG": "01",
+        ///                 "SPART": "01",
+        ///                 "CNPJ": "29911559000821",
+        ///                 "CPF": "",
+        ///                 "BZIRK": "20000",
+        ///                 "STKZN": "",
+        ///                 "VKBUR": "RJFE",
+        ///                 "KALKS": "A",
+        ///                 "VKGRP": "265",
+        ///                 "KDGRP": "24",
+        ///                 "VERSG": "1",
+        ///                 "KONDA": "N1",
+        ///                 "PLTYP": "01",
+        ///                 "KTONR": "0000570853",
+        ///                 "KTOKD": "ZITJ",
+        ///                 "KUNN2": "0000034212",
+        ///                 "ORT01": "RIO DE JANEIRO",
+        ///                 "MC_STREET": "AV SANTA CRUZ",
+        ///                 "STCD3": "76071675",
+        ///                 "TELF1": "21 3338 7020",
+        ///                 "EMAIL_CONTATO": "nfe.realengo@chatuba.com.br",
+        ///                 "NOME": "FORNECEDORA CHATUBA DE NILOPOLIS LT",
+        ///                 "SORTL": "CHATUBA",
+        ///                 "REGIO": "RJ",
+        ///                 "TAXJURCODE": "RJ23304557",
+        ///                 "PSTLZ": "21710-231",
+        ///                 "ORT02": "REALENGO",
+        ///                 "HOUSE_NUM1": "1301",
+        ///                 "VWERK": "ET36",
+        ///                 "TELFX": "",
+        ///                 "EMAIL_NOTA": "nfe.realengo@chatuba.com.br",
+        ///                 "COUNTRY": "BR",
+        ///                 "TRANSPZONE": "0000000000",
+        ///                 "GBDAT": "00.00.0000",
+        ///                 "NAME1": ""
+        ///             }
+        ///         ]
         ///     }
         /// </remarks>
         /// <returns>A string status</returns>
@@ -473,7 +471,7 @@ namespace SAP.Controllers
             try
             {
                 _JsonO = JObject.Parse(jsonbody.ToString());
-                returnAPI = SAP.SAPERPConnect.RFCs.ZSDFV_RFC_PUT_CLIENTE.ClientePedidoPUT(_JsonO);
+                returnAPI = SAP.SAPERPConnect.RFCs.ZSDFV_RFC_PUT_CLIENTE.ClienteClientePUT(_JsonO);
 
                 if (returnAPI == null)
                 {
@@ -482,12 +480,14 @@ namespace SAP.Controllers
 
                 if (returnAPI.Message != null)
                 {
-                    return StatusCode(returnAPI.StCode, returnAPI.Message);
+                    // return StatusCode(returnAPI.StCode, returnAPI.Message);
+                    return StatusCode(returnAPI.StCode, StringToJson("E", returnAPI.Message));
                 }
 
                 if (returnAPI.ErrorMsg != null)
                 {
-                    return StatusCode(returnAPI.StCode, returnAPI.ErrorMsg);
+                    // return StatusCode(returnAPI.StCode, returnAPI.ErrorMsg);
+                    return StatusCode(400, ListToJson(returnAPI.ErrorMsg));
                 }
 
                 //if (!string.IsNullOrWhiteSpace(returnAPI.Table[0].Rows[0][0].ToString()))
@@ -502,8 +502,9 @@ namespace SAP.Controllers
                     return Ok(cl);
                 }
 
-                string json2 = JsonConvert.SerializeObject(returnAPI.Table[1]);
-                return StatusCode(400, json2);
+                //string json2 = JsonConvert.SerializeObject(returnAPI.Table[1]);
+                //return StatusCode(400, json2);
+                return BadRequest(TableToJson(returnAPI.Table[1]));
 
             }
             catch (Exception e)
@@ -517,6 +518,7 @@ namespace SAP.Controllers
 
         }
         #endregion
+
         public class RetornoCliente
         {
             public string KUNNR { get; set; }

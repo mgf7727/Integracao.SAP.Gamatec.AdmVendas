@@ -25,6 +25,7 @@ namespace SAP.SAPERPConnect.RFCs
                 #region "BAPI PARA CONSULTA RFC NO SAP - ZSDFV_RFC_UPD_PEDIDO"
                 try
                 {
+                    //List<string> ErrorMsg = new List<string>();
                     List<string> ErrorMsg = new List<string>();
                     string I_VBELN = "";
                     //instancia a função
@@ -35,7 +36,7 @@ namespace SAP.SAPERPConnect.RFCs
                     // Fill header structure
                     RFCStructure RFCHeader = func.Exports["I_ZSDFV_PEDIDO"].ToStructure();
 
-                    var obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_PEDIDO[0]", "VBELN", 10, true, ref ErrorMsg); if (obj.Exist) { I_VBELN = obj.FieldValue;  func.Exports["I_VBELN"].ParamValue = I_VBELN; RFCHeader["VBELN"] = I_VBELN; } else { msg.StCode = 400; msg.ErrorMsg = ErrorMsg; return msg; };
+                    var obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_PEDIDO[0]", "VBELN", 10, true, ref ErrorMsg); if (obj.Exist) { I_VBELN = obj.FieldValue; func.Exports["I_VBELN"].ParamValue = I_VBELN; RFCHeader["VBELN"] = I_VBELN; } else { msg.StCode = 400; msg.ErrorMsg = ErrorMsg; return msg; };
                     obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_PEDIDO[0]", "VTWEG", 0, true, ref ErrorMsg); if (obj.Exist) { RFCHeader["VTWEG"] = obj.FieldValue; }
                     obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_PEDIDO[0]", "INCO1", 0, true, ref ErrorMsg); if (obj.Exist) { RFCHeader["INCO1"] = obj.FieldValue; }
                     obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_PEDIDO[0]", "INCO2", 0, true, ref ErrorMsg); if (obj.Exist) { RFCHeader["INCO2"] = obj.FieldValue; }
@@ -52,7 +53,7 @@ namespace SAP.SAPERPConnect.RFCs
                     obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_PEDIDO[0]", "TXT_TEXTO", 0, false, ref ErrorMsg); if (obj.Exist) { RFCHeader["TXT_TEXTO"] = obj.FieldValue; }
                     obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_PEDIDO[0]", "TXT_ID_NOTA", 0, false, ref ErrorMsg); if (obj.Exist) { RFCHeader["TXT_ID_NOTA"] = obj.FieldValue; }
                     obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_PEDIDO[0]", "TXT_CARREGAMENTO", 0, false, ref ErrorMsg); if (obj.Exist) { RFCHeader["TXT_CARREGAMENTO"] = obj.FieldValue; }
-                    obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_PEDIDO[0]", "VKORG", 0, true, ref ErrorMsg); if (obj.Exist) { RFCHeader["VKORG"] = obj.FieldValue; } 
+                    obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_PEDIDO[0]", "VKORG", 0, true, ref ErrorMsg); if (obj.Exist) { RFCHeader["VKORG"] = obj.FieldValue; }
 
 
                     //if (_Json.SelectToken("I_ZSDFV_PEDIDO[0]").SelectToken("VBELN") != null)
@@ -112,7 +113,7 @@ namespace SAP.SAPERPConnect.RFCs
                             obj = ValidaJson.DataFildValidate(_Json, $"I_ZSDFV_ITEM_DO_PEDIDO[{i}]", "LPRIO", 0, true, ref ErrorMsg); if (obj.Exist) { RFCIten["LPRIO"] = obj.FieldValue; }
                             obj = ValidaJson.DataFildValidate(_Json, $"I_ZSDFV_ITEM_DO_PEDIDO[{i}]", "ABGRU", 0, false, ref ErrorMsg); if (obj.Exist) { RFCIten["ABGRU"] = obj.FieldValue; }
                             obj = ValidaJson.DataFildValidate(_Json, $"I_ZSDFV_ITEM_DO_PEDIDO[{i}]", "LIFSP", 0, false, ref ErrorMsg); if (obj.Exist) { RFCIten["LIFSP"] = obj.FieldValue; }
-                            obj = ValidaJson.DataFildValidate(_Json, $"I_ZSDFV_ITEM_DO_PEDIDO[{i}]", "ACAO", 0, true, ref ErrorMsg); if (obj.Exist) { RFCIten["ACAO"] = obj.FieldValue; } 
+                            obj = ValidaJson.DataFildValidate(_Json, $"I_ZSDFV_ITEM_DO_PEDIDO[{i}]", "ACAO", 0, true, ref ErrorMsg); if (obj.Exist) { RFCIten["ACAO"] = obj.FieldValue; }
 
                             //if (_Json.SelectToken($"I_ZSDFV_ITEM_DO_PEDIDO[{i}]").SelectToken("VBELN") != null) { RFCIten["VBELN"] = _Json.SelectToken($"I_ZSDFV_ITEM_DO_PEDIDO[{i}]").SelectToken("VBELN").ToString().PadLeft(10, '0'); } else { ErrorMsg.Add("O preenchimento do campo VBELN no item do pedido é obrigatório."); }
                             //if (_Json.SelectToken($"I_ZSDFV_ITEM_DO_PEDIDO[{i}]").SelectToken("POSNR") != null) { RFCIten["POSNR"] = _Json.SelectToken($"I_ZSDFV_ITEM_DO_PEDIDO[{i}]").SelectToken("POSNR").ToString().PadLeft(6, '0'); } else { ErrorMsg.Add("O preenchimento do campo POSNR no item do pedido é obrigatório."); }
@@ -159,9 +160,36 @@ namespace SAP.SAPERPConnect.RFCs
 
                         dtList.Add(func.Imports["E_RETURN"].ToTable().ToADOTable());
 
-                        msg.Table = dtList;
-                        if (!string.IsNullOrWhiteSpace(msg.Message)) msg.StCode = 400; else msg.StCode = 200;
+                        List<string> erros = new List<string>();
+                        //Se houver mensagem de erro preenche o numero do documento com NULL
+                        foreach (DataRow tipoMensagem in dtList[0].Rows)
+                        {
+                            if (tipoMensagem[0].ToString() == "E")
+                            {
+                                msg.DocNumber = null;
+                                msg.Table = dtList;
+                                msg.Message = $"{tipoMensagem.ItemArray[1].ToString()}";
+                                msg.ErrorMsg = null;
+                                msg.StCode = 400;
+                                return msg;
+                            }
+                            else
+                            {
+                                erros.Add($"{tipoMensagem.ItemArray[1].ToString()}");
+                                msg.DocNumber = func.Exports[0].ToString().Trim();
+                                msg.Table = dtList;
+                                msg.Message = null;
+                                msg.StCode = 200;
+                            }
+                        }
+                        msg.ErrorMsg = erros;
                         return msg;
+
+
+
+                        //msg.Table = dtList;
+                        //if (!string.IsNullOrWhiteSpace(msg.Message)) msg.StCode = 400; else msg.StCode = 200;
+                        //return msg;
                     }
                     catch
                     {

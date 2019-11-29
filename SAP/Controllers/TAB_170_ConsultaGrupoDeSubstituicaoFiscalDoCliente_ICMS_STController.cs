@@ -72,6 +72,7 @@ namespace SAP.Controllers
 
                 //Fields
                 List<string> Fields2 = new List<string>();
+                Fields2.Add("STGRP");
                 Fields2.Add("DESCRIP");
 
                 //Filters

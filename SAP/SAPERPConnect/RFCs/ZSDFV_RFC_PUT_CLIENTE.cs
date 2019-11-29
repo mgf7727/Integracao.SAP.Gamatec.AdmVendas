@@ -11,7 +11,7 @@ namespace SAP.SAPERPConnect.RFCs
 {
     public class ZSDFV_RFC_PUT_CLIENTE
     {
-        public static OBJReturn ClientePedidoPUT(JObject _Json)
+        public static OBJReturn ClienteClientePUT(JObject _Json)
         {
             OBJReturn msg = new OBJReturn();
             if ((_Json == null) || (_Json.Count == 0)) { msg.Message = "Json enviado no payload não pode estar vazio ou nulo."; msg.Table = null; msg.StCode = 400; return msg; }
@@ -35,39 +35,39 @@ namespace SAP.SAPERPConnect.RFCs
                     // Fill header structure
                     RFCStructure RFCHeader = func.Exports["I_ZSDFV_CLIENTE"].ToStructure();
 
-                    var obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_CLIENTE[0]", "VKORG", 0, false, ref ErrorMsg); if (obj.Exist) { RFCHeader["VKORG"] = obj.FieldValue; }// else { msg.StCode = 400; msg.ErrorMsg = ErrorMsg; return msg; };
-                    obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_CLIENTE[0]", "VTWEG", 0, false, ref ErrorMsg); if (obj.Exist) { RFCHeader["VTWEG"] = obj.FieldValue; }
-                    obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_CLIENTE[0]", "SPART", 0, false, ref ErrorMsg); if (obj.Exist) { RFCHeader["SPART"] = obj.FieldValue; }
-                    obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_CLIENTE[0]", "KTOKD", 0, false, ref ErrorMsg); if (obj.Exist) { RFCHeader["KTOKD"] = obj.FieldValue; }
-                    obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_CLIENTE[0]", "NOME", 0, false, ref ErrorMsg); if (obj.Exist) { RFCHeader["NOME"] = obj.FieldValue; }
-                    obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_CLIENTE[0]", "SORTL", 0, false, ref ErrorMsg); if (obj.Exist) { RFCHeader["SORTL"] = obj.FieldValue; }
-                    obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_CLIENTE[0]", "MC_STREET", 0, false, ref ErrorMsg); if (obj.Exist) { RFCHeader["MC_STREET"] = obj.FieldValue; }
-                    obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_CLIENTE[0]", "HOUSE_NUM1", 0, false, ref ErrorMsg); if (obj.Exist) { RFCHeader["HOUSE_NUM1"] = obj.FieldValue; }
-                    obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_CLIENTE[0]", "ORT01", 0, false, ref ErrorMsg); if (obj.Exist) { RFCHeader["ORT01"] = obj.FieldValue; }
-                    obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_CLIENTE[0]", "PSTLZ", 0, false, ref ErrorMsg); if (obj.Exist) { RFCHeader["PSTLZ"] = obj.FieldValue; }
-                    obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_CLIENTE[0]", "ORT02", 0, false, ref ErrorMsg); if (obj.Exist) { RFCHeader["ORT02"] = obj.FieldValue; }
-                    obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_CLIENTE[0]", "COUNTRY", 0, false, ref ErrorMsg); if (obj.Exist) { RFCHeader["COUNTRY"] = obj.FieldValue; }
-                    obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_CLIENTE[0]", "REGIO", 0, false, ref ErrorMsg); if (obj.Exist) { RFCHeader["REGIO"] = obj.FieldValue; }
-                    obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_CLIENTE[0]", "TAXJURCODE", 0, false, ref ErrorMsg); if (obj.Exist) { RFCHeader["TAXJURCODE"] = obj.FieldValue; }
-                    obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_CLIENTE[0]", "TRANSPZONE", 0, false, ref ErrorMsg); if (obj.Exist) { RFCHeader["TRANSPZONE"] = obj.FieldValue; }
+                    var obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_CLIENTE[0]", "VKORG", 0, true, ref ErrorMsg); if (obj.Exist) { RFCHeader["VKORG"] = obj.FieldValue; }// else { msg.StCode = 400; msg.ErrorMsg = ErrorMsg; return msg; };
+                    obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_CLIENTE[0]", "VTWEG", 0, true, ref ErrorMsg); if (obj.Exist) { RFCHeader["VTWEG"] = obj.FieldValue; }
+                    obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_CLIENTE[0]", "SPART", 0, true, ref ErrorMsg); if (obj.Exist) { RFCHeader["SPART"] = obj.FieldValue; }
+                    obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_CLIENTE[0]", "KTOKD", 0, true, ref ErrorMsg); if (obj.Exist) { RFCHeader["KTOKD"] = obj.FieldValue; }
+                    obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_CLIENTE[0]", "NOME", 0, true, ref ErrorMsg); if (obj.Exist) { RFCHeader["NOME"] = obj.FieldValue; }
+                    obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_CLIENTE[0]", "SORTL", 0, true, ref ErrorMsg); if (obj.Exist) { RFCHeader["SORTL"] = obj.FieldValue; }
+                    obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_CLIENTE[0]", "MC_STREET", 0, true, ref ErrorMsg); if (obj.Exist) { RFCHeader["MC_STREET"] = obj.FieldValue; }
+                    obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_CLIENTE[0]", "HOUSE_NUM1", 0, true, ref ErrorMsg); if (obj.Exist) { RFCHeader["HOUSE_NUM1"] = obj.FieldValue; }
+                    obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_CLIENTE[0]", "ORT01", 0, true, ref ErrorMsg); if (obj.Exist) { RFCHeader["ORT01"] = obj.FieldValue; }
+                    obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_CLIENTE[0]", "PSTLZ", 0, true, ref ErrorMsg); if (obj.Exist) { RFCHeader["PSTLZ"] = obj.FieldValue; }
+                    obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_CLIENTE[0]", "ORT02", 0, true, ref ErrorMsg); if (obj.Exist) { RFCHeader["ORT02"] = obj.FieldValue; }
+                    obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_CLIENTE[0]", "COUNTRY", 0, true, ref ErrorMsg); if (obj.Exist) { RFCHeader["COUNTRY"] = obj.FieldValue; }
+                    obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_CLIENTE[0]", "REGIO", 0, true, ref ErrorMsg); if (obj.Exist) { RFCHeader["REGIO"] = obj.FieldValue; }
+                    obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_CLIENTE[0]", "TAXJURCODE", 0, true, ref ErrorMsg); if (obj.Exist) { RFCHeader["TAXJURCODE"] = obj.FieldValue; }
+                    obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_CLIENTE[0]", "TRANSPZONE", 0, true, ref ErrorMsg); if (obj.Exist) { RFCHeader["TRANSPZONE"] = obj.FieldValue; }
                     obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_CLIENTE[0]", "TELF1", 0, false, ref ErrorMsg); if (obj.Exist) { RFCHeader["TELF1"] = obj.FieldValue; }
                     obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_CLIENTE[0]", "TELFX", 0, false, ref ErrorMsg); if (obj.Exist) { RFCHeader["TELFX"] = obj.FieldValue; }
-                    obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_CLIENTE[0]", "EMAIL_NOTA", 0, false, ref ErrorMsg); if (obj.Exist) { RFCHeader["EMAIL_NOTA"] = obj.FieldValue; }
+                    obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_CLIENTE[0]", "EMAIL_NOTA", 0, true, ref ErrorMsg); if (obj.Exist) { RFCHeader["EMAIL_NOTA"] = obj.FieldValue; }
                     obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_CLIENTE[0]", "CNPJ", 0, false, ref ErrorMsg); if (obj.Exist) { RFCHeader["CNPJ"] = obj.FieldValue; }
                     obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_CLIENTE[0]", "CPF", 0, false, ref ErrorMsg); if (obj.Exist) { RFCHeader["CPF"] = obj.FieldValue; }
-                    obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_CLIENTE[0]", "STCD3", 0, false, ref ErrorMsg); if (obj.Exist) { RFCHeader["STCD3"] = obj.FieldValue; }
+                    obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_CLIENTE[0]", "STCD3", 0, true, ref ErrorMsg); if (obj.Exist) { RFCHeader["STCD3"] = obj.FieldValue; }
                     obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_CLIENTE[0]", "NAME1", 0, false, ref ErrorMsg); if (obj.Exist) { RFCHeader["NAME1"] = obj.FieldValue; }
                     obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_CLIENTE[0]", "EMAIL_CONTATO", 0, false, ref ErrorMsg); if (obj.Exist) { RFCHeader["EMAIL_CONTATO"] = obj.FieldValue; }
-                    obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_CLIENTE[0]", "BZIRK", 0, false, ref ErrorMsg); if (obj.Exist) { RFCHeader["BZIRK"] = obj.FieldValue; }
-                    obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_CLIENTE[0]", "VKBUR", 0, false, ref ErrorMsg); if (obj.Exist) { RFCHeader["VKBUR"] = obj.FieldValue; }
-                    obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_CLIENTE[0]", "VKGRP", 0, false, ref ErrorMsg); if (obj.Exist) { RFCHeader["VKGRP"] = obj.FieldValue; }
-                    obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_CLIENTE[0]", "KDGRP", 0, false, ref ErrorMsg); if (obj.Exist) { RFCHeader["KDGRP"] = obj.FieldValue; }
-                    obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_CLIENTE[0]", "KONDA", 0, false, ref ErrorMsg); if (obj.Exist) { RFCHeader["KONDA"] = obj.FieldValue; }
-                    obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_CLIENTE[0]", "KALKS", 0, false, ref ErrorMsg); if (obj.Exist) { RFCHeader["KALKS"] = obj.FieldValue; }
-                    obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_CLIENTE[0]", "PLTYP", 0, false, ref ErrorMsg); if (obj.Exist) { RFCHeader["PLTYP"] = obj.FieldValue; }
-                    obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_CLIENTE[0]", "VERSG", 0, false, ref ErrorMsg); if (obj.Exist) { RFCHeader["VERSG"] = obj.FieldValue; }
-                    obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_CLIENTE[0]", "VWERK", 0, false, ref ErrorMsg); if (obj.Exist) { RFCHeader["VWERK"] = obj.FieldValue; }
-                    obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_CLIENTE[0]", "KTONR", 0, false, ref ErrorMsg); if (obj.Exist) { RFCHeader["KTONR"] = obj.FieldValue; }
+                    obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_CLIENTE[0]", "BZIRK", 0, true, ref ErrorMsg); if (obj.Exist) { RFCHeader["BZIRK"] = obj.FieldValue; }
+                    obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_CLIENTE[0]", "VKBUR", 0, true, ref ErrorMsg); if (obj.Exist) { RFCHeader["VKBUR"] = obj.FieldValue; }
+                    obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_CLIENTE[0]", "VKGRP", 0, true, ref ErrorMsg); if (obj.Exist) { RFCHeader["VKGRP"] = obj.FieldValue; }
+                    obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_CLIENTE[0]", "KDGRP", 0, true, ref ErrorMsg); if (obj.Exist) { RFCHeader["KDGRP"] = obj.FieldValue; }
+                    obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_CLIENTE[0]", "KONDA", 0, true, ref ErrorMsg); if (obj.Exist) { RFCHeader["KONDA"] = obj.FieldValue; }
+                    obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_CLIENTE[0]", "KALKS", 0, true, ref ErrorMsg); if (obj.Exist) { RFCHeader["KALKS"] = obj.FieldValue; }
+                    obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_CLIENTE[0]", "PLTYP", 0, true, ref ErrorMsg); if (obj.Exist) { RFCHeader["PLTYP"] = obj.FieldValue; }
+                    obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_CLIENTE[0]", "VERSG", 0, true, ref ErrorMsg); if (obj.Exist) { RFCHeader["VERSG"] = obj.FieldValue; }
+                    obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_CLIENTE[0]", "VWERK", 0, true, ref ErrorMsg); if (obj.Exist) { RFCHeader["VWERK"] = obj.FieldValue; }
+                    obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_CLIENTE[0]", "KTONR", 0, false, ref ErrorMsg); if (obj.Exist) { RFCHeader["KTONR"] = obj.FieldValue; } 
                     obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_CLIENTE[0]", "STKZN", 0, false, ref ErrorMsg); if (obj.Exist) { RFCHeader["STKZN"] = obj.FieldValue; }
                     obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_CLIENTE[0]", "GBDAT", 0, false, ref ErrorMsg); if (obj.Exist) { RFCHeader["GBDAT"] = obj.FieldValue; }
                     #endregion
@@ -111,6 +111,7 @@ namespace SAP.SAPERPConnect.RFCs
 
                         msg.Message = "Consulta não retornou valor, por favor, verifique os parâmentros passados como filtro.";
                         msg.Table = null;
+                        msg.DocNumber = null;
                         msg.StCode = 200;
                         return msg;
                     }
@@ -119,6 +120,7 @@ namespace SAP.SAPERPConnect.RFCs
                 {
                     msg.Message = "Erro na RFC SAP. " + e.Message;
                     msg.Table = null;
+                    msg.DocNumber = null;
                     msg.StCode = 500;
                     return msg;
                 }
@@ -126,6 +128,7 @@ namespace SAP.SAPERPConnect.RFCs
                 {
                     msg.Message = "Erro na WebAPI. " + e.Message;
                     msg.Table = null;
+                    msg.DocNumber = null;
                     msg.StCode = 400;
                     return msg;
                 }

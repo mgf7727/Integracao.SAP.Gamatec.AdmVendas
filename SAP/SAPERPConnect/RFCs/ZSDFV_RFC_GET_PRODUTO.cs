@@ -1,6 +1,8 @@
 ﻿using ERPConnect;
 using SAP.Model;
 using System;
+using System.Collections.Generic;
+using System.Data;
 
 namespace SAP.SAPERPConnect.RFCs
 {
@@ -75,11 +77,14 @@ namespace SAP.SAPERPConnect.RFCs
                     //executa a function no SAP 
                     func.Execute();
 
+                    List<DataTable> dtList = new List<DataTable>();                   
+
                     if (func.Tables["E_ZSDFV_PRODUTO"].RowCount > 0)
                     {
+                        dtList.Add(func.Tables["E_ZSDFV_PRODUTO"].ToADOTable());
                         OBJReturn msg = new OBJReturn();
                         msg.Message = null;
-                        msg.Table[0] = func.Tables["E_ZSDFV_PRODUTO"].ToADOTable();
+                        msg.Table = dtList; 
                         msg.StCode = 200;
                         return msg;
                     }

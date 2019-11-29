@@ -8,6 +8,7 @@ using System.Collections.Generic;
 using System.Data;
 using System.Linq;
 using System.Net.Mime;
+using static SAP.Helpers.ConvertStringToJson;
 
 namespace SAP.Controllers
 {
@@ -207,7 +208,7 @@ namespace SAP.Controllers
         /// * LPRIO                     - Prioridade de remessa
         /// * ABGRU                     - Motivo de recusa p/cotações e ordens
         /// * LIFSP                     - Bloqueio de remessa divisão
-        /// * ACAO                      - I-Inclusão / U-Modificação / D-Exclusão
+        /// * ACAO                      - I-Inclusão / U-Modificação 
         /// 
         ///  Exemplo:
         ///
@@ -242,8 +243,8 @@ namespace SAP.Controllers
         ///           "MATNR": "000000000325110084",
         ///           "WERKS": "ET36",
         ///           "EDATU": "20191016",
-        ///           "KWMENG": 3.000,
-        ///           "YPPO": 28.00,
+        ///           "KWMENG": "3,000",
+        ///           "YPPO": "28,45",
         ///           "TXT_VENDAS_MATERIAL": "",
         ///           "TXT_NOTA_ITEM": "",
         ///           "TXT_REMESSA": "",
@@ -260,8 +261,8 @@ namespace SAP.Controllers
         ///           "MATNR": "000000000310042445",
         ///           "WERKS": "ET36",
         ///           "EDATU": "20191016",
-        ///           "KWMENG": 2.000,
-        ///           "YPPO": 21.35,
+        ///           "KWMENG": "2,000",
+        ///           "YPPO": "21,35",
         ///           "TXT_VENDAS_MATERIAL": "",
         ///           "TXT_NOTA_ITEM": "",
         ///           "TXT_REMESSA": "",
@@ -309,10 +310,10 @@ namespace SAP.Controllers
                 _JsonO = JObject.Parse(jsonbody.ToString());
 
                 #region Checagem dos parâmetros
-                if (string.IsNullOrWhiteSpace(I_VBELN)) { return StatusCode(400, "É necessário enviar na URL o parâmentro VBELN. Obrigatório!"); }
-                if (string.IsNullOrWhiteSpace(_JsonO.SelectToken("I_ZSDFV_PEDIDO[0]").SelectToken("VBELN").ToString())) return StatusCode(400, "Propriedade VBELN no Json passado no payload é obrigatório.");
-                if (I_VBELN != _JsonO.SelectToken("I_ZSDFV_PEDIDO[0]").SelectToken("VBELN").ToString()) return StatusCode(400, "Parâmetro I_VBELN enviado na URL é diferente da propriedade VBELN enviada no Json payload.");
-                if ((_JsonO == null) || (_JsonO.Count == 0)) return StatusCode(400, "Json enviado no payload não pode estar vazio ou nulo.");
+                if (string.IsNullOrWhiteSpace(I_VBELN)) { return BadRequest(StringToJson("E", "É necessário enviar na URL o parâmentro VBELN. Obrigatório!")); }
+                if (string.IsNullOrWhiteSpace(_JsonO.SelectToken("I_ZSDFV_PEDIDO[0]").SelectToken("VBELN").ToString())) return BadRequest(StringToJson("E", "Propriedade VBELN no Json passado no payload é obrigatório."));
+                if (I_VBELN != _JsonO.SelectToken("I_ZSDFV_PEDIDO[0]").SelectToken("VBELN").ToString()) return BadRequest(StringToJson("E", "Parâmetro I_VBELN enviado na URL é diferente da propriedade VBELN enviada no Json payload."));
+                if ((_JsonO == null) || (_JsonO.Count == 0)) return BadRequest(StringToJson("E", "Json enviado no payload não pode estar vazio ou nulo."));
                 #endregion
 
                 returnAPI = SAP.SAPERPConnect.RFCs.ZSDFV_RFC_UPD_PEDIDO.PedidoPOST(_JsonO);
@@ -324,12 +325,14 @@ namespace SAP.Controllers
 
                 if (returnAPI.Message != null)
                 {
-                    return StatusCode(returnAPI.StCode, returnAPI.Message);
+                    return StatusCode(returnAPI.StCode, StringToJson("E", returnAPI.Message));
+                    // return StatusCode(returnAPI.StCode, returnAPI.Message);
                 }
 
                 if (returnAPI.ErrorMsg != null)
                 {
-                    return StatusCode(returnAPI.StCode, returnAPI.ErrorMsg);
+                    //  return StatusCode(returnAPI.StCode, returnAPI.ErrorMsg);
+                    return StatusCode(returnAPI.StCode, ListToJson(returnAPI.ErrorMsg));
                 }
 
                 //if (!string.IsNullOrWhiteSpace(returnAPI.Table[0].Rows[0][0].ToString()))
@@ -337,14 +340,16 @@ namespace SAP.Controllers
                 //    return StatusCode(200, $"Número da ordem de vendas criada no SAP {returnAPI.Table[0].Rows[0][0]}");
                 //}
 
-                string json2 = JsonConvert.SerializeObject(returnAPI.Table[0]);
-                return StatusCode(400, json2);
+                //string json2 = JsonConvert.SerializeObject(returnAPI.Table[0]);
+                //return StatusCode(400, json2);
 
+                return BadRequest(TableToJson(returnAPI.Table[0]));
             }
             catch (Exception e)
             {
-                var msg = e.Message;
-                return StatusCode(400, "Erro no Json passado no body como parâmetro.");
+                // var msg = e.Message;
+                //  return StatusCode(400, "Erro no Json passado no body como parâmetro.");
+                return StatusCode(400, StringToJson("E", "Erro no Json passado no body como parâmetro."));
             }
             #endregion
 
@@ -400,7 +405,7 @@ namespace SAP.Controllers
         /// * TXT_PEDIDO                - Texto Item Pedido
         /// * TXT_PRODUCAO              - Texto Item Produção
         /// * TXT_ITEM_NOTA_FISCAL      - Texto Item Nota Fiscal
-        /// * ACAO                      - I-Inclusão / U-Modificação / D-Exclusão
+        /// * ACAO                      - I-Inclusão
         /// 
         ///  Exemplo:
         ///
@@ -439,8 +444,8 @@ namespace SAP.Controllers
         ///           "MATNR": "000000000325110084",
         ///           "WERKS": "ET36",
         ///           "EDATU": "20191016",
-        ///           "KWMENG": 3.000,
-        ///           "YPPO": 28.00,
+        ///           "KWMENG": "3,000",
+        ///           "YPPO": "28,55",
         ///           "TXT_VENDAS_MATERIAL": "",
         ///           "TXT_NOTA_ITEM": "",
         ///           "TXT_REMESSA": "",
@@ -453,12 +458,12 @@ namespace SAP.Controllers
         ///           "ACAO": "I"
         ///         },
         ///         { 
-        ///           "POSNR": "000030",
+        ///           "POSNR": "000020",
         ///           "MATNR": "000000000310042445",
         ///           "WERKS": "ET36",
         ///           "EDATU": "20191016",
-        ///           "KWMENG": 2.000,
-        ///           "YPPO": 21.35,
+        ///           "KWMENG": "2,000",
+        ///           "YPPO": "21,35",
         ///           "TXT_VENDAS_MATERIAL": "",
         ///           "TXT_NOTA_ITEM": "",
         ///           "TXT_REMESSA": "",
@@ -570,28 +575,33 @@ namespace SAP.Controllers
 
                 if (returnAPI.Message != null)
                 {
-                    return StatusCode(returnAPI.StCode, returnAPI.Message);
+                    // return StatusCode(returnAPI.StCode, returnAPI.Message);
+                    return StatusCode(returnAPI.StCode, StringToJson("E", returnAPI.Message));
                 }
 
                 if (returnAPI.ErrorMsg != null)
                 {
-                    return StatusCode(returnAPI.StCode, returnAPI.ErrorMsg);
+                    //return StatusCode(returnAPI.StCode, returnAPI.ErrorMsg);
+                    return StatusCode(returnAPI.StCode, ListToJson(returnAPI.ErrorMsg));
                 }
 
                 if (!string.IsNullOrWhiteSpace(returnAPI.Table[0].Rows[0][0].ToString()))
                 {
-                    RetornoPedido pd = new RetornoPedido { VBELN = returnAPI.Table[0].Rows[0][0].ToString()  };
+                    RetornoPedido pd = new RetornoPedido { VBELN = returnAPI.Table[0].Rows[0][0].ToString() };
                     return Ok(pd);
                 }
 
-                string json2 = JsonConvert.SerializeObject(returnAPI.Table[1]);
-                return StatusCode(400, json2);
+                //string json2 = JsonConvert.SerializeObject(returnAPI.Table[1]);
+                //return StatusCode(400, json2);
+
+                return BadRequest(TableToJson(returnAPI.Table[1]));
 
             }
             catch (Exception e)
             {
-                var msg = e.Message;
-                return StatusCode(400, "Erro no Json passado no body como parâmetro.");
+                //var msg = e.Message;
+                //return StatusCode(400, "Erro no Json passado no body como parâmetro.");
+                return StatusCode(400, StringToJson("E", "Erro no Json passado no body como parâmetro."));
             }
             #endregion
 
@@ -648,10 +658,10 @@ namespace SAP.Controllers
                 _JsonO = JObject.Parse(jsonbody.ToString());
 
                 #region Checagem dos parâmetros
-                if (string.IsNullOrWhiteSpace(I_VBELN)) { return StatusCode(400, "É necessário enviar na URL o parâmentro VBELN. Obrigatório!"); }
-                if (string.IsNullOrWhiteSpace(_JsonO["VBELN"].ToString())) return StatusCode(400, "Propriedade VBELN no Json passado no payload é obrigatório.");
-                if (I_VBELN != (_JsonO["VBELN"].ToString())) return StatusCode(400, "Parâmetro I_VBELN enviado na URL é diferente da propriedade VBELN enviada no Json payload.");
-                if ((_JsonO == null) || (_JsonO.Count == 0)) return StatusCode(400, "Json enviado no payload não pode estar vazio ou nulo.");
+                if (string.IsNullOrWhiteSpace(I_VBELN)) { return BadRequest(StringToJson("E", "É necessário enviar na URL o parâmentro VBELN.Obrigatório!")); }
+                if (string.IsNullOrWhiteSpace(_JsonO["VBELN"].ToString())) return BadRequest(StringToJson("E", "Propriedade VBELN no Json passado no payload é obrigatório."));
+                if (I_VBELN != (_JsonO["VBELN"].ToString())) return BadRequest(StringToJson("E", "Parâmetro I_VBELN enviado na URL é diferente da propriedade VBELN enviada no Json payload."));
+                if ((_JsonO == null) || (_JsonO.Count == 0)) return BadRequest(StringToJson("E", "Json enviado no payload não pode estar vazio ou nulo."));
                 #endregion
 
                 returnAPI = SAP.SAPERPConnect.RFCs.ZSDFV_RFC_DEL_PEDIDO.PedidoDELETE(_JsonO);
@@ -663,25 +673,31 @@ namespace SAP.Controllers
 
                 if (returnAPI.Message != null)
                 {
-                    return StatusCode(returnAPI.StCode, returnAPI.Message);
+                    return StatusCode(returnAPI.StCode, StringToJson("E", returnAPI.Message));
+                    //  return StatusCode(returnAPI.StCode, returnAPI.Message);
                 }
 
                 if (returnAPI.ErrorMsg != null)
                 {
-                    return StatusCode(returnAPI.StCode, returnAPI.ErrorMsg);
+                    return StatusCode(returnAPI.StCode, ListToJson(returnAPI.ErrorMsg));
+                    // return StatusCode(returnAPI.StCode, returnAPI.ErrorMsg);
                 }
 
                 if (returnAPI.Table[0].Rows[0][0].ToString().ToUpper() == "E")
                 {
-                   // _JsonO["POSNR"].ToString().Trim().PadLeft(6, '0') 
-                    RetornoPedidoEliminacao pd = new RetornoPedidoEliminacao { statuscode = "400", Mensage = returnAPI.Table[0].Rows[0][1].ToString() };
-                    return BadRequest(pd);
+                    // _JsonO["POSNR"].ToString().Trim().PadLeft(6, '0') 
+                    //RetornoPedidoEliminacao pd = new RetornoPedidoEliminacao { statuscode = "400", Mensage = returnAPI.Table[0].Rows[0][1].ToString() };
+                    //return BadRequest(pd);
+
+                    return BadRequest(StringToJson("E", returnAPI.Table[0].Rows[0][1].ToString()));
                 }
                 else
                 {
-                    //_JsonO["POSNR"].ToString().Trim().PadLeft(6, '0')
-                    RetornoPedidoEliminacao pd = new RetornoPedidoEliminacao { statuscode = "200",  Mensage = returnAPI.Table[0].Rows[0][1].ToString() };
-                    return Ok(pd);
+                    ////_JsonO["POSNR"].ToString().Trim().PadLeft(6, '0')
+                    //RetornoPedidoEliminacao pd = new RetornoPedidoEliminacao { statuscode = "200", Mensage = returnAPI.Table[0].Rows[0][1].ToString() };
+                    //return Ok(pd);
+
+                    return Ok(StringToJson("I", returnAPI.Table[0].Rows[0][1].ToString()));
                 }
                 //if (!string.IsNullOrWhiteSpace(returnAPI.Table[0].Rows[0][0].ToString()))
                 //{
@@ -694,8 +710,9 @@ namespace SAP.Controllers
             }
             catch (Exception e)
             {
-                var msg = e.Message;
-                return StatusCode(400, "Erro no Json passado no body como parâmetro.");
+                //var msg = e.Message;
+                //return StatusCode(400, "Erro no Json passado no body como parâmetro.");
+                return StatusCode(400, StringToJson("E", "Erro no Json passado no body como parâmetro."));
             }
             #endregion
 
@@ -706,7 +723,7 @@ namespace SAP.Controllers
 
         public class RetornoPedido
         {
-            public string VBELN { get; set; } 
+            public string VBELN { get; set; }
         }
 
         public class RetornoPedidoEliminacao

@@ -67,7 +67,7 @@ namespace SAP.Controllers
         ///     
         /// </remarks>
         /// <param name="I_BUKRS">Código da empresa BM20</param>
-        /// <param name="I_WERKS">Código do centro "Unidade Fabril" ET32</param>
+        /// <param name="I_WERKS">Código do centro "Unidade Fabril" ET33</param>
         /// <param name="I_MTART">Tipo do matérial ZFER</param>
         /// <returns>A string status</returns>
         /// <response code="200">Success</response>
