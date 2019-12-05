@@ -99,7 +99,7 @@ namespace SAP.SAPERPConnect.RFCs
                                 msg.Message = null;                              
                                 msg.StCode = 200;
                             }
-                        }
+                        } 
                         msg.ErrorMsg = erros;
                         return msg;
                     }

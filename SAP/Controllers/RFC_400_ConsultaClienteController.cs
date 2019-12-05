@@ -103,7 +103,7 @@ namespace SAP.Controllers
                 Parametro_Todos_Campos.Add($"I_VKGRP,{_JsonRecebidoPostAPI.VKGRP},   ");
                 Parametro_Todos_Campos.Add($"I_SPART,{_JsonRecebidoPostAPI.SPART},   ");
                 Parametro_Todos_Campos.Add($"I_VKORG,{_JsonRecebidoPostAPI.VKORG},   ");
-                Parametro_Todos_Campos.Add($"I_REGIO,{_JsonRecebidoPostAPI.REGIO},   "); 
+                Parametro_Todos_Campos.Add($"I_REGIO,{_JsonRecebidoPostAPI.REGIO},   ");
 
                 var returnAPI = SAP.SAPERPConnect.RFCs.ZSDFV_RFC_GERAL.Get_RFC_Geral_Tabela("ZSDFV_RFC_GET_CLIENTE", "E_ZSDFV_CLIENTE", Parametro_Campos_Obrigatorios, Parametro_Todos_Campos);
 
@@ -116,7 +116,7 @@ namespace SAP.Controllers
 
                 if (returnAPI.Message != null)
                 {
-                  return StatusCode(returnAPI.StCode, returnAPI.Message);
+                    return StatusCode(returnAPI.StCode, returnAPI.Message);
                 }
 
                 string retornojson = JsonConvert.SerializeObject(returnAPI.Table[0]);
@@ -126,7 +126,7 @@ namespace SAP.Controllers
             }
             catch
             {
-                return StatusCode(500, "Falha de comunicação! Por favor, tente mais tarde."); 
+                return StatusCode(500, "Falha de comunicação! Por favor, tente mais tarde.");
             }
 
         }

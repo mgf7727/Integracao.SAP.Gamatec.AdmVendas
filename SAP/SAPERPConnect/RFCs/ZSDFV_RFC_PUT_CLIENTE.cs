@@ -43,6 +43,7 @@ namespace SAP.SAPERPConnect.RFCs
                     obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_CLIENTE[0]", "SORTL", 0, true, ref ErrorMsg); if (obj.Exist) { RFCHeader["SORTL"] = obj.FieldValue; }
                     obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_CLIENTE[0]", "MC_STREET", 0, true, ref ErrorMsg); if (obj.Exist) { RFCHeader["MC_STREET"] = obj.FieldValue; }
                     obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_CLIENTE[0]", "HOUSE_NUM1", 0, true, ref ErrorMsg); if (obj.Exist) { RFCHeader["HOUSE_NUM1"] = obj.FieldValue; }
+                    obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_CLIENTE[0]", "KUNN2", 0, false, ref ErrorMsg); if (obj.Exist) { RFCHeader["KUNN2"] = obj.FieldValue; }
                     obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_CLIENTE[0]", "ORT01", 0, true, ref ErrorMsg); if (obj.Exist) { RFCHeader["ORT01"] = obj.FieldValue; }
                     obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_CLIENTE[0]", "PSTLZ", 0, true, ref ErrorMsg); if (obj.Exist) { RFCHeader["PSTLZ"] = obj.FieldValue; }
                     obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_CLIENTE[0]", "ORT02", 0, true, ref ErrorMsg); if (obj.Exist) { RFCHeader["ORT02"] = obj.FieldValue; }

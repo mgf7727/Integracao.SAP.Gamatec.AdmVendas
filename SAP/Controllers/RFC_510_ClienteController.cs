@@ -286,6 +286,14 @@ namespace SAP.Controllers
 
                 if (returnAPI.ErrorMsg != null)
                 {
+                    try
+                    {
+                        var x = returnAPI.ErrorMsg[0];
+                    }
+                    catch
+                    {
+                        return StatusCode(200, ListToJson(returnAPI.ErrorMsg));
+                    }
                     return StatusCode(400, ListToJson(returnAPI.ErrorMsg));
                 }
 
@@ -348,7 +356,7 @@ namespace SAP.Controllers
         /// * PLTYP         - ** CodigoListaPreco
         /// * KTONR         - Código REDE
         /// * KTOKD         - ** TipoPessoa - Grupo de Contas (Ex.: ZITJ - Pessoa Juridica, ZITF - Pessoa Física)
-        /// * KUNN2         - ** [CR] Código Recebedor Mercadoria (Obrigatório somente se inforMado codigo REDE - [KTONR]) 
+        /// * KUNN2         - Código Recebedor Mercadoria 
         /// * ORT01         - ** Nome da Cidade do Cliente
         /// * MC_STREET     - ** Endereço Principal do Cliente
         /// * STCD3         - **IE/RG do Cliente
