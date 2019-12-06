@@ -12,9 +12,8 @@ namespace SAP
     {
         public static void Main(string[] args)
         {
-            vg.Ambiente = "SAP_PRD"; //Usar [ SAP_QAS para acessar o SAP de qualidade ] ou SAP_PRD para acessar o SAP de produção]
-            vg.URL = (vg.Ambiente == "SAP_PRD") ? "http://localhost:5002/" : "http://localhost:5000/";
-
+            vg.Ambiente = "SAP_QAS"; //Usar [ SAP_QAS para acessar o SAP de qualidade ] ou SAP_PRD para acessar o SAP de produção]
+           
             CreateHostBuilder(args).Build().Run();
         }
 
@@ -23,7 +22,7 @@ namespace SAP
                 .ConfigureWebHostDefaults(webBuilder =>
                 {
                     webBuilder.UseStartup<Startup>();                   
-                    webBuilder.UseUrls(vg.URL);
+                    webBuilder.UseUrls((vg.Ambiente == "SAP_QAS") ? "http://localhost:5002/" : "http://localhost:5000/"); //Não alterar SAP_QAS nesta linha
                 });
 
     }

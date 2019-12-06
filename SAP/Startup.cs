@@ -140,34 +140,34 @@ namespace SAP
         {
 
 
-            if (env.IsDevelopment())
-            {
-                app.UseDeveloperExceptionPage();
+            //if (env.IsDevelopment())
+            //{
+            //    app.UseDeveloperExceptionPage();
 
-                vg.IP = Configuration["dev:SAP:IP"];
-                vg.SN = Int16.Parse(Configuration["dev:SAP:SN"]);
-                vg.User = Configuration["dev:SAP:User"];
-                vg.Password = Configuration["dev:SAP:Password"];
-                vg.Language = Configuration["dev:SAP:Language"];
-                vg.Client = Configuration["dev:SAP:Client"];
+            //    vg.IP = Configuration["dev:SAP:IP"];
+            //    vg.SN = Int16.Parse(Configuration["dev:SAP:SN"]);
+            //    vg.User = Configuration["dev:SAP:User"];
+            //    vg.Password = Configuration["dev:SAP:Password"];
+            //    vg.Language = Configuration["dev:SAP:Language"];
+            //    vg.Client = Configuration["dev:SAP:Client"];
+            //    vg.KeyERP = "CPDW286P75";
+            //    vg.KeyAPI = Configuration["SAP:KeyAPI"];
+
+            //}
+            //else
+            //{
+            //    //app.UseExceptionHandler("/Home/Error");
+
+                vg.IP = Configuration[$"{vg.Ambiente}:IP"];
+                vg.SN = Int16.Parse(Configuration[$"{vg.Ambiente}:SN"]);
+                vg.User = Configuration[$"{vg.Ambiente}:User"];
+                vg.Password = Configuration[$"{vg.Ambiente}:Password"];
+                vg.Language = Configuration[$"{vg.Ambiente}:Language"];
+                vg.Client = Configuration[$"{vg.Ambiente}:Client"];
                 vg.KeyERP = "CPDW286P75";
-                vg.KeyAPI = Configuration["SAP:KeyAPI"];
-
-            }
-            else
-            {
-                //app.UseExceptionHandler("/Home/Error");
-
-                vg.IP = Configuration[$"{Configuration["Ambiente"].ToString()}:IP"];
-                vg.SN = Int16.Parse(Configuration[$"{Configuration["Ambiente"].ToString()}:SN"]);
-                vg.User = Configuration[$"{Configuration["Ambiente"].ToString()}:User"];
-                vg.Password = Configuration[$"{Configuration["Ambiente"].ToString()}:Password"];
-                vg.Language = Configuration[$"{Configuration["Ambiente"].ToString()}:Language"];
-                vg.Client = Configuration[$"{Configuration["Ambiente"].ToString()}:Client"];
-                vg.KeyERP = "CPDW286P75";
-                vg.KeyAPI = Configuration[$"{Configuration["Ambiente"].ToString()}:KeyAPI"];
-                vg.URL = Configuration[$"{Configuration["Ambiente"].ToString()}:URL"];
-            }
+                vg.KeyAPI = Configuration[$"{vg.Ambiente}:KeyAPI"];
+                vg.URL = Configuration[$"{vg.Ambiente}:URL"];
+            //}
 
             app.UseHttpsRedirection();
 
