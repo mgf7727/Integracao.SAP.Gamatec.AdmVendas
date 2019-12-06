@@ -23,7 +23,7 @@ namespace SAP
     {
         public Startup(IConfiguration configuration)
         {
-            Configuration = configuration; 
+            Configuration = configuration;
         }
 
         public IConfiguration Configuration { get; }
@@ -37,9 +37,9 @@ namespace SAP
             {
                 c.SwaggerDoc("v1", new OpenApiInfo
                 {
-                    Title = "SAP API",
+                    Title = "APIs apontando para o ambiente " + vg.Ambiente.Replace("_", " "),
                     Version = "v1",
-                    Description = "Integration Project SAP <=> GAMATEC",
+                    Description = "APIs responsaveis pela leitura de tabelas e chamadas RFC no SAP, esta API será consumida pelo produto GAMATEC",
                     Contact = new OpenApiContact
                     {
                         Name = @"Marcelo Fonseca",
@@ -50,10 +50,10 @@ namespace SAP
                 // Gera documentação via comentario XML no topo do método
                 var xmlFile = $"{Assembly.GetExecutingAssembly().GetName().Name}.xml";
                 var xmlPath = Path.Combine(AppContext.BaseDirectory, xmlFile);
-                c.IncludeXmlComments(xmlPath);                             
-                
-                
-                
+                c.IncludeXmlComments(xmlPath);
+
+
+
                 c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
                 {
                     Description = "JWT Authorization header using the Bearer scheme. \r\n\r\n Enter 'Bearer' [space] and then your token in the text input below.\r\n\r\nExample: \"Bearer 12345abcdef\"",
@@ -80,7 +80,7 @@ namespace SAP
                         new List<string>()
                     }
                 });
-                
+
             });
             #endregion
 
@@ -130,7 +130,7 @@ namespace SAP
                     };
                 });
             #endregion
-     
+
             services.AddControllers();
 
         }
@@ -138,31 +138,35 @@ namespace SAP
         // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
         public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
         {
+
+
             if (env.IsDevelopment())
             {
                 app.UseDeveloperExceptionPage();
-                
+
                 vg.IP = Configuration["dev:SAP:IP"];
                 vg.SN = Int16.Parse(Configuration["dev:SAP:SN"]);
                 vg.User = Configuration["dev:SAP:User"];
                 vg.Password = Configuration["dev:SAP:Password"];
                 vg.Language = Configuration["dev:SAP:Language"];
                 vg.Client = Configuration["dev:SAP:Client"];
-                vg.KeyERP = "CPDW286P75"; 
+                vg.KeyERP = "CPDW286P75";
                 vg.KeyAPI = Configuration["SAP:KeyAPI"];
+
             }
             else
             {
                 //app.UseExceptionHandler("/Home/Error");
-                
-                vg.IP = Configuration["SAP:IP"];
-                vg.SN = Int16.Parse(Configuration["SAP:SN"]);
-                vg.User = Configuration["SAP:User"];
-                vg.Password = Configuration["SAP:Password"];
-                vg.Language = Configuration["SAP:Language"];
-                vg.Client = Configuration["SAP:Client"];
+
+                vg.IP = Configuration[$"{Configuration["Ambiente"].ToString()}:IP"];
+                vg.SN = Int16.Parse(Configuration[$"{Configuration["Ambiente"].ToString()}:SN"]);
+                vg.User = Configuration[$"{Configuration["Ambiente"].ToString()}:User"];
+                vg.Password = Configuration[$"{Configuration["Ambiente"].ToString()}:Password"];
+                vg.Language = Configuration[$"{Configuration["Ambiente"].ToString()}:Language"];
+                vg.Client = Configuration[$"{Configuration["Ambiente"].ToString()}:Client"];
                 vg.KeyERP = "CPDW286P75";
-                vg.KeyAPI = Configuration["SAP:KeyAPI"];
+                vg.KeyAPI = Configuration[$"{Configuration["Ambiente"].ToString()}:KeyAPI"];
+                vg.URL = Configuration[$"{Configuration["Ambiente"].ToString()}:URL"];
             }
 
             app.UseHttpsRedirection();
@@ -183,7 +187,7 @@ namespace SAP
             // specifying the Swagger JSON endpoint.
             app.UseSwaggerUI(c =>
             {
-                c.SwaggerEndpoint("/swagger/v1/swagger.json", "Integração GAMATEC / SAP - V1");               
+                c.SwaggerEndpoint("/swagger/v1/swagger.json", Configuration[$"{vg.Ambiente}:Titulo"]);
                 // c.RoutePrefix = string.Empty;
             });
             #endregion

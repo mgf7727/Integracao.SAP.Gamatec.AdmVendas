@@ -17,7 +17,10 @@ namespace SAP.SAPERPConnect
         public static string KeyAPI { get; set; }
         #endregion
 
-      
+
+        public static string Ambiente { get; set; }
+        public static string URL { get; set; }
+        public static string Titulo { get; set; }
     }
 }
 
