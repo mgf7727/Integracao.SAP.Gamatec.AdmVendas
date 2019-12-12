@@ -12,18 +12,28 @@ namespace SAP
     {
         public static void Main(string[] args)
         {
-            vg.Ambiente = "SAP_QAS"; //Usar [ SAP_QAS para acessar o SAP de qualidade ] ou SAP_PRD para acessar o SAP de produção]
-           
             CreateHostBuilder(args).Build().Run();
         }
 
-        public static IHostBuilder CreateHostBuilder(string[] args) =>
-            Host.CreateDefaultBuilder(args)
-                .ConfigureWebHostDefaults(webBuilder =>
-                {
-                    webBuilder.UseStartup<Startup>();                   
-                    webBuilder.UseUrls((vg.Ambiente == "SAP_QAS") ? "http://localhost:5002/" : "http://localhost:5000/"); //Não alterar SAP_QAS nesta linha
-                });
+        public static IHostBuilder CreateHostBuilder(string[] args)
+        {
+            //Faz referencia ao arquivo JSON appsettings.json com as configurações
+            var config = new ConfigurationBuilder()
+                    .SetBasePath(Directory.GetCurrentDirectory())
+                    .AddJsonFile("appsettings.json", optional: false)
+                    .Build();
 
+            //Guarda o ambiente e o endpoint
+            vg.Ambiente = config["Ambiente"].ToString();
+            vg.URL = config[$"{vg.Ambiente}:URL"].ToString();
+
+            return Host.CreateDefaultBuilder(args)
+                 .ConfigureWebHostDefaults(webBuilder =>
+                 {
+                     webBuilder.UseConfiguration(config);
+                     webBuilder.UseStartup<Startup>();
+                     webBuilder.UseUrls(vg.URL);
+                 });
+        }
     }
 }

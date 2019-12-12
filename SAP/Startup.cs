@@ -39,7 +39,7 @@ namespace SAP
                 {
                     Title = "APIs apontando para o ambiente " + vg.Ambiente.Replace("_", " "),
                     Version = "v1",
-                    Description = "APIs responsaveis pela leitura de tabelas e chamadas RFC no SAP, esta API será consumida pelo produto GAMATEC",
+                    Description = "APIs responsaveis pela leitura de tabelas e chamadas RFC no SAP, estas APIs serão consumidas pelo produto GAMATEC",
                     Contact = new OpenApiContact
                     {
                         Name = @"Marcelo Fonseca",
@@ -158,15 +158,14 @@ namespace SAP
             //{
             //    //app.UseExceptionHandler("/Home/Error");
 
-                vg.IP = Configuration[$"{vg.Ambiente}:IP"];
-                vg.SN = Int16.Parse(Configuration[$"{vg.Ambiente}:SN"]);
-                vg.User = Configuration[$"{vg.Ambiente}:User"];
-                vg.Password = Configuration[$"{vg.Ambiente}:Password"];
-                vg.Language = Configuration[$"{vg.Ambiente}:Language"];
-                vg.Client = Configuration[$"{vg.Ambiente}:Client"];
-                vg.KeyERP = "CPDW286P75";
-                vg.KeyAPI = Configuration[$"{vg.Ambiente}:KeyAPI"];
-                vg.URL = Configuration[$"{vg.Ambiente}:URL"];
+            vg.IP = Configuration[$"{vg.Ambiente}:IP"];
+            vg.SN = Int16.Parse(Configuration[$"{vg.Ambiente}:SN"]);
+            vg.User = Configuration[$"{vg.Ambiente}:User"];
+            vg.Password = Configuration[$"{vg.Ambiente}:Password"];
+            vg.Language = Configuration[$"{vg.Ambiente}:Language"];
+            vg.Client = Configuration[$"{vg.Ambiente}:Client"];
+            vg.KeyERP = "CPDW286P75";
+            vg.KeyAPI = Configuration[$"{vg.Ambiente}:KeyAPI"];
             //}
 
             app.UseHttpsRedirection();
@@ -182,12 +181,11 @@ namespace SAP
             #region SWAGGER  MIDDLEWARE
             // Enable middleware to serve generated Swagger as a JSON endpoint.
             app.UseSwagger();
-
             // Enable middleware to serve swagger-ui (HTML, JS, CSS, etc.),
             // specifying the Swagger JSON endpoint.
             app.UseSwaggerUI(c =>
             {
-                c.SwaggerEndpoint("/swagger/v1/swagger.json", Configuration[$"{vg.Ambiente}:Titulo"]);
+                c.SwaggerEndpoint("/swagger/v1/swagger.json", Configuration[$"{vg.Ambiente}:Titulo"] + " - " + Configuration["Versao"]);
                 // c.RoutePrefix = string.Empty;
             });
             #endregion

@@ -1,6 +1,7 @@
 ﻿using ERPConnect;
 using ERPConnect.Utils;
 using SAP.Model;
+using System;
 using System.Collections.Generic;
 using System.Data;
 
@@ -102,6 +103,14 @@ namespace SAP.SAPERPConnect.Tables
                     }
                 }
                 catch (ERPException e)
+                {
+                    OBJReturn msg = new OBJReturn();
+                    msg.Message = e.Message;
+                    msg.Table = null;
+                    msg.StCode = 500;
+                    return msg;
+                }
+                catch (Exception e)
                 {
                     OBJReturn msg = new OBJReturn();
                     msg.Message = e.Message;

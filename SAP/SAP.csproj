@@ -10,7 +10,10 @@
   </PropertyGroup>
   
   <ItemGroup>
+    <Compile Remove="Controllers\RFC_150_ConsultaPercentuaisDeComissaoController.cs" />
+    <Compile Remove="Controllers\RFC_150_ConsultaPercentuaisDeComissaoControllerOLD.cs" />
     <Compile Remove="Controllers\TAB_280_ConsultaDomicilioFiscalController.cs" />
+    <Compile Remove="Controllers\TAB_280_ConsultaDomicilioFiscalControllerOLD.cs" />
   </ItemGroup>
 
   <ItemGroup>
