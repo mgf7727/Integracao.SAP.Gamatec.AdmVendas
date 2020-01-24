@@ -1,11 +1,12 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Newtonsoft.Json;
 
 namespace SAP.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    //[Authorize(Roles = "Administrator,System")]
+    [Authorize(Roles = "Administrator,System")]
     public class RFC_090_ConsultaICMSSubistituicaoTributariaDinamicaController : ControllerBase
     {
         /// <summary>
