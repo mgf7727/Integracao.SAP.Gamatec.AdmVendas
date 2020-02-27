@@ -25,6 +25,7 @@ namespace SAP.Controllers
         /// * MPR_CLI_ANO_ANT   - Maior Pr.Cliente Pai - Ano Anterior
         /// * ULT_PRECO_CLI     - Último preço do cliente
         /// * DT_ATUALIZ        - Data última atualização
+        /// * ULT_DESCTO_ADIC	- Ultimo Desconto Adicional
         /// 
         /// </remarks>
         /// <returns>A string status</returns>
@@ -51,6 +52,7 @@ namespace SAP.Controllers
                 Fields.Add("MPR_CLI_ANO_ANT");
                 Fields.Add("ULT_PRECO_CLI");
                 Fields.Add("DT_ATUALIZ");
+                Fields.Add("ULT_DESCTO_ADIC");
 
                 //Filters
                 List<string> Filters = new List<string>();

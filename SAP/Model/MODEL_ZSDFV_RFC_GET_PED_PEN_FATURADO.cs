@@ -78,5 +78,10 @@ namespace SAP.Model
         public string VKGRP { get; set; }               /*Equipe de vendas*/
         public string VKORG { get; set; }               /*Organização de vendas*/
         public string VTWEG { get; set; }               /*Canal de distribuição*/
+        public string KUNNR { get; set; }               /*Cliente*/
+        public string WERKS { get; set; }               /*Centro*/
+        public string BSTKD { get; set; }               /*Pedido Cliente*/
+        public string TEXTO  { get; set; }              /*Texto Nota de Cabeçalho*/
+
     }
 }

@@ -54,6 +54,10 @@ namespace SAP.Controllers
         /// * VKGRP             - Equipe de vendas
         /// * VKORG             - Organização de vendas
         /// * VTWEG             - Canal de distribuição
+        /// * KUNNR		        - Cliente		
+        /// * WERKS             - Centro
+        /// * BSTKD             - Pedido Cliente
+        /// * TXT_TEXTO         - Texto Nota de Cabeçalho
         /// 
         ///  Exemplo:
         ///

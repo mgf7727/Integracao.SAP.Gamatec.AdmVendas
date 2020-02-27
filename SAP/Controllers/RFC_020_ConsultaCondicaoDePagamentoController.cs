@@ -17,9 +17,10 @@ namespace SAP.Controllers
         /// <remarks>
         /// Detalhe da estrutura de dados - retorno API
         /// 
-        /// * ZTERM             - Código da Condição de Pagamento
-        /// * TEXT1             - Nome da Condição de Pagamento
-        /// * RATNR             - Quantidade de Parcelas da Condição(SOMA DAS LINHAS)
+        /// * ZTERM                 - Código da Condição de Pagamento
+        /// * TEXT1                 - Nome da Condição de Pagamento
+        /// * RATNR                 - Quantidade de Parcelas da Condição(SOMA DAS LINHAS)
+        /// * PRAZO_MEDIO_PAGAMENTO - Prazo Médio Pagamento
         ///     
         /// </remarks>
         /// <returns>A string status</returns>

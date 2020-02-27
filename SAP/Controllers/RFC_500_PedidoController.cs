@@ -69,6 +69,8 @@ namespace SAP.Controllers
         /// * DESC_LIFSK                Descrição Bloqueio de Remessa
         /// * FAKSK                     Bloqueio tipos de doc.faturamento - documento SD
         /// * DESC_FAKSK                Descrição Bloqueio de Faturamento
+        /// * VSBED		                Condição de expedição		
+        /// * DESC_VSBED                Denominação Condição de expedição  
         /// 
         /// Estrutura do Arquivo(PEDIDO ITEM) - I_ZSDFV_ITEM_DO_PEDIDO
         /// 
@@ -93,6 +95,12 @@ namespace SAP.Controllers
         /// * DESC_LIFSP                Descrição Bloqueio de remessa divisão
         /// * ABGRU                     Motivo de recusa p/cotações e ordens
         /// * DESC_ABGRU                Descrição Motivo de recusa p/cotações e ordens
+        /// * NTGEW		                Peso Liquido		
+        /// * BRGEW                     Peso Bruto
+        /// * GEWEI                     Unidade de Peso
+        /// * VALOR_LIQUIDO             Condition que esta lendo na price YPNF
+        /// * PERC_COMISSAO             Percentual Comissão
+        /// * VALOR_COMISSAO            Valor comissão
         /// * ACAO                      I-Inclusão / U-Modificação / D-Exclusão
         /// </remarks>
         /// <param name="I_VBELN">Número documento de vendas Ex.: 3797438</param> 
@@ -189,6 +197,7 @@ namespace SAP.Controllers
         /// * TXT_TEXTO                 - Observação do Cabeçalho da Nota
         /// * TXT_ID_NOTA               - Observação da Nota
         /// * TXT_CARREGAMENTO          - Observação da Ordem de Carregamento   
+        /// * VSBED		                - Condição de expedição		
         ///       
         /// Campos para entrada (ITEM) - I_ZSDFV_ITEM_DO_PEDIDO
         /// 
@@ -234,7 +243,8 @@ namespace SAP.Controllers
         ///           "TXT_TEXTO": "PEDIDO 48272",
         ///           "TXT_ID_NOTA": "",
         ///           "TXT_CARREGAMENTO": "",
-        ///           "VKORG": "RELE"
+        ///           "VKORG": "RELE",
+        ///           "VSBED": ""	
         ///         }
         ///       ],
         ///       "I_ZSDFV_ITEM_DO_PEDIDO": [
@@ -390,6 +400,7 @@ namespace SAP.Controllers
         /// * TXT_TEXTO                 - Observação do Cabeçalho da Nota
         /// * TXT_ID_NOTA               - Observação da Nota
         /// * TXT_CARREGAMENTO          - Observação da Ordem de Carregamento
+        /// * VSBED		                - Condição de expedição
         ///       
         /// Campos para entrada (ITEM) - I_ZSDFV_ITEM_DO_PEDIDO
         /// 
@@ -435,7 +446,8 @@ namespace SAP.Controllers
         ///           "TXT_TEXTO": "PEDIDO 48272",
         ///           "TXT_ID_NOTA": "",
         ///           "TXT_CARREGAMENTO": "",
-        ///           "VKORG": "RELE"
+        ///           "VKORG": "RELE",
+        ///           "VSBED": ""
         ///         }
         ///       ],
         ///       "I_ZSDFV_ITEM_DO_PEDIDO": [
