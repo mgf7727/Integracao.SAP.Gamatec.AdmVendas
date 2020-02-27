@@ -11,8 +11,8 @@ namespace SAP.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-   // [Authorize(Roles = "Administrator,System")]
-    public class TAB_390_ConsultaOrgVdsXCanalDistXSetorXEscritorioController : ControllerBase
+    [Authorize(Roles = "Administrator,System")]
+    public class TAB_410_ConsultaOrgVdsXCanalDistXSetorXEscritorioController : ControllerBase
     {
         /// <summary>
         /// *** CONSULTA ORGANIZAÇÃO DE VENDAS, CANAL DE DISTRIBUIÇÃO, SETOR DE ATIVIDADE E ESCRITÓRIO DE VENDAS CASTRADOS NO SAP ***
