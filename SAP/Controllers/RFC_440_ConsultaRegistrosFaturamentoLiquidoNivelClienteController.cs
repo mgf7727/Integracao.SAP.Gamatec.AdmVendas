@@ -13,7 +13,7 @@ namespace SAP.Controllers
     [Route("api/[controller]")]
     [ApiController]
     [Authorize(Roles = "Administrator,System")]
-    public class RFC_440_ConsultaRegistrosFaturamentoLiquidoNívelClienteController : ControllerBase
+    public class RFC_440_ConsultaRegistrosFaturamentoLiquidoNivelClienteController : ControllerBase
     {
         /// <summary>
         /// *** CONSULTA REGISTROS FATURAMENTO LÍQUIDO (Nível do Cliente) CADASTRADOS NO SAP ***
