@@ -103,30 +103,44 @@ namespace SAP.Controllers
         /// * VALOR_COMISSAO            Valor comissão
         /// * ACAO                      I-Inclusão / U-Modificação / D-Exclusão
         /// </remarks>
-        /// <param name="I_VBELN">Número documento de vendas Ex.: 3797438</param> 
+        /// <param name="I_VBELN">Número documento de vendas Eternit Ex.: 3797438</param> 
+        /// <param name="I_IHREZ">Número documento de vendas Gamatec Ex.: _4ri7HKoU3xM</param> 
         /// <returns>A string status</returns>
         /// <response code="200">Success</response>
         /// <response code="400">Data not valid</response>
         /// <response code="401">Unauthorized</response>
         /// <response code="403">Prohibited</response>
         /// <response code="500">Internal Server Error</response>       
-        [HttpGet("{I_VBELN}")]
-        public IActionResult GetRFCCliente(string I_VBELN) //, MODEL_ZSDFV_RFC_GET_PEDIDO _JsonRecebidoPostAPI)
+        //[HttpGet("{I_VBELN}")]
+        [HttpGet]
+        public IActionResult GetRFCCliente(string I_VBELN, string I_IHREZ) //, MODEL_ZSDFV_RFC_GET_PEDIDO _JsonRecebidoPostAPI)
         {
-            #region Parametes validate
-            if (string.IsNullOrWhiteSpace(I_VBELN))
-            {
-                return BadRequest();
-            }
-            #endregion
-
             try
             {
+
+                #region Parametes validate
+                if ((string.IsNullOrWhiteSpace(I_VBELN)) && (string.IsNullOrWhiteSpace(I_IHREZ)))
+                {
+                    return BadRequest();
+                }
+                #endregion
+
                 //Campos Parâmetro Obrigatório
                 List<string> Parametro_Campos_Obrigatorios = new List<string>();
-                Parametro_Campos_Obrigatorios.Add($"I_VBELN,{I_VBELN.PadLeft(10, '0')}");
-                //  Parametro_Campos_Obrigatorios.Add($"I_VKORG,{_JsonRecebidoPostAPI.VKORG}");
+                #region CÓDIGO DO PEDIDO ETERNIT
+                if (!string.IsNullOrWhiteSpace(I_VBELN))
+                {
+                    Parametro_Campos_Obrigatorios.Add($"I_VBELN,{I_VBELN.PadLeft(10, '0')}");
+                    //  Parametro_Campos_Obrigatorios.Add($"I_VKORG,{_JsonRecebidoPostAPI.VKORG}");
+                }
+                #endregion
 
+                #region CÓDIGO DO PEDIDO GAMATEC
+                if (!string.IsNullOrWhiteSpace(I_IHREZ))
+                {
+                    Parametro_Campos_Obrigatorios.Add($"I_IHREZ,{I_IHREZ}");
+                }
+                #endregion
 
                 //Todos os Campos Parâmetros
                 List<string> Parametro_Todos_Campos = new List<string>();
