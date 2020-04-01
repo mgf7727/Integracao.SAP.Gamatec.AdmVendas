@@ -59,11 +59,11 @@ namespace SAP.Controllers
 
                 return Ok(retornojson);
             }
-            catch
+            catch (Exception e)
             {
+                string x = e.Message;
                 return StatusCode(500, "Falha de comunicação! Por favor, tente mais tarde."); 
-            }
-
+            }          
         }
     }
 }
