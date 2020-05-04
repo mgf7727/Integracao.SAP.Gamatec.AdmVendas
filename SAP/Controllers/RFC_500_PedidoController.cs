@@ -371,7 +371,7 @@ namespace SAP.Controllers
             }
             catch (Exception e)
             {
-                // var msg = e.Message;
+                 var msg = e.Message;
                 //  return StatusCode(400, "Erro no Json passado no body como parâmetro.");
                 return StatusCode(400, StringToJson("E", "Erro no Json passado no body como parâmetro."));
             }
@@ -625,7 +625,7 @@ namespace SAP.Controllers
             }
             catch (Exception e)
             {
-                //var msg = e.Message;
+                var msg = e.Message;
                 //return StatusCode(400, "Erro no Json passado no body como parâmetro.");
                 return StatusCode(400, StringToJson("E", "Erro no Json passado no body como parâmetro."));
             }
@@ -736,7 +736,7 @@ namespace SAP.Controllers
             }
             catch (Exception e)
             {
-                //var msg = e.Message;
+                var msg = e.Message;
                 //return StatusCode(400, "Erro no Json passado no body como parâmetro.");
                 return StatusCode(400, StringToJson("E", "Erro no Json passado no body como parâmetro."));
             }

@@ -26,6 +26,9 @@ namespace SAP.Controllers
         /// * ULT_PRECO_CLI     - Último preço do cliente
         /// * DT_ATUALIZ        - Data última atualização
         /// * ULT_DESCTO_ADIC	- Ultimo Desconto Adicional
+        /// * ULT_PR_SEM_TAXA	    - Último Preço Sem Taxa
+        /// * NUM_OV_ULT_PRECO    - Documento de vendas
+        /// * ITEM_OV             - Item do documento de vendas
         /// 
         /// </remarks>
         /// <returns>A string status</returns>
@@ -53,6 +56,9 @@ namespace SAP.Controllers
                 Fields.Add("ULT_PRECO_CLI");
                 Fields.Add("DT_ATUALIZ");
                 Fields.Add("ULT_DESCTO_ADIC");
+                Fields.Add("ULT_PR_SEM_TAXA");
+                Fields.Add("NUM_OV_ULT_PRECO");
+                Fields.Add("ITEM_OV");
 
                 //Filters
                 List<string> Filters = new List<string>();
