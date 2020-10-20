@@ -16,6 +16,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.IO;
 using System.Reflection;
+using Microsoft.Extensions.Logging;
 
 namespace SAP
 {
@@ -31,6 +32,14 @@ namespace SAP
         // This method gets called by the runtime. Use this method to add services to the container.
         public void ConfigureServices(IServiceCollection services)
         {
+            services.AddLogging(builder =>
+            {
+                builder.SetMinimumLevel(LogLevel.Trace);
+                builder.AddFilter("Microsoft", LogLevel.Warning);
+                builder.AddFilter("System", LogLevel.Error);
+                builder.AddFilter("Engine", LogLevel.Warning);
+            });
+
             #region SWAGGER
             // Register the Swagger generator, defining 1 or more Swagger documents
             services.AddSwaggerGen(c =>
@@ -168,7 +177,7 @@ namespace SAP
             vg.KeyAPI = Configuration[$"{vg.Ambiente}:KeyAPI"];
             //}
 
-            app.UseHttpsRedirection();
+        //    app.UseHttpsRedirection();
 
             app.UseRouting();
 

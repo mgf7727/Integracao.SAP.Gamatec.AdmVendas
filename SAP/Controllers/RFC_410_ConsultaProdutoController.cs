@@ -44,6 +44,7 @@ namespace SAP.Controllers
         ///  * MTUSE       - Utilização
         ///  * DESC_MTUSE  - Descrição da Utilização
         ///  * LGORT       - Depósito       
+        ///  * EST_DISPONIVEL - Estoque disponível    
         /// 
         ///  Exemplo:
         ///
@@ -52,7 +53,7 @@ namespace SAP.Controllers
         ///        "BUKRS"    : "BM20", 
         ///        "MATNR"    : "310042445",  
         ///        "WERKS"    : "ET33",
-        ///        "MTORG"    : "5", 
+        ///        "MTORG"    : "0", 
         ///        "MTART"    : "ZFER",
         ///        "PRDHA"    : "PO21000010",
         ///        "STEUC"    : "0068118200",

@@ -71,6 +71,7 @@ namespace SAP.Controllers
         /// * DESC_FAKSK                Descrição Bloqueio de Faturamento
         /// * VSBED		                Condição de expedição		
         /// * DESC_VSBED                Denominação Condição de expedição  
+        /// * KTEXT                     Texto com informações da logistica  
         /// 
         /// Estrutura do Arquivo(PEDIDO ITEM) - I_ZSDFV_ITEM_DO_PEDIDO
         /// 
@@ -212,6 +213,7 @@ namespace SAP.Controllers
         /// * TXT_ID_NOTA               - Observação da Nota
         /// * TXT_CARREGAMENTO          - Observação da Ordem de Carregamento   
         /// * VSBED		                - Condição de expedição		
+        /// * KTEXT                     - Texto com informações da logistica  
         ///       
         /// Campos para entrada (ITEM) - I_ZSDFV_ITEM_DO_PEDIDO
         /// 
@@ -258,7 +260,8 @@ namespace SAP.Controllers
         ///           "TXT_ID_NOTA": "",
         ///           "TXT_CARREGAMENTO": "",
         ///           "VKORG": "RELE",
-        ///           "VSBED": ""	
+        ///           "VSBED": "",	
+        ///           "KTEXT": ""	
         ///         }
         ///       ],
         ///       "I_ZSDFV_ITEM_DO_PEDIDO": [
@@ -415,6 +418,7 @@ namespace SAP.Controllers
         /// * TXT_ID_NOTA               - Observação da Nota
         /// * TXT_CARREGAMENTO          - Observação da Ordem de Carregamento
         /// * VSBED		                - Condição de expedição
+        /// * KTEXT                     - Texto com informações da logistica  
         ///       
         /// Campos para entrada (ITEM) - I_ZSDFV_ITEM_DO_PEDIDO
         /// 
@@ -461,7 +465,8 @@ namespace SAP.Controllers
         ///           "TXT_ID_NOTA": "",
         ///           "TXT_CARREGAMENTO": "",
         ///           "VKORG": "RELE",
-        ///           "VSBED": ""
+        ///           "VSBED": "",
+        ///           "KTEXT": ""
         ///         }
         ///       ],
         ///       "I_ZSDFV_ITEM_DO_PEDIDO": [

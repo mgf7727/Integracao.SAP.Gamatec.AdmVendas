@@ -37,9 +37,10 @@ namespace SAP.SAPERPConnect.RFCs
             //* OWNPR       - Produção Própria
             //* MTUSE       - Utilização
             //* LGORT       - Depósito
+            //* EST_DISPONIVEL - Estoque disponível
             #endregion
 
-        
+
             using (R3Connection _con = new R3Connection(vg.IP, vg.SN, vg.User, vg.Password, vg.Language, vg.Client))
             {
                 LIC.SetLic(vg.KeyERP);
