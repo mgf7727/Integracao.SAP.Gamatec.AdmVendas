@@ -11,7 +11,7 @@ namespace SAP.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize(Roles = "Administrator,System")]
+   // [Authorize(Roles = "Administrator,System")]
     public class TAB_390_ConsultaPercentuaisDeComissaoController : ControllerBase
     {
         /// <summary>
@@ -29,6 +29,7 @@ namespace SAP.Controllers
         /// * SPART         - Setor de atividade
         /// * VKGRP         - Equipe de vendas
         /// * MATNR         - Nº do material 
+        /// * WERKS         - Centro
         /// * PERCENTUAL    - Montante ou porcentagem da condição
         /// * VALIDADE_DE   - Início da validade do registro de condição tratada para Gamatec  10 posicoes
         /// * VALIDADE_ATE    - Fim da validade do registro de condição tratada para Gamatec 10 posicoes
@@ -62,8 +63,9 @@ namespace SAP.Controllers
                 Fields.Add("SPART");
                 Fields.Add("VKGRP");
                 Fields.Add("MATNR");
-               // Fields.Add("DATAB");
-               // Fields.Add("DATBI");
+                Fields.Add("WERKS");
+                // Fields.Add("DATAB");
+                // Fields.Add("DATBI");
                 Fields.Add("PERCENTUAL");
                 Fields.Add("VALIDADE_DE");
                 Fields.Add("VALIDADE_ATE"); 

@@ -9,7 +9,7 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "JwtAutentication.Shared", "
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "BlazorApp", "BlazorApp\BlazorApp.csproj", "{90C90F9F-2EB7-4B33-9C0D-33508436D1C2}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WebAPIOdata", "WebAPIOdata\WebAPIOdata.csproj", "{C5B621A3-1CA0-4127-BACD-6B56E703397D}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "WebAPIOdata", "WebAPIOdata\WebAPIOdata.csproj", "{C5B621A3-1CA0-4127-BACD-6B56E703397D}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

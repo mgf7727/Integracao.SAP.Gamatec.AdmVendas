@@ -58,6 +58,8 @@ namespace SAP.Controllers
         /// * WERKS             - Centro
         /// * BSTKD             - Pedido Cliente
         /// * TXT_TEXTO         - Texto Nota de Cabeçalho
+        /// * VR_UNIT_ITEM      - Valor unitário do item
+        /// * VR_TOTAL_ITEM     - Valor total do item
         /// 
         ///  Exemplo:
         ///
@@ -93,8 +95,8 @@ namespace SAP.Controllers
         /// <response code="401">Unauthorized</response>
         /// <response code="403">Prohibited</response>
         /// <response code="500">Internal Server Error</response>       
-        [HttpPost("{I_VKGRP},{I_DATAI},{I_DATAF}")]        
-        public IActionResult PostRFCCliente(string I_VKGRP, string I_DATAI, string I_DATAF,  MODEL_ZSDFV_RFC_GET_PED_PEN_FATURADO _JsonRecebidoPostAPI)
+        [HttpPost("{I_VKGRP},{I_DATAI},{I_DATAF}")]
+        public IActionResult PostRFCCliente(string I_VKGRP, string I_DATAI, string I_DATAF, MODEL_ZSDFV_RFC_GET_PED_PEN_FATURADO _JsonRecebidoPostAPI)
         {
             #region Parametes validate
             if (string.IsNullOrWhiteSpace(I_DATAI))
@@ -115,17 +117,17 @@ namespace SAP.Controllers
             {
                 //Campos Parâmetro Obrigatório
                 List<string> Parametro_Campos_Obrigatorios = new List<string>();
-                Parametro_Campos_Obrigatorios.Add($"I_VKGRP,{_JsonRecebidoPostAPI.VKGRP}"); 
+                Parametro_Campos_Obrigatorios.Add($"I_VKGRP,{_JsonRecebidoPostAPI.VKGRP}");
                 Parametro_Campos_Obrigatorios.Add($"I_DATAI,{_JsonRecebidoPostAPI.DATAI}");
                 Parametro_Campos_Obrigatorios.Add($"I_DATAF,{_JsonRecebidoPostAPI.DATAF}");
 
 
                 //Todos os Campos Parâmetros
-                List<string> Parametro_Todos_Campos = new List<string>();                
-                Parametro_Todos_Campos.Add($"I_PEDIDOS_ABERTO,{_JsonRecebidoPostAPI.PEDIDOS_ABERTO},   "); 
+                List<string> Parametro_Todos_Campos = new List<string>();
+                Parametro_Todos_Campos.Add($"I_PEDIDOS_ABERTO,{_JsonRecebidoPostAPI.PEDIDOS_ABERTO},   ");
                 Parametro_Todos_Campos.Add($"I_IHREZ,{_JsonRecebidoPostAPI.IHREZ},   ");
-                Parametro_Todos_Campos.Add($"I_VBELN,{_JsonRecebidoPostAPI.VBELN}, 10"); 
-                Parametro_Todos_Campos.Add($"I_VKBUR,{_JsonRecebidoPostAPI.VKBUR},   "); 
+                Parametro_Todos_Campos.Add($"I_VBELN,{_JsonRecebidoPostAPI.VBELN}, 10");
+                Parametro_Todos_Campos.Add($"I_VKBUR,{_JsonRecebidoPostAPI.VKBUR},   ");
                 Parametro_Todos_Campos.Add($"I_AUART,{_JsonRecebidoPostAPI.AUART},   ");
                 Parametro_Todos_Campos.Add($"I_MATNR,{_JsonRecebidoPostAPI.MATNR}, 18");
 
