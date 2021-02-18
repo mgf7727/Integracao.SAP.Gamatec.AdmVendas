@@ -83,8 +83,8 @@ namespace SAP.Controllers
         ///     
         /// </remarks>
         /// <param name="I_BUKRS"> Empresa Ex.: BM20</param>
-        /// <param name="ERDAT_DE"> Ex.: 20210130</param>
-        /// <param name="ERDAT_ATE"> Ex.: 20210131</param>
+        /// <param name="I_ERDAT_DE"> Ex.: 20210130</param>
+        /// <param name="I_ERDAT_ATE"> Ex.: 20210131</param>
         /// <returns>A string status</returns>
         /// <response code="200">Success</response>
         /// <response code="400">Data not valid</response>
