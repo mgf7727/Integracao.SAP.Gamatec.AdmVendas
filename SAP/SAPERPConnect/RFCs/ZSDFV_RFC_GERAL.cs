@@ -80,17 +80,20 @@ namespace SAP.SAPERPConnect.RFCs
                     #endregion
 
                     //executa a function no SAP 
+
                     func.Execute();
+
+
                     List<DataTable> dtList = new List<DataTable>();
 
                     foreach (string item in RFC_Tabela_Retorno.Split(','))
                     {
                         if (func.Tables[item.ToUpper()].RowCount > 0)
-                        {                          
-                            dtList.Add(func.Tables[item.ToUpper()].ToADOTable());                          
+                        {
+                            dtList.Add(func.Tables[item.ToUpper()].ToADOTable());
                             msg.Message = null;
                             msg.Table = dtList;
-                            msg.StCode = 200; 
+                            msg.StCode = 200;
                         }
                         else
                         {
