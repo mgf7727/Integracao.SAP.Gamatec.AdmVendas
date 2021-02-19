@@ -83,15 +83,13 @@ namespace SAP.Controllers
         ///     
         /// </remarks>
         /// <param name="I_BUKRS"> Empresa Ex.: BM20</param>
-        /// <param name="I_ERDAT_DE"> Ex.: 20210130</param>
-        /// <param name="I_ERDAT_ATE"> Ex.: 20210131</param>
         /// <returns>A string status</returns>
         /// <response code="200">Success</response>
         /// <response code="400">Data not valid</response>
         /// <response code="401">Unauthorized</response>
         /// <response code="500">Internal Server Error</response>     
         /// 
-        [HttpPost("{I_BUKRS},{I_ERDAT_DE},{I_ERDAT_ATE}")]
+        [HttpPost("{I_BUKRS}")]
         public IActionResult PostRFCCliente(string I_BUKRS, MODEL_ZSDFV_RFC_FATURAMENTO _JsonRecebidoPostAPI)
         {
             if (I_BUKRS != _JsonRecebidoPostAPI.BUKRS)
@@ -114,8 +112,8 @@ namespace SAP.Controllers
                 //Todos os Campos Parâmetros
                 List<string> Parametro_Todos_Campos = new List<string>();
                 Parametro_Todos_Campos.Add($"I_KUNNR,{_JsonRecebidoPostAPI.KUNNR}, 10");
-                Parametro_Todos_Campos.Add($"I_ERDAT_DE,{_JsonRecebidoPostAPI.ERDAT_DE},   ");
-                Parametro_Todos_Campos.Add($"I_ERDAT_ATE,{_JsonRecebidoPostAPI.ERDAT_ATE},   ");
+                //  Parametro_Todos_Campos.Add($"I_ERDAT_DE,{_JsonRecebidoPostAPI.ERDAT_DE},   ");
+                //  Parametro_Todos_Campos.Add($"I_ERDAT_ATE,{_JsonRecebidoPostAPI.ERDAT_ATE},   ");
 
 
                 var returnAPI = SAP.SAPERPConnect.RFCs.ZSDFV_RFC_GERAL.Get_RFC_Geral_Tabela("ZSDFV_RFC_FATURAMENTO", "ZESD_RFC_FATURAMENTO", Parametro_Campos_Obrigatorios, Parametro_Todos_Campos);

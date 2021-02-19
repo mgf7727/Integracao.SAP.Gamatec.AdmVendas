@@ -44,25 +44,20 @@ namespace SAP.Controllers
         ///  API(s) Relacionada(s):
         ///     
         /// </remarks>
-        /// <param name="I_DATA">Ex.: 20210130</param>
         /// <returns>A string status</returns>
         /// <response code="200">Success</response>
         /// <response code="400">Data not valid</response>
         /// <response code="401">Unauthorized</response>
         /// <response code="500">Internal Server Error</response>       
-        [HttpPost("{I_DATA}")]
-        public IActionResult PostRFCCliente(string I_DATA,  MODEL_ZSDFV_RFC_GET_DUPL_MOVTO_DIA _JsonRecebidoPostAPI)
+        [HttpPost()]
+        public IActionResult PostRFCCliente( MODEL_ZSDFV_RFC_GET_DUPL_MOVTO_DIA _JsonRecebidoPostAPI)
         {
-            if (I_DATA != _JsonRecebidoPostAPI.BLDAT)
-            {
-                return BadRequest();
-            } 
 
             try
             {
                 //Campos Parâmetro Obrigatório
                 List<string> Parametro_Campos_Obrigatorios = new List<string>();
-                Parametro_Campos_Obrigatorios.Add($"I_DATA,{_JsonRecebidoPostAPI.BLDAT}");
+              //  Parametro_Campos_Obrigatorios.Add($"I_DATA,{_JsonRecebidoPostAPI.BLDAT}");
                 //Parametro_Campos_Obrigatorios.Add($"I_KUNNR,{_JsonRecebidoPostAPI.KUNNR}");
 
                 //Todos os Campos Parâmetros

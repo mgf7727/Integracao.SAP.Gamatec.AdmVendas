@@ -10,7 +10,7 @@ namespace SAP.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    //[Authorize(Roles = "Administrator,System")]
+    [Authorize(Roles = "Administrator,System")]
     public class RFC_450_ConsultaMovimentoDiaController : ControllerBase
     {
         /// <summary>
@@ -35,22 +35,19 @@ namespace SAP.Controllers
         ///     
         ///  API(s) Relacionada(s):
         ///     
-        ///     - TAB_010_ConsultaEmpresa 
         /// </remarks>
-        /// <param name="I_BUKRS">Código da empresa Ex.: BM20</param>
-        /// <param name="I_KUNNR">Código do Cliente Ex.: 0000019622</param>
         /// <returns>A string status</returns>
         /// <response code="200">Success</response>
         /// <response code="400">Data not valid</response>
         /// <response code="401">Unauthorized</response>
         /// <response code="500">Internal Server Error</response>       
-        [HttpPost("{I_KUNNR}")]
-        public IActionResult PostRFCCliente(string I_KUNNR, MODEL_ZSDFV_RFC_GET_CLIENTE_MVTO_DIA _JsonRecebidoPostAPI)
+        [HttpPost()]
+        public IActionResult PostRFCCliente( MODEL_ZSDFV_RFC_GET_CLIENTE_MVTO_DIA _JsonRecebidoPostAPI)
         {           
-            if (I_KUNNR != _JsonRecebidoPostAPI.KUNNR)
-            {
-                return BadRequest();
-            }
+            //if (I_KUNNR != _JsonRecebidoPostAPI.KUNNR)
+            //{
+            //    return BadRequest();
+            //}
 
             try
             {
@@ -61,7 +58,7 @@ namespace SAP.Controllers
 
                 //Todos os Campos Parâmetros
                 List<string> Parametro_Todos_Campos = new List<string>(); 
-                Parametro_Todos_Campos.Add($"I_KUNNR,{_JsonRecebidoPostAPI.KUNNR}, 10");
+               // Parametro_Todos_Campos.Add($"I_KUNNR,{_JsonRecebidoPostAPI.KUNNR}, 10");
 
                 var returnAPI = SAP.SAPERPConnect.RFCs.ZSDFV_RFC_GERAL.Get_RFC_Geral_Tabela("ZSDFV_RFC_GET_CLIENTE_MVTO_DIA", "T_DATA_MOV_DIARIO", Parametro_Campos_Obrigatorios, Parametro_Todos_Campos);
 
