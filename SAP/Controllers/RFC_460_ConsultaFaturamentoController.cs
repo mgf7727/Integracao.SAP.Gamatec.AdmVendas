@@ -103,8 +103,8 @@ namespace SAP.Controllers
                 //Campos Parâmetro Obrigatório
                 List<string> Parametro_Campos_Obrigatorios = new List<string>();
                 Parametro_Campos_Obrigatorios.Add($"I_BUKRS,{_JsonRecebidoPostAPI.BUKRS}");
-                //Parametro_Campos_Obrigatorios.Add($"I_ERDAT_DE,{_JsonRecebidoPostAPI.ERDAT_DE}");
-                //Parametro_Campos_Obrigatorios.Add($"I_ERDAT_ATE,{_JsonRecebidoPostAPI.ERDAT_ATE}");
+                Parametro_Campos_Obrigatorios.Add($"I_ERDAT_DE,{_JsonRecebidoPostAPI.ERDAT_DE}");
+                Parametro_Campos_Obrigatorios.Add($"I_ERDAT_ATE,{_JsonRecebidoPostAPI.ERDAT_ATE}");
 
 
 

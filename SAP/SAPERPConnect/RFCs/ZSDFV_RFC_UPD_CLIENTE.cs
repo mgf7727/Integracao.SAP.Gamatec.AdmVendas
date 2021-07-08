@@ -58,6 +58,7 @@ namespace SAP.SAPERPConnect.RFCs
                     obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_CLIENTE[0]", "HOUSE_NUM1", 0, false, ref ErrorMsg); if (obj.Exist) { RFCHeader["HOUSE_NUM1"] = obj.FieldValue; }
                     obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_CLIENTE[0]", "VWERK", 0, false, ref ErrorMsg); if (obj.Exist) { RFCHeader["VWERK"] = obj.FieldValue; }
                     obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_CLIENTE[0]", "TELFX", 0, false, ref ErrorMsg); if (obj.Exist) { RFCHeader["TELFX"] = obj.FieldValue; }
+                    obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_CLIENTE[0]", "EMAIL_NOTA", 0, false, ref ErrorMsg); if (obj.Exist) { RFCHeader["EMAIL_NOTA"] = obj.FieldValue; }
                     obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_CLIENTE[0]", "SMTP_SRCH", 0, false, ref ErrorMsg); if (obj.Exist) { RFCHeader["SMTP_SRCH"] = obj.FieldValue; }
                     obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_CLIENTE[0]", "COUNTRY", 0, false, ref ErrorMsg); if (obj.Exist) { RFCHeader["COUNTRY"] = obj.FieldValue; }
                     obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_CLIENTE[0]", "TRANSPZONE", 0, false, ref ErrorMsg); if (obj.Exist) { RFCHeader["TRANSPZONE"] = obj.FieldValue; }

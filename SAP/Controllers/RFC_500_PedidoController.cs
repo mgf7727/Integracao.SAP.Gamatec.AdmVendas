@@ -750,8 +750,6 @@ namespace SAP.Controllers
         }
         #endregion
 
-
-
         public class RetornoPedido
         {
             public string VBELN { get; set; }
