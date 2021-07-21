@@ -79,6 +79,7 @@ namespace SAP.SAPERPConnect.RFCs
                             obj = ValidaJson.DataFildValidate(_Json, $"I_ZSDFV_ITEM_DO_PEDIDO[{i}]", "POSNR", 6, true, ref ErrorMsg); if (obj.Exist) { RFCIten["POSNR"] = obj.FieldValue; }
                             obj = ValidaJson.DataFildValidate(_Json, $"I_ZSDFV_ITEM_DO_PEDIDO[{i}]", "MATNR", 18, true, ref ErrorMsg); if (obj.Exist) { RFCIten["MATNR"] = obj.FieldValue; }
                             obj = ValidaJson.DataFildValidate(_Json, $"I_ZSDFV_ITEM_DO_PEDIDO[{i}]", "WERKS", 0, true, ref ErrorMsg); if (obj.Exist) { RFCIten["WERKS"] = obj.FieldValue; }
+                            obj = ValidaJson.DataFildValidate(_Json, $"I_ZSDFV_ITEM_DO_PEDIDO[{i}]", "LGORT", 0, false, ref ErrorMsg); if (obj.Exist) { RFCIten["LGORT"] = obj.FieldValue; }
                             obj = ValidaJson.DataFildValidate(_Json, $"I_ZSDFV_ITEM_DO_PEDIDO[{i}]", "EDATU", 0, true, ref ErrorMsg); if (obj.Exist) { RFCIten["EDATU"] = obj.FieldValue; }
                             obj = ValidaJson.DataFildValidate(_Json, $"I_ZSDFV_ITEM_DO_PEDIDO[{i}]", "KWMENG", 0, true, ref ErrorMsg); if (obj.Exist) { RFCIten["KWMENG"] = obj.FieldValue; }
                             obj = ValidaJson.DataFildValidate(_Json, $"I_ZSDFV_ITEM_DO_PEDIDO[{i}]", "YPPO", 0, true, ref ErrorMsg); if (obj.Exist) { RFCIten["YPPO"] = obj.FieldValue; }

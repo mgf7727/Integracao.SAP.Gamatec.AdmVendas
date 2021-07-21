@@ -81,6 +81,7 @@ namespace SAP.Controllers
         /// * EDATU                     Data de Remessa Desejada para o Item
         /// * DATA_REMESS_CONV          Data de Remessa Desejada para o Item Convertida para DD.MM.AAAA
         /// * WERKS                     Centro
+        /// * LGORT                     Deposito
         /// * KWMENG                    Quantidade de Venda
         /// * YPPO                      Valor Unitário do Produto
         /// * TXT_VENDAS_MATERIAL       Texto Item Venda Material
@@ -102,6 +103,7 @@ namespace SAP.Controllers
         /// * VALOR_LIQUIDO             Condition que esta lendo na price YPNF
         /// * PERC_COMISSAO             Percentual Comissão
         /// * VALOR_COMISSAO            Valor comissão
+        /// * LGORT                     Deposito
         /// * ACAO                      I-Inclusão / U-Modificação / D-Exclusão
         /// </remarks>
         /// <param name="I_VBELN">Número documento de vendas Eternit Ex.: 3797438</param> 
@@ -221,6 +223,7 @@ namespace SAP.Controllers
         /// * POSNR                     - Item do documento de vendas
         /// * MATNR                     - Código do Produto (Material)
         /// * WERKS                     - Centro
+        /// * LGORT                     - Deposito
         /// * EDATU                     - Data de Remessa Desejada para o Item Ex.: YYYYMMDD
         /// * KWMENG                    - Quantidade de Venda
         /// * YPPO                      - Valor Unitário do Produto
@@ -287,6 +290,7 @@ namespace SAP.Controllers
         ///           "POSNR": "000030",
         ///           "MATNR": "000000000310042445",
         ///           "WERKS": "ET36",
+        ///           "LGORT": "ACAB",
         ///           "EDATU": "20191016",
         ///           "KWMENG": "2,000",
         ///           "YPPO": "21,35",
@@ -374,7 +378,7 @@ namespace SAP.Controllers
             }
             catch (Exception e)
             {
-                 var msg = e.Message;
+                var msg = e.Message;
                 //  return StatusCode(400, "Erro no Json passado no body como parâmetro.");
                 return StatusCode(400, StringToJson("E", "Erro no Json passado no body como parâmetro."));
             }
@@ -425,6 +429,7 @@ namespace SAP.Controllers
         /// * POSNR                     - Item do documento de vendas
         /// * MATNR                     - Código do Produto (Material)
         /// * WERKS                     - Centro
+        /// * LGORT                     - Deposito
         /// * EDATU                     - Data de Remessa Desejada para o Item Ex.: YYYYMMDD
         /// * KWMENG                    - Quantidade de Venda
         /// * YPPO                      - Valor Unitário do Produto
@@ -474,6 +479,7 @@ namespace SAP.Controllers
         ///           "POSNR": "000010",
         ///           "MATNR": "000000000325110084",
         ///           "WERKS": "ET36",
+        ///           "LGORT": "ACAB",
         ///           "EDATU": "20191016",
         ///           "KWMENG": "3,000",
         ///           "YPPO": "28,55",
