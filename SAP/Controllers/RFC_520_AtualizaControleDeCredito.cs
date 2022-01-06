@@ -14,7 +14,7 @@ namespace SAP.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    // [Authorize(Roles = "Administrator,System")]
+    [Authorize(Roles = "Administrator,System")]
     public class RFC_520_AtualizaControleDeCreditoController : ControllerBase
     {
         #region GET -- ZSDFV_RFC_GET_PEDIDO --> LÊ PEDIDO DO SAP
