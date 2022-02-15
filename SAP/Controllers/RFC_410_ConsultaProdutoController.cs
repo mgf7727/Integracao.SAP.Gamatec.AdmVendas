@@ -81,7 +81,8 @@ namespace SAP.Controllers
             if (I_BUKRS != _JsonRecebidoPostAPI.BUKRS) { return BadRequest(); }
             if (I_WERKS != _JsonRecebidoPostAPI.WERKS) { return BadRequest(); }
             if (I_MTART != _JsonRecebidoPostAPI.MTART) { return BadRequest(); }
-            _JsonRecebidoPostAPI.LGORT = "ACAB"; //fixa via hardcode o depósito ACAB
+            if ((_JsonRecebidoPostAPI.LGORT != "ACAB") && (_JsonRecebidoPostAPI.LGORT != "ECOM")) { return BadRequest(); }
+
             try
             {
                 var returnAPI = SAP.SAPERPConnect.RFCs.ZSDFV_RFC_GET_PRODUTO.Get_Produto(_JsonRecebidoPostAPI.BUKRS, _JsonRecebidoPostAPI.MATNR, _JsonRecebidoPostAPI.WERKS, _JsonRecebidoPostAPI.MTORG, _JsonRecebidoPostAPI.MTART, _JsonRecebidoPostAPI.PRDHA, _JsonRecebidoPostAPI.STEUC, _JsonRecebidoPostAPI.LGORT);
