@@ -40,6 +40,7 @@ namespace SAP.SAPERPConnect.RFCs
                 {
                     //instancia a função
                     RFCFunction func = _con.CreateFunction(RFC_Nome);
+
                     #region parâmetros obrigatório
                     if (Parametro_Campos_Obrigatorios != null)
                     {
