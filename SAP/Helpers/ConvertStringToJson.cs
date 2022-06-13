@@ -83,6 +83,17 @@ namespace SAP.Helpers
 
             return JsonConvert.DeserializeObject<List<Dictionary<string, string>>>(json);
         }
+        public static List<Dictionary<string, string>> ListToJson(string tipoErro, List<string> ListaMensagem)
+        {
+            List<objStringIdMensagem> lm = new List<objStringIdMensagem>();
+            foreach (var item in ListaMensagem)
+            {
+                lm.Add(new objStringIdMensagem { ID = tipoErro, MSG = item });
+            }
+            string json = JsonConvert.SerializeObject(lm, Formatting.Indented, new JsonSerializerSettings() { ContractResolver = new LowercaseContractResolver() }); //convert para minusculo              
+
+            return JsonConvert.DeserializeObject<List<Dictionary<string, string>>>(json);
+        }
         public class LowercaseContractResolver : DefaultContractResolver
         {
             protected override string ResolvePropertyName(string propertyName)
