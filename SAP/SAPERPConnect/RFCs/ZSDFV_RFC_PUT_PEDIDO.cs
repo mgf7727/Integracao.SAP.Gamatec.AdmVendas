@@ -41,6 +41,7 @@ namespace SAP.SAPERPConnect.RFCs
                     obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_PEDIDO[0]", "AUART", 0, true, ref ErrorMsg); if (obj.Exist) { RFCHeader["AUART"] = obj.FieldValue; } //else { ErrorMsg.Add(obj.MessageError); };
                     obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_PEDIDO[0]", "VTWEG", 0, true, ref ErrorMsg); if (obj.Exist) { RFCHeader["VTWEG"] = obj.FieldValue; } //else { ErrorMsg.Add(obj.MessageError); };
                     obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_PEDIDO[0]", "VKORG", 0, true, ref ErrorMsg); if (obj.Exist) { RFCHeader["VKORG"] = obj.FieldValue; } //else { ErrorMsg.Add(obj.MessageError); };
+                    obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_PEDIDO[0]", "VKGRP", 0, true, ref ErrorMsg); if (obj.Exist) { RFCHeader["VKGRP"] = obj.FieldValue; } //else { ErrorMsg.Add(obj.MessageError); };
                     obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_PEDIDO[0]", "SPART", 0, true, ref ErrorMsg); if (obj.Exist) { RFCHeader["SPART"] = obj.FieldValue; } //else { ErrorMsg.Add(obj.MessageError); };
                     obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_PEDIDO[0]", "VDATU", 0, true, ref ErrorMsg); if (obj.Exist) { RFCHeader["VDATU"] = obj.FieldValue; } //else { ErrorMsg.Add(obj.MessageError); };
                     obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_PEDIDO[0]", "INCO1", 0, true, ref ErrorMsg); if (obj.Exist) { RFCHeader["INCO1"] = obj.FieldValue; } //else { ErrorMsg.Add(obj.MessageError); };
@@ -57,6 +58,7 @@ namespace SAP.SAPERPConnect.RFCs
                     obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_PEDIDO[0]", "TXT_ID_NOTA", 0, false, ref ErrorMsg); if (obj.Exist) { RFCHeader["TXT_ID_NOTA"] = obj.FieldValue; } //else { ErrorMsg.Add(obj.MessageError); };
                     obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_PEDIDO[0]", "TXT_CARREGAMENTO", 0, false, ref ErrorMsg); if (obj.Exist) { RFCHeader["TXT_CARREGAMENTO"] = obj.FieldValue; } //else { ErrorMsg.Add(obj.MessageError); };
                     obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_PEDIDO[0]", "KTEXT", 0, false, ref ErrorMsg); if (obj.Exist) { RFCHeader["KTEXT"] = obj.FieldValue; } //else { ErrorMsg.Add(obj.MessageError); };
+                    obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_PEDIDO[0]", "ATUALIZ_REPR", 0, false, ref ErrorMsg); if (obj.Exist) { RFCHeader["ATUALIZ_REPR"] = obj.FieldValue; } //else { ErrorMsg.Add(obj.MessageError); };
 
 
 

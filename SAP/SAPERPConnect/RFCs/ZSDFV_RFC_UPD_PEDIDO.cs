@@ -57,6 +57,7 @@ namespace SAP.SAPERPConnect.RFCs
                     obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_PEDIDO[0]", "VKGRP", 0, true, ref ErrorMsg); if (obj.Exist) { RFCHeader["VKGRP"] = obj.FieldValue; }
                     obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_PEDIDO[0]", "VKBUR", 0, true, ref ErrorMsg); if (obj.Exist) { RFCHeader["VKBUR"] = obj.FieldValue; }
                     obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_PEDIDO[0]", "KTEXT", 0, false, ref ErrorMsg); if (obj.Exist) { RFCHeader["KTEXT"] = obj.FieldValue; }
+                    obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_PEDIDO[0]", "ATUALIZ_REPR", 0, false, ref ErrorMsg); if (obj.Exist) { RFCHeader["ATUALIZ_REPR"] = obj.FieldValue; }
 
 
                     //if (_Json.SelectToken("I_ZSDFV_PEDIDO[0]").SelectToken("VBELN") != null)

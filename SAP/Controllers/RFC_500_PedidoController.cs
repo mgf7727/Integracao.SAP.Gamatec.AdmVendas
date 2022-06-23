@@ -216,6 +216,7 @@ namespace SAP.Controllers
         /// * TXT_CARREGAMENTO          - Observação da Ordem de Carregamento   
         /// * VSBED		                - Condição de expedição		
         /// * KTEXT                     - Texto com informações da logistica  
+        /// * ATUALIZ_REPR              - Atualiza representante no cadstro do cliente se = "X"  . Se o valor do campo VKGRP for diferente do informado no cadastro do cliente, preencher o campo ATUALIZ_REPR com X, caso contrário deixar em branco.
         ///       
         /// Campos para entrada (ITEM) - I_ZSDFV_ITEM_DO_PEDIDO
         /// 
@@ -264,7 +265,8 @@ namespace SAP.Controllers
         ///           "TXT_CARREGAMENTO": "",
         ///           "VKORG": "RELE",
         ///           "VSBED": "",	
-        ///           "KTEXT": ""	
+        ///           "KTEXT": "",	
+        ///           "ATUALIZ_REPR": ""	
         ///         }
         ///       ],
         ///       "I_ZSDFV_ITEM_DO_PEDIDO": [
@@ -423,6 +425,7 @@ namespace SAP.Controllers
         /// * TXT_CARREGAMENTO          - Observação da Ordem de Carregamento
         /// * VSBED		                - Condição de expedição
         /// * KTEXT                     - Texto com informações da logistica  
+        /// * ATUALIZ_REPR              - Atualiza representante no cadstro do cliente se = "X"  . Se o valor do campo VKGRP for diferente do informado no cadastro do cliente, preencher o campo ATUALIZ_REPR com X, caso contrário deixar em branco.
         ///       
         /// Campos para entrada (ITEM) - I_ZSDFV_ITEM_DO_PEDIDO
         /// 
@@ -471,7 +474,8 @@ namespace SAP.Controllers
         ///           "TXT_CARREGAMENTO": "",
         ///           "VKORG": "RELE",
         ///           "VSBED": "",
-        ///           "KTEXT": ""
+        ///           "KTEXT": "",
+        ///           "ATUALIZ_REPR": ""
         ///         }
         ///       ],
         ///       "I_ZSDFV_ITEM_DO_PEDIDO": [
