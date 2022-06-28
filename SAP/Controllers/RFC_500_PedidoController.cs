@@ -409,6 +409,7 @@ namespace SAP.Controllers
         /// * VTWEG                     - Código do Canal de Distribuição
         /// * VKORG                     - Organização de vendas
         /// * SPART                     - Código do Setor de Atividade
+        /// * VKGRP                     - Código da Equipe de vendas
         /// * VDATU                     - Data de Remessa Desejada para o Pedido Ex.: YYYYMMDD
         /// * INCO1                     - Incoterms parte 1
         /// * INCO2                     - Nome da Cidade de Frete(campo aberto)
@@ -461,6 +462,7 @@ namespace SAP.Controllers
         ///           "INCO2": "REALENGO",
         ///           "ZTERM": "181",
         ///           "SPART": "01",
+        ///           "VKGRP": "262",
         ///           "VDATU": "20191016",
         ///           "AUGRU": "",
         ///           "AUTLF": "",
