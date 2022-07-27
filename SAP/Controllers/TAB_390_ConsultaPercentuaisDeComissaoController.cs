@@ -30,6 +30,7 @@ namespace SAP.Controllers
         /// * VKGRP         - Equipe de vendas
         /// * MATNR         - Nº do material 
         /// * WERKS         - Centro
+        /// * INCO1         - Incoterms parte 1
         /// * PERCENTUAL    - Montante ou porcentagem da condição
         /// * VALIDADE_DE   - Início da validade do registro de condição tratada para Gamatec  10 posicoes
         /// * VALIDADE_ATE    - Fim da validade do registro de condição tratada para Gamatec 10 posicoes
@@ -64,6 +65,7 @@ namespace SAP.Controllers
                 Fields.Add("VKGRP");
                 Fields.Add("MATNR");
                 Fields.Add("WERKS");
+                Fields.Add("INCO1");
                 // Fields.Add("DATAB");
                 // Fields.Add("DATBI");
                 Fields.Add("PERCENTUAL");
