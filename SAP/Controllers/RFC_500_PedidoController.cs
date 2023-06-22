@@ -6,7 +6,6 @@ using SAP.Model;
 using System;
 using System.Collections.Generic;
 using System.Data;
-using System.Linq;
 using System.Net.Mime;
 using static SAP.Helpers.ConvertStringToJson;
 
@@ -84,6 +83,16 @@ namespace SAP.Controllers
         /// * LGORT                     Deposito
         /// * KWMENG                    Quantidade de Venda
         /// * YPPO                      Valor Unitário do Produto
+        /// * YPPO                      Valor Unitário do Produto
+        /// * YPR0                      Percentual Unitário do Lista Preço (Pricing) obs.: caso não seja passado o valor será considerado "0" Zero
+        /// * YDRE                      Percentual Unitário do Politica Região       obs.: caso não seja passado o valor será considerado "0" Zero
+        /// * YDCA                      Percentual Unitário do Politica Canal        obs.: caso não seja passado o valor será considerado "0" Zero
+        /// * YDFP                      Percentual Unitário do Politica Famil.Prod.  obs.: caso não seja passado o valor será considerado "0" Zero
+        /// * YDIM                      Percentual Unitário do Politica Imposto      obs.: caso não seja passado o valor será considerado "0" Zero
+        /// * YDCP                      Valor Unitário do Politica Campanha          obs.: caso não seja passado o valor será considerado "0" Zero
+        /// * YDNI                      Percentual Valor Unitário do Politica Nivel  obs.: caso não seja passado o valor será considerado "0" Zero
+        /// * YDXP                      Valor Unitário do Fator de expedição         obs.: caso não seja passado o valor será considerado "0" Zero
+        /// * YDNA                      Valor Unitário do Politica Nivel             obs.: caso não seja passado o valor será considerado "0" Zero
         /// * TXT_VENDAS_MATERIAL       Texto Item Venda Material
         /// * TXT_NOTA_ITEM             Texto Item Nota
         /// * TXT_REMESSA               Texto Item Remessa
@@ -228,6 +237,15 @@ namespace SAP.Controllers
         /// * EDATU                     - Data de Remessa Desejada para o Item Ex.: YYYYMMDD
         /// * KWMENG                    - Quantidade de Venda
         /// * YPPO                      - Valor Unitário do Produto
+        /// * YPR0                      - Percentual Unitário do Lista Preço (Pricing) obs.: caso não seja passado o valor será considerado "0" Zero 
+        /// * YDRE                      - Percentual Unitário do Politica Região       obs.: caso não seja passado o valor será considerado "0" Zero
+        /// * YDCA                      - Percentual Unitário do Politica Canal        obs.: caso não seja passado o valor será considerado "0" Zero
+        /// * YDFP                      - Percentual Unitário do Politica Famil.Prod.  obs.: caso não seja passado o valor será considerado "0" Zero
+        /// * YDIM                      - Percentual Unitário do Politica Imposto      obs.: caso não seja passado o valor será considerado "0" Zero
+        /// * YDCP                      - Valor Unitário do Politica Campanha          obs.: caso não seja passado o valor será considerado "0" Zero
+        /// * YDNI                      - Percentual Valor Unitário do Politica Nivel  obs.: caso não seja passado o valor será considerado "0" Zero
+        /// * YDXP                      - Valor Unitário do Fator de expedição         obs.: caso não seja passado o valor será considerado "0" Zero
+        /// * YDNA                      - Valor Unitário do Politica Nivel             obs.: caso não seja passado o valor será considerado "0" Zero
         /// * TXT_VENDAS_MATERIAL       - Texto Item Venda Material
         /// * TXT_NOTA_ITEM             - Texto Item Nota
         /// * TXT_REMESSA               - Texto Item Remessa
@@ -276,6 +294,15 @@ namespace SAP.Controllers
         ///           "WERKS": "ET36",
         ///           "EDATU": "20191016",
         ///           "KWMENG": "3,000",
+        ///           "YPPO": "28,45",
+        ///           "YPR0": "28,45",
+        ///           "YDRE": "28,45",
+        ///           "YDCA": "28,45",
+        ///           "YDFP": "28,45",
+        ///           "YDIM": "28,45",
+        ///           "YDCP": "28,45",
+        ///           "YDNI": "28,45",
+        ///           "YDXP": "28,45",
         ///           "YPPO": "28,45",
         ///           "TXT_VENDAS_MATERIAL": "",
         ///           "TXT_NOTA_ITEM": "",
@@ -437,6 +464,15 @@ namespace SAP.Controllers
         /// * EDATU                     - Data de Remessa Desejada para o Item Ex.: YYYYMMDD
         /// * KWMENG                    - Quantidade de Venda
         /// * YPPO                      - Valor Unitário do Produto
+        /// * YPR0                      - Percentual Unitário do Lista Preço (Pricing)
+        /// * YDRE                      - Percentual Unitário do Politica Região
+        /// * YDCA                      - Percentual Unitário do Politica Canal
+        /// * YDFP                      - Percentual Unitário do Politica Famil.Prod.
+        /// * YDIM                      - Percentual Unitário do Politica Imposto
+        /// * YDCP                      - Valor Unitário do Politica Campanha
+        /// * YDNI                      - Percentual Valor Unitário do Politica Nivel
+        /// * YDXP                      - Valor Unitário do Fator de expedição
+        /// * YDNA                      - Valor Unitário do Politica Nivel
         /// * TXT_VENDAS_MATERIAL       - Texto Item Venda Material
         /// * TXT_NOTA_ITEM             - Texto Item Nota
         /// * TXT_REMESSA               - Texto Item Remessa
@@ -488,7 +524,16 @@ namespace SAP.Controllers
         ///           "LGORT": "ACAB",
         ///           "EDATU": "20191016",
         ///           "KWMENG": "3,000",
-        ///           "YPPO": "28,55",
+        ///           "YPPO": "0,00",
+        ///           "YPR0": "0,00",
+        ///           "YDRE": "0,00",
+        ///           "YDCA": "0,00",
+        ///           "YDFP": "0,00",
+        ///           "YDIM": "0,00",
+        ///           "YDCP": "0,00",
+        ///           "YDNI": "0,00",
+        ///           "YDXP": "0,00",
+        ///           "YDNA": "0,00",
         ///           "TXT_VENDAS_MATERIAL": "",
         ///           "TXT_NOTA_ITEM": "",
         ///           "TXT_REMESSA": "",

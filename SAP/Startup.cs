@@ -48,7 +48,7 @@ namespace SAP
                 {
                     Title = "APIs apontando para o ambiente " + vg.Ambiente.Replace("_", " "),
                     Version = "v1",
-                    Description = "APIs responsaveis pela leitura de tabelas e chamadas RFC no SAP, estas APIs serão consumidas pelo produto GAMATEC",
+                    Description = "![Eternit](https://raw.githubusercontent.com/M7A7-TECNOLOGIA/IMAGENS/main/LogoEternitPequeno.jpg)   APIs responsaveis pela leitura de tabelas e chamadas RFC no **SAP**, estas APIs serão consumidas pelo produto **GAMATEC**",
                     Contact = new OpenApiContact
                     {
                         Name = @"Marcelo Fonseca",
@@ -61,11 +61,9 @@ namespace SAP
                 var xmlPath = Path.Combine(AppContext.BaseDirectory, xmlFile);
                 c.IncludeXmlComments(xmlPath);
 
-
-
                 c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
                 {
-                    Description = "JWT Authorization header using the Bearer scheme. \r\n\r\n Enter 'Bearer' [space] and then your token in the text input below.\r\n\r\nExample: \"Bearer 12345abcdef\"",
+                    Description = "Cabeçalho de autorização JWT usando o esquema Bearer. \r\n\r\n Entre 'Bearer' [space] e, em seguida, seu token na entrada de texto abaixo.\r\n\r\nExemplo: \"Bearer 12345abcdef\"",
                     Name = "Authorization",
                     In = ParameterLocation.Header,
                     Type = SecuritySchemeType.ApiKey,

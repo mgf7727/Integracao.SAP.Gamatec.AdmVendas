@@ -1,18 +1,12 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Data;
-using System.Linq;
-using System.Net.Http;
-using System.Net.Mime;
-using System.Text;
-using System.Text.RegularExpressions;
-using System.Threading.Tasks;
-using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Http;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using SAP.Model;
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Net.Mime;
 using static SAP.Helpers.ConvertStringToJson;
 
 namespace SAP.Controllers
@@ -73,6 +67,7 @@ namespace SAP.Controllers
         /// * EMAIL_CONTATO - E-mail do Contato
         /// * CTLPC         - Administração de crédito: classe de risco
         /// * CRBLB         - Código: Bloqueio resultante da gestão de crédito ?
+        /// * RPMKR         - Mercado regional 
         /// 
         /// </remarks>
         /// <param name="I_BUKRS">Código da Empresa Ex.: BM20</param> 
