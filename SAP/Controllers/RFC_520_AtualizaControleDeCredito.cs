@@ -6,7 +6,6 @@ using SAP.Model;
 using System;
 using System.Collections.Generic;
 using System.Data;
-using System.Linq;
 using System.Net.Mime;
 using static SAP.Helpers.ConvertStringToJson;
 
@@ -109,7 +108,7 @@ namespace SAP.Controllers
                 }
 
                 DataSet dtMasterDateils = new DataSet();
-                dtMasterDateils.Tables.Add(returnAPI.Table[0]); 
+                dtMasterDateils.Tables.Add(returnAPI.Table[0]);
 
                 string json = JsonConvert.SerializeObject(dtMasterDateils, Formatting.Indented);
 
@@ -193,7 +192,7 @@ namespace SAP.Controllers
         ///     }
         ///   
         /// </remarks>
-        /// <param name="I_VBELN">Número documento de vendas Eternit Ex.: 5000030</param> 
+        /// <param name="I_KUNNR">Número do cliente Eternit Ex.: 0000503657</param> 
         /// <param name="I_KKBER">Área de controle de crédito Ex.: CC02</param> 
         /// <returns>A string status</returns>
         /// <response code="200">Success</response>
@@ -202,9 +201,9 @@ namespace SAP.Controllers
         /// <response code="403">Prohibited</response>
         /// <response code="500">Internal Server Error</response>       
         /// 
-        [HttpPost("{I_VBELN},{I_KKBER}")]
+        [HttpPost("{I_KUNNR},{I_KKBER}")]
         [Produces(MediaTypeNames.Application.Json)]  // ---------> atualiza o tipo de dados recebidos pelo endpoint da API
-        public IActionResult PostRFCCliente([FromBody] object jsonbody, string I_VBELN, string I_KKBER)
+        public IActionResult PostRFCCliente([FromBody] object jsonbody, string I_KUNNR, string I_KKBER)
         {
             #region SetUp
             JObject _JsonO;
@@ -217,14 +216,14 @@ namespace SAP.Controllers
                 _JsonO = JObject.Parse(jsonbody.ToString());
 
                 #region Checagem dos parâmetros
-                if (string.IsNullOrWhiteSpace(I_VBELN)) { return BadRequest(StringToJson("E", "É necessário enviar na URL o parâmentro VBELN. Obrigatório!")); }
-                if (string.IsNullOrWhiteSpace(I_KKBER)) { return BadRequest(StringToJson("E", "É necessário enviar na URL o parâmentro VBELN. Obrigatório!")); }
+                if (string.IsNullOrWhiteSpace(I_KUNNR)) { return BadRequest(StringToJson("E", "É necessário enviar na URL o parâmentro KUNNR. Obrigatório!")); }
+                if (string.IsNullOrWhiteSpace(I_KKBER)) { return BadRequest(StringToJson("E", "É necessário enviar na URL o parâmentro KKBER. Obrigatório!")); }
                 //  if (string.IsNullOrWhiteSpace(_JsonO.SelectToken("I_ZSDFV_PEDIDO[0]").SelectToken("VBELN").ToString())) return BadRequest(StringToJson("E", "Propriedade VBELN no Json passado no payload é obrigatório."));
                 //   if (I_VBELN != _JsonO.SelectToken("I_ZSDFV_PEDIDO[0]").SelectToken("VBELN").ToString()) return BadRequest(StringToJson("E", "Parâmetro I_VBELN enviado na URL é diferente da propriedade VBELN enviada no Json payload."));
                 if ((_JsonO == null) || (_JsonO.Count == 0)) return BadRequest(StringToJson("E", "Json enviado no payload não pode estar vazio ou nulo."));
                 #endregion
 
-                returnAPI = SAP.SAPERPConnect.RFCs.ZSDFV_RFC_UPD_CONTR_CREDITO.ControleDeCreditoPOST(_JsonO);                                                   
+                returnAPI = SAP.SAPERPConnect.RFCs.ZSDFV_RFC_UPD_CONTR_CREDITO.ControleDeCreditoPOST(_JsonO);
 
                 if (returnAPI == null)
                 {

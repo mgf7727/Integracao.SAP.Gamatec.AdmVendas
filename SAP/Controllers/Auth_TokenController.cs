@@ -31,74 +31,27 @@ namespace SAP.Controllers
         /// </summary>
         /// <remarks>
         /// 
-        /// # Exemplo de titulo
-        /// ## Exemplo de subtitulo 1
-        /// ### Exemplo de subtitulo 2 e segue até o nivel de subtitulo 6
+        /// Este endpoint retorna o token para acesso aos demais endpoints
         /// 
-        /// Exemplo de como funciona o *itálico* em um texto com ***UM*** asteriscos.
-        /// 
-        /// Exemplo de como funciona o **negrito** em um texto com **DOIS** asteriscos.
-        /// 
-        ///     * Exemplo de fundo com cor diferente através de UM TAB
-        ///     
-        /// > Exemplo de identação de parágravo digitando o sinal de maior na frente do parágravo.
-        /// >> Dois sinais de maior exemplo1
-        /// 
-        /// >> - Dois sinais de maior para identar e um sinal de menos para incluir como tópico 
-        /// 
-        ///     > Continuação da linha do exemplo anterior    /BensAtivos/LogoEternit.png
-        /// 
-        ///<ins>Exemplo de texto em sublinhado</ins> colocando o texto entre as tags INS e /INS 
+        ///| CAMPO          | Descrição                             | Tipo      |
+        ///| -------------- | --------------------------------------| ----------|
+        ///| userName       | Usuário autorizado a consumir a API   | String    |
+        ///| password       | Senha                                 | String    |
         ///
-        /// _Exemplo com parágrafo em itálico, clique [aqui](https://azure.microsoft.com/en-us/). Como aternativa, você pode acessar `digitando https://azure.microsoft.com/en-us/` que irá ter o mesmo resultado!_
-        /// 
-        /// U+1F601
-        /// 
-        ///$$\color{blue}{Blue}$$
-        /// 
-        ///$$\textcolor{yellow}{\text{Hello World}}$$
-        ///     
-        /// ## DESCRIPTION/DESCRIÇÃO
-        /// 
-        ///**Segue abaixo um exemplo de **TABELA** **
-        ///
-        ///| CAMPO          | Descrição                     | Tipo                              |
-        ///| -------------- | ------------------------------| ----------------------------------|
-        ///| DESC_MTUSE     | Descrição da Utilização       | Texto                             |
-        ///| LGORT          | Depósito                      | nvarcha(4)                        |
-        ///| EST_DISPONIVEL | Estoque disponível            | Número                            |
-        ///
-        ///  
-        /// 
-        ///  
         /// 
         /// ## PARAMETER/PARÂMETRO
         ///     URL: 
         /// 
         /// ## REQUEST/SOLICITAR
         /// 
-        ///<details>
-        ///  <summary>**Clique aqui para expandir o exemplo!**</summary>
         ///  
-        ///     jkdjfksdj fkjskdj fkjsdkfjskljfklsjfkj skfj ksjf kjs kfjs jfsjdfkjsdkjfksjdfkjs kfj kasjdfkjsdf
-        ///     sfdjskfjsj dkfjslkdfjsdf
-        ///     sdfklsjdfkjsdklfjslkdf
-        /// 
-        /// 
-        ///  Exemplo:
+        ///     Abaixo segue um exemplo do JSON enviado no método POST deste endpoint.
         ///
         ///     POST / Body
-        ///     { 
-        ///        "BUKRS"    : "BM20", 
-        ///        "MATNR"    : "310042445",  
-        ///        "WERKS"    : "ET33",
-        ///        "MTORG"    : "0", 
-        ///        "MTART"    : "ZFER",
-        ///        "PRDHA"    : "PO21000010",
-        ///        "STEUC"    : "0068118200",
-        ///        "LGORT"    : "ACAB" 
+        ///     {
+        ///       "userName": "string",
+        ///       "password": "string",
         ///     }
-        ///</details>
         /// 
         /// ## RESPONSE/RESPOSTA
         /// 
@@ -107,15 +60,8 @@ namespace SAP.Controllers
         /// 
         ///  API(s) Relacionada(s):
         ///     
-        ///     - TAB_010_ConsultaEmpresa
-        ///     - TAB_020_ConsultaCentro
-        ///     - TAB_100_ConsultaTipoDeMaterial
-        ///     
         ///     
         /// </remarks>
-        /// <param name="I_BUKRS">Código da empresa BM20</param>
-        /// <param name="I_WERKS">Código do centro "Unidade Fabril" ET33</param>
-        /// <param name="I_MTART">Tipo do matérial ZFER</param>
         /// <returns>A string status</returns>
         /// <response code="200">Success</response>
         /// <response code="400">Data not valid</response>

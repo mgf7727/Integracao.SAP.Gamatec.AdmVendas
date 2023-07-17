@@ -23,7 +23,7 @@ namespace SAP.SAPERPConnect.RFCs
                 _con.Open(false);
                 #endregion
 
-                #region "BAPI PARA CONSULTA RFC NO SAP - ZSDFV_RFC_UPD_PEDIDO"
+                #region "BAPI PARA CONSULTA RFC NO SAP - ZSDFV_RFC_UPD_CONTR_CREDITO"
                 try
                 {
                     List<string> ErrorMsg = new List<string>();
@@ -75,18 +75,21 @@ namespace SAP.SAPERPConnect.RFCs
                     List<DataTable> dtList = new List<DataTable>();
                     try
                     {
-                        dtList.Add(func.Imports["ET_MESSAGE"].ToTable().ToADOTable());
                         List<string> erros = new List<string>();
-                        //Se houver mensagem de erro preenche o numero do documento com NULL
-                        if (func.Imports.Count > 0)
+                        if (func.Tables["ET_MESSAGE"].ToADOTable().Rows.Count > 0)
                         {
+                            var tbADO = func.Tables["ET_MESSAGE"].ToADOTable();
+                            dtList.Add(tbADO);
+
+                            //Se houver mensagem de erro preenche o numero do documento com NULL
+
                             foreach (DataRow tipoMensagem in dtList[0].Rows)
                             {
-                                if (tipoMensagem[0].ToString() == "E")
+                                if (tipoMensagem[1].ToString() == "E")
                                 {
                                     msg.DocNumber = null;
                                     msg.Table = dtList;
-                                    msg.Message = $"{tipoMensagem.ItemArray[1].ToString()}";
+                                    msg.Message = $"{tipoMensagem.ItemArray[3].ToString()}";
                                     msg.ErrorMsg = null;
                                     msg.StCode = 400;
                                     return msg;
@@ -94,9 +97,9 @@ namespace SAP.SAPERPConnect.RFCs
                                 else
                                 {
                                     erros.Add($"{tipoMensagem.ItemArray[1].ToString()}");
-                                    msg.DocNumber = func.Exports[0].ToString().Trim();
+                                    msg.DocNumber = func.Exports[2].ToString().Trim();
                                     msg.Table = dtList;
-                                    msg.Message = null;
+                                    msg.Message = $"{tipoMensagem.ItemArray[3].ToString()}";
                                     msg.StCode = 200;
                                 }
                             }
@@ -120,7 +123,7 @@ namespace SAP.SAPERPConnect.RFCs
                         {
                             dtList.Add(func.Imports[0].ToTable().ToADOTable());
                         }
-                        
+
                         msg.Message = "Consulta não retornou valor, por favor, verifique os parâmentros passados como filtro.";
                         msg.Table = null;
                         msg.StCode = 200;
