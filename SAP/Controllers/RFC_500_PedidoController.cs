@@ -464,15 +464,6 @@ namespace SAP.Controllers
         /// * EDATU                     - Data de Remessa Desejada para o Item Ex.: YYYYMMDD
         /// * KWMENG                    - Quantidade de Venda
         /// * YPPO                      - Valor Unitário do Produto
-        /// * YPR0                      - Percentual Unitário do Lista Preço (Pricing)
-        /// * YDRE                      - Percentual Unitário do Politica Região
-        /// * YDCA                      - Percentual Unitário do Politica Canal
-        /// * YDFP                      - Percentual Unitário do Politica Famil.Prod.
-        /// * YDIM                      - Percentual Unitário do Politica Imposto
-        /// * YDCP                      - Valor Unitário do Politica Campanha
-        /// * YDNI                      - Percentual Valor Unitário do Politica Nivel
-        /// * YDXP                      - Valor Unitário do Fator de expedição
-        /// * YDNA                      - Valor Unitário do Politica Nivel
         /// * TXT_VENDAS_MATERIAL       - Texto Item Venda Material
         /// * TXT_NOTA_ITEM             - Texto Item Nota
         /// * TXT_REMESSA               - Texto Item Remessa
@@ -524,16 +515,6 @@ namespace SAP.Controllers
         ///           "LGORT": "ACAB",
         ///           "EDATU": "20191016",
         ///           "KWMENG": "3,000",
-        ///           "YPPO": "0,00",
-        ///           "YPR0": "0,00",
-        ///           "YDRE": "0,00",
-        ///           "YDCA": "0,00",
-        ///           "YDFP": "0,00",
-        ///           "YDIM": "0,00",
-        ///           "YDCP": "0,00",
-        ///           "YDNI": "0,00",
-        ///           "YDXP": "0,00",
-        ///           "YDNA": "0,00",
         ///           "TXT_VENDAS_MATERIAL": "",
         ///           "TXT_NOTA_ITEM": "",
         ///           "TXT_REMESSA": "",
@@ -578,6 +559,30 @@ namespace SAP.Controllers
         {
 
             #region DOCUMETAÇÃO RFCS
+
+            // OBS.: Quando o pricing resolver voltar com este ajustes será necessário copiar as informações abaixo para o documentação do SWAGGER acima.
+
+            /// * YPR0                      - Percentual Unitário do Lista Preço (Pricing)
+            /// * YDRE                      - Percentual Unitário do Politica Região
+            /// * YDCA                      - Percentual Unitário do Politica Canal
+            /// * YDFP                      - Percentual Unitário do Politica Famil.Prod.
+            /// * YDIM                      - Percentual Unitário do Politica Imposto
+            /// * YDCP                      - Valor Unitário do Politica Campanha
+            /// * YDNI                      - Percentual Valor Unitário do Politica Nivel
+            /// * YDXP                      - Valor Unitário do Fator de expedição
+            /// * YDNA                      - Valor Unitário do Politica Nivel
+
+            ///           "YPPO": "0,00",
+            ///           "YPR0": "0,00",
+            ///           "YDRE": "0,00",
+            ///           "YDCA": "0,00",
+            ///           "YDFP": "0,00",
+            ///           "YDIM": "0,00",
+            ///           "YDCP": "0,00",
+            ///           "YDNI": "0,00",
+            ///           "YDXP": "0,00",
+            ///           "YDNA": "0,00",
+            ///           
 
             //ZSDFV_RFC_GET_PEDIDO
             //	I_VBELN			C	I	*

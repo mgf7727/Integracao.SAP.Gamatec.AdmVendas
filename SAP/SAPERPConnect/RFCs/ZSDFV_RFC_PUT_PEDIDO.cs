@@ -85,16 +85,16 @@ namespace SAP.SAPERPConnect.RFCs
                             obj = ValidaJson.DataFildValidate(_Json, $"I_ZSDFV_ITEM_DO_PEDIDO[{i}]", "EDATU", 0, true, ref ErrorMsg); if (obj.Exist) { RFCIten["EDATU"] = obj.FieldValue; }
                             obj = ValidaJson.DataFildValidate(_Json, $"I_ZSDFV_ITEM_DO_PEDIDO[{i}]", "KWMENG", 0, true, ref ErrorMsg); if (obj.Exist) { RFCIten["KWMENG"] = obj.FieldValue; }
                             obj = ValidaJson.DataFildValidate(_Json, $"I_ZSDFV_ITEM_DO_PEDIDO[{i}]", "YPPO", 0, true, ref ErrorMsg); if (obj.Exist) { RFCIten["YPPO"] = obj.FieldValue; }
-                            obj = ValidaJson.DataFildValidate(_Json, $"I_ZSDFV_ITEM_DO_PEDIDO[{i}]", "YPR0", 0, true, ref ErrorMsg); if (obj.Exist) { RFCIten["YPR0"] = obj.FieldValue; }
-                            obj = ValidaJson.DataFildValidate(_Json, $"I_ZSDFV_ITEM_DO_PEDIDO[{i}]", "YDRE", 0, false, ref ErrorMsg); if (obj.Exist) { RFCIten["YDRE"] = obj.FieldValue; }
-                            obj = ValidaJson.DataFildValidate(_Json, $"I_ZSDFV_ITEM_DO_PEDIDO[{i}]", "YDCA", 0, false, ref ErrorMsg); if (obj.Exist) { RFCIten["YDCA"] = obj.FieldValue; }
-                            obj = ValidaJson.DataFildValidate(_Json, $"I_ZSDFV_ITEM_DO_PEDIDO[{i}]", "YDFP", 0, false, ref ErrorMsg); if (obj.Exist) { RFCIten["YDFP"] = obj.FieldValue; }
-                            obj = ValidaJson.DataFildValidate(_Json, $"I_ZSDFV_ITEM_DO_PEDIDO[{i}]", "YDIM", 0, false, ref ErrorMsg); if (obj.Exist) { RFCIten["YDIM"] = obj.FieldValue; }
-                            obj = ValidaJson.DataFildValidate(_Json, $"I_ZSDFV_ITEM_DO_PEDIDO[{i}]", "YDCP", 0, false, ref ErrorMsg); if (obj.Exist) { RFCIten["YDCP"] = obj.FieldValue; }
-                            obj = ValidaJson.DataFildValidate(_Json, $"I_ZSDFV_ITEM_DO_PEDIDO[{i}]", "YDNI", 0, false, ref ErrorMsg); if (obj.Exist) { RFCIten["YDNI"] = obj.FieldValue; }
-                            obj = ValidaJson.DataFildValidate(_Json, $"I_ZSDFV_ITEM_DO_PEDIDO[{i}]", "YDXP", 0, false, ref ErrorMsg); if (obj.Exist) { RFCIten["YDXP"] = obj.FieldValue; }
-                            obj = ValidaJson.DataFildValidate(_Json, $"I_ZSDFV_ITEM_DO_PEDIDO[{i}]", "YDNA", 0, false, ref ErrorMsg); if (obj.Exist) { RFCIten["YDNA"] = obj.FieldValue; }
-                            obj = ValidaJson.DataFildValidate(_Json, $"I_ZSDFV_ITEM_DO_PEDIDO[{i}]", "TXT_VENDAS_MATERIAL", 0, false, ref ErrorMsg); if (obj.Exist) { RFCIten["TXT_VENDAS_MATERIAL"] = obj.FieldValue; }
+                            //obj = ValidaJson.DataFildValidate(_Json, $"I_ZSDFV_ITEM_DO_PEDIDO[{i}]", "YPR0", 0, true, ref ErrorMsg); if (obj.Exist) { RFCIten["YPR0"] = obj.FieldValue; }
+                            //obj = ValidaJson.DataFildValidate(_Json, $"I_ZSDFV_ITEM_DO_PEDIDO[{i}]", "YDRE", 0, false, ref ErrorMsg); if (obj.Exist) { RFCIten["YDRE"] = obj.FieldValue; }
+                            //obj = ValidaJson.DataFildValidate(_Json, $"I_ZSDFV_ITEM_DO_PEDIDO[{i}]", "YDCA", 0, false, ref ErrorMsg); if (obj.Exist) { RFCIten["YDCA"] = obj.FieldValue; }
+                            //obj = ValidaJson.DataFildValidate(_Json, $"I_ZSDFV_ITEM_DO_PEDIDO[{i}]", "YDFP", 0, false, ref ErrorMsg); if (obj.Exist) { RFCIten["YDFP"] = obj.FieldValue; }
+                            //obj = ValidaJson.DataFildValidate(_Json, $"I_ZSDFV_ITEM_DO_PEDIDO[{i}]", "YDIM", 0, false, ref ErrorMsg); if (obj.Exist) { RFCIten["YDIM"] = obj.FieldValue; }
+                            //obj = ValidaJson.DataFildValidate(_Json, $"I_ZSDFV_ITEM_DO_PEDIDO[{i}]", "YDCP", 0, false, ref ErrorMsg); if (obj.Exist) { RFCIten["YDCP"] = obj.FieldValue; }
+                            //obj = ValidaJson.DataFildValidate(_Json, $"I_ZSDFV_ITEM_DO_PEDIDO[{i}]", "YDNI", 0, false, ref ErrorMsg); if (obj.Exist) { RFCIten["YDNI"] = obj.FieldValue; }
+                            //obj = ValidaJson.DataFildValidate(_Json, $"I_ZSDFV_ITEM_DO_PEDIDO[{i}]", "YDXP", 0, false, ref ErrorMsg); if (obj.Exist) { RFCIten["YDXP"] = obj.FieldValue; }
+                            //obj = ValidaJson.DataFildValidate(_Json, $"I_ZSDFV_ITEM_DO_PEDIDO[{i}]", "YDNA", 0, false, ref ErrorMsg); if (obj.Exist) { RFCIten["YDNA"] = obj.FieldValue; }
+                            //obj = ValidaJson.DataFildValidate(_Json, $"I_ZSDFV_ITEM_DO_PEDIDO[{i}]", "TXT_VENDAS_MATERIAL", 0, false, ref ErrorMsg); if (obj.Exist) { RFCIten["TXT_VENDAS_MATERIAL"] = obj.FieldValue; }
                             obj = ValidaJson.DataFildValidate(_Json, $"I_ZSDFV_ITEM_DO_PEDIDO[{i}]", "TXT_NOTA_ITEM", 0, false, ref ErrorMsg); if (obj.Exist) { RFCIten["TXT_NOTA_ITEM"] = obj.FieldValue; }
                             obj = ValidaJson.DataFildValidate(_Json, $"I_ZSDFV_ITEM_DO_PEDIDO[{i}]", "TXT_REMESSA", 0, false, ref ErrorMsg); if (obj.Exist) { RFCIten["TXT_REMESSA"] = obj.FieldValue; }
                             obj = ValidaJson.DataFildValidate(_Json, $"I_ZSDFV_ITEM_DO_PEDIDO[{i}]", "TXT_PEDIDO", 0, false, ref ErrorMsg); if (obj.Exist) { RFCIten["TXT_PEDIDO"] = obj.FieldValue; }
