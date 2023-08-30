@@ -27,8 +27,8 @@ namespace SAP.Controllers
         ///| IZVAL_ATE      | Validade Até                      | DATS  | 8         | 0         | 
         ///| IZMVA_SEM_FRETE| MVA do produto                    | DEC	| 6         | 2         | 
         ///| IZMVA_COM_FRETE| MVA do Frete                      | DEC	| 6	        | 2         |
-        ///| IZALIQ_ICMS    | Alíquota ICMS                     | DEC	| 4	        | 2         |
-        ///| IZALIQ_FECOEP  | Alíquota FECOEP                   | DEC	| 4	        | 2         |
+        ///| IZALIQ_ICMS    | Alíquota ICMS                     | DEC	| 6	        | 2         |
+        ///| IZALIQ_FECOEP  | Alíquota FECOEP                   | DEC	| 6	        | 2         |
         ///| IZ_NDEDICMS    | Não deduz ICMS normal             | CHAR	| 1	        | 0         |
         ///| IICMSBASER     | Redução ICMS p/sub.fiscal(em %)   | DEC	| 6	        | 2         |
         /// 

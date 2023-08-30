@@ -13,7 +13,7 @@ namespace SAP.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-   // [Authorize(Roles = "Administrator,System")]
+    [Authorize(Roles = "Administrator,System")]
     public class RFC_500_PedidoController : ControllerBase
     {
         #region GET -- ZSDFV_RFC_GET_PEDIDO --> LÊ PEDIDO DO SAP
@@ -515,6 +515,7 @@ namespace SAP.Controllers
         ///           "LGORT": "ACAB",
         ///           "EDATU": "20191016",
         ///           "KWMENG": "3,000",
+        ///           "YPPO": "37,35",
         ///           "TXT_VENDAS_MATERIAL": "",
         ///           "TXT_NOTA_ITEM": "",
         ///           "TXT_REMESSA": "",

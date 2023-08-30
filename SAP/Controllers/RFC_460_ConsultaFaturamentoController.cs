@@ -62,6 +62,8 @@ namespace SAP.Controllers
         /// * VTWEG           - Canal de distribuição
         /// * VKBUR           - Escritório de vendas
         /// * DOCNUM          - Documento Nota fiscal
+        /// * CFOP            - CFOP                          	             
+        /// * BASE_CALC_ST    - Base de cálculo ICMS ST      	             
         /// 
         ///  Exemplo:
         ///

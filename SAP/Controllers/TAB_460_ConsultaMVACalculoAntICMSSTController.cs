@@ -28,10 +28,11 @@ namespace SAP.Controllers
         ///| ZVAL_ATE       | Validade Até                                                  | DATS	| 8	        | 0         |
         ///| ZMVA_SEM_FRETE | MVA do produto                                                | DEC	| 6	        | 2         |
         ///| ZMVA_COM_FRETE | MVA do Frete                                                  | DEC	| 6	        | 2         |
-        ///| ZALIQ_ICMS     | Alíquota ICMS                                                 | DEC	| 4	        | 2         |
-        ///| ZALIQ_FECOEP   | Alíquota FECOEP                                               | DEC	| 4	        | 2         |
+        ///| ZALIQ_ICMS     | Alíquota ICMS                                                 | DEC	| 6	        | 2         |
+        ///| ZALIQ_FECOEP   | Alíquota FECOEP                                               | DEC	| 6	        | 2         |
         ///| Z_NDEDICMS     | Não deduz ICMS normal                                         | CHAR	| 1	        | 0         |
         ///| ICMSBASER      | Redução ICMS p/sub.fiscal(em %)	                            | DEC	| 6	        | 2         |
+        /// 
         /// 
         /// </remarks>
         /// <returns>A string status</returns>
@@ -66,7 +67,7 @@ namespace SAP.Controllers
                 Fields.Add("ZALIQ_FECOEP");
                 Fields.Add("Z_NDEDICMS");
                 Fields.Add("ICMSBASER");
-
+             
 
 
                 //Filters
