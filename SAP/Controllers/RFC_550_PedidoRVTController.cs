@@ -18,65 +18,42 @@ namespace SAP.Controllers
         /// *** CRIA PEDIDO DO TIPO ZREP NO SAP ***
         /// </summary>
         /// <remarks>
-        /// Detalhe da estrutura de dados
-        ///
+        /// 
+        ///  Descrição dos campos do JSON 
+        ///  
+        /// * VTWEG              - CanalDistribuicao
+        /// * WERKS              - Centro
+        /// * BUKRS              - Empresa
+        /// * KUNNR              - Código Cliente
+        /// * ZTERM              - Condição de pagamento
+        /// * KUNNR_R            - Recebedor da mercadoria
+        /// * SPART              - Setor de atividade
+        /// * AUART              - Tipo de ordem
+        /// * BSTDK              - Data do pedido do cliente
+        /// * DATA_PEDIDO_CONV   - Data do pedido do cliente
+        /// * VDATU              - Data remessa desejada
+        /// * DATA_REMESS_CONV   - Data remessa desejada
+        /// * TXT_TEXTO          - Texto cabeçalho nota fiscal
+        /// * TXT_ID_NOTA        - Texto item nota fiscal
+        /// * VKORG              - Organização de vendas
+        /// * VKGRP              - Equipe de vendas
+        /// * VKBUR              - Escritório de vendas
+        /// * INCO1              - Incoterms 1
+        /// * AUGRU              - Motivo da ordem
+        /// * BSTNK              - Número do pedido do cliente
+        /// * INCO2              - Incoterms parte 2
+        /// * POSNR              - Item da ordem de vendas
+        /// * MATNR              - código do material
+        /// * EDATU              - Data desejada da remessa
+        /// * DATA_REMESS_CONV   - Data desejada da remessa
+        /// * WERKS              - Centro
+        /// * KWMENG             - Quantidade
+        /// * ZD07               - Desconto especial
+        /// 
+        /// 
+        /// Segue abaixo os elementos do JSON que deverão ser enviados no endpoint
         /// 
         ///  Exemplo:
-        ///       
-        /// Campos para entrada(CABEÇALHO) - I_ZSDFV_PEDIDO
-        /// 
-        /// 
-        /// * IHREZ                     - Código do Pedido da Gamatec
-        /// * KUNNR                     - Código do Cliente
-        /// * WERKS                     - Centro
-        /// * AUART                     - Código do Tipo de Ordem
-        /// * VTWEG                     - Código do Canal de Distribuição
-        /// * VKORG                     - Organização de vendas
-        /// * SPART                     - Código do Setor de Atividade
-        /// * VKGRP                     - Código da Equipe de vendas
-        /// * VDATU                     - Data de Remessa Desejada para o Pedido Ex.: YYYYMMDD
-        /// * INCO1                     - Incoterms parte 1
-        /// * INCO2                     - Nome da Cidade de Frete(campo aberto)
-        /// * ZTERM                     - Código da Condição de Pagamento
-        /// * AUGRU                     - Motivo da ordem(motivo da operação)
-        /// * AUTLF                     - Informa se é Fornecimento Completo(S/N)
-        /// * LIFSK                     - Bloqueio/Remessa do Cliente
-        /// * FAKSK                     - Bloqueio tipos de doc.faturamento - documento SD
-        /// * BSTNK                     - Número do Pedido do Cliente
-        /// * BSTDK                     - Data do Pedido do Cliente
-        /// * LEAD                      - Observação Lead
-        /// * TXT_TEXTO                 - Observação do Cabeçalho da Nota
-        /// * TXT_ID_NOTA               - Observação da Nota
-        /// * TXT_CARREGAMENTO          - Observação da Ordem de Carregamento
-        /// * VSBED		                - Condição de expedição
-        /// * KTEXT                     - Texto com informações da logistica  
-        /// * ATUALIZ_REPR              - Atualiza representante no cadstro do cliente se = "X"  . Se o valor do campo VKGRP for diferente do informado no cadastro do cliente, preencher o campo ATUALIZ_REPR com X, caso contrário deixar em branco.
-        /// * BUKRS_VF                  - Empresa
-        /// * DATA_PEDIDO_CONV          - Data do pedido  
-        /// * DATA_REMESS_CONV          - Data convertida do pedido
-        /// * VKBUR                     - Escritorio de vendas
-        /// * BSTNK                     - Número do Pedido do Cliente			
-        /// * INCO2                     - Nome da Cidade de Frete (campo aberto)			
-        /// 
-        /// 
-        /// Campos para entrada (ITEM) - I_ZSDFV_ITEM_DO_PEDIDO
-        /// 
-        /// * POSNR                     - Item do documento de vendas
-        /// * MATNR                     - Código do Produto (Material)
-        /// * WERKS                     - Centro
-        /// * LGORT                     - Deposito
-        /// * EDATU                     - Data de Remessa Desejada para o Item Ex.: YYYYMMDD
-        /// * KWMENG                    - Quantidade de Venda
-        /// * TXT_VENDAS_MATERIAL       - Texto Item Venda Material
-        /// * TXT_NOTA_ITEM             - Texto Item Nota
-        /// * TXT_REMESSA               - Texto Item Remessa
-        /// * TXT_PEDIDO                - Texto Item Pedido
-        /// * TXT_PRODUCAO              - Texto Item Produção
-        /// * TXT_ITEM_NOTA_FISCAL      - Texto Item Nota Fiscal
-        /// * ACAO                      - I-Inclusão
-        /// 
-        ///  Exemplo:
-        ///
         ///     
         ///  PUT / Body
         /// 
@@ -257,75 +234,41 @@ namespace SAP.Controllers
         /// *** CRIA PEDIDO DO TIPO ZCSN NO SAP ***
         /// </summary>
         /// <remarks>
-        /// Detalhe da estrutura de dados
-        ///
+        ///  Descrição dos campos do JSON 
+        /// 
+        /// * VBELN              - Número ordem de vendas - SAP
+        /// * IHREZ              - Núemro ordem de vendas - Gamatec
+        /// * VTWEG              - Canal de distribuição
+        /// * WERKS              - Centro
+        /// * BUKRS              - Empresa
+        /// * KUNNR              - Cliente
+        /// * ZTERM              - Condição de pagamento
+        /// * KUNNR_R            - Recebedor da mercadoria
+        /// * SPART              - Setor de atividade
+        /// * AUART              - Tipo da ordem de vendas
+        /// * BSTDK              - Data do pedido do cliente
+        /// * DATA_CONV          - Data do pedido do cliente
+        /// * INCO2              - Incoterms parte 2
+        /// * BSTNK              - Número do pedido do cliente
+        /// * TXT_TEXTO          - Texto cabeçalho nota fiscal
+        /// * TXT_ID_NOTA        - Texto item da nota fiscal
+        /// * VKORG              - Organização de vendas
+        /// * VKGRP              - Equipe de vendas
+        /// * VKBUR              - Escritório de vendas
+        /// * INCO1              - Incoterms parte 1
+        /// * AUGRU              - Motivo da ordem
+        /// * FKDAT              - Data do faturamento
+        /// * DATA_FATUR_CONV    - Data do faturamento
+        /// * VBELN              - Número documento de vendas
+        /// * POSNR              - Item da ordem de vendas
+        /// * MATNR              - Material
+        /// * WERKS              - Centro
+        /// * ZMENG              - Quantidade
+        /// * ZPR2               - Valor unitário
+        ///       
+        /// Segue abaixo os elementos do JSON que deverão ser enviados no endpoint
         /// 
         ///  Exemplo:
-        ///       
-        /// Campos para entrada(CABEÇALHO) - I_ZSDFV_PEDIDO
-        /// 
-        /// 
-        /// * IHREZ                     - Código do Pedido da Gamatec
-        /// BUKRS_VF - Empresa
-        /// KUNNR_R - Código do Cliente
-        /// 
-        /// 
-        /// 
-        /// * KUNNR                     - Código do Cliente
-        /// * WERKS                     - Centro
-        /// * AUART                     - Código do Tipo de Ordem
-        /// * VTWEG                     - Código do Canal de Distribuição
-        /// * VKORG                     - Organização de vendas
-        /// * SPART                     - Código do Setor de Atividade
-        /// * VKGRP                     - Código da Equipe de vendas
-        /// * VDATU                     - Data de Remessa Desejada para o Pedido Ex.: YYYYMMDD
-        /// * INCO1                     - Incoterms parte 1
-        /// * INCO2                     - Nome da Cidade de Frete(campo aberto)
-        /// * ZTERM                     - Código da Condição de Pagamento
-        /// * AUGRU                     - Motivo da ordem(motivo da operação)
-        /// * AUTLF                     - Informa se é Fornecimento Completo(S/N)
-        /// * LIFSK                     - Bloqueio/Remessa do Cliente
-        /// * FAKSK                     - Bloqueio tipos de doc.faturamento - documento SD
-        /// * BSTNK                     - Número do Pedido do Cliente
-        /// * BSTDK                     - Data do Pedido do Cliente
-        /// * DATA_PEDIDO_CONV          - Data do Pedido do Cliente
-        /// 
-        /// * LEAD                      - Observação Lead
-        /// * TXT_TEXTO                 - Observação do Cabeçalho da Nota
-        /// * TXT_ID_NOTA               - Observação da Nota
-        /// * TXT_CARREGAMENTO          - Observação da Ordem de Carregamento
-        /// * VSBED		                - Condição de expedição
-        /// * KTEXT                     - Texto com informações da logistica  
-        /// * ATUALIZ_REPR              - Atualiza representante no cadstro do cliente se = "X"  . Se o valor do campo VKGRP for diferente do informado no cadastro do cliente, preencher o campo ATUALIZ_REPR com X, caso contrário deixar em branco.
-        ///       
-        /// Campos para entrada (ITEM) - I_ZSDFV_ITEM_DO_PEDIDO
-        /// 
-        /// * POSNR                     - Item do documento de vendas
-        /// * MATNR                     - Código do Produto (Material)
-        /// * WERKS                     - Centro
-        /// * LGORT                     - Deposito
-        /// * EDATU                     - Data de Remessa Desejada para o Item Ex.: YYYYMMDD
-        /// * KWMENG                    - Quantidade de Venda
-        /// * YPPO                      - Valor Unitário do Produto
-        /// * YPR0                      - Percentual Unitário do Lista Preço (Pricing)
-        /// * YDRE                      - Percentual Unitário do Politica Região
-        /// * YDCA                      - Percentual Unitário do Politica Canal
-        /// * YDFP                      - Percentual Unitário do Politica Famil.Prod.
-        /// * YDIM                      - Percentual Unitário do Politica Imposto
-        /// * YDCP                      - Valor Unitário do Politica Campanha
-        /// * YDNI                      - Percentual Valor Unitário do Politica Nivel
-        /// * YDXP                      - Valor Unitário do Fator de expedição
-        /// * YDNA                      - Valor Unitário do Politica Nivel
-        /// * TXT_VENDAS_MATERIAL       - Texto Item Venda Material
-        /// * TXT_NOTA_ITEM             - Texto Item Nota
-        /// * TXT_REMESSA               - Texto Item Remessa
-        /// * TXT_PEDIDO                - Texto Item Pedido
-        /// * TXT_PRODUCAO              - Texto Item Produção
-        /// * TXT_ITEM_NOTA_FISCAL      - Texto Item Nota Fiscal
-        /// * ACAO                      - I-Inclusão
-        /// 
-        ///  Exemplo:
-        ///
         ///     
         ///  PUT / Body
         ///  
