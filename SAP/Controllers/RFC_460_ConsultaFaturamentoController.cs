@@ -64,6 +64,8 @@ namespace SAP.Controllers
         /// * DOCNUM          - Documento Nota fiscal
         /// * CFOP            - CFOP                          	             
         /// * BASE_CALC_ST    - Base de cálculo ICMS ST      	             
+        /// * BASE_CALC_ICMS  - Base de cálculo ICMS      	             
+        /// * ALIQ_ICMS       - Alíquota ICMS      	             
         /// 
         ///  Exemplo:
         ///
@@ -94,7 +96,7 @@ namespace SAP.Controllers
         [HttpPost("{I_BUKRS}")]
         public IActionResult PostRFCCliente(string I_BUKRS, MODEL_ZSDFV_RFC_FATURAMENTO _JsonRecebidoPostAPI)
         {
-            if (I_BUKRS != _JsonRecebidoPostAPI.BUKRS)
+            if (I_BUKRS.ToUpper() != _JsonRecebidoPostAPI.BUKRS.ToUpper())
             {
                 return BadRequest();
             }

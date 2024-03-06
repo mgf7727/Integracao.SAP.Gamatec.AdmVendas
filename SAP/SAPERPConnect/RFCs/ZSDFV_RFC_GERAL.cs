@@ -62,7 +62,7 @@ namespace SAP.SAPERPConnect.RFCs
                     }
                     #endregion
 
-                    #region RegionName  //parâmetros 
+                    #region Parâmetros 
                     if (Parametro_Todos_Campos != null)
                     {
                         //parâmetros 
