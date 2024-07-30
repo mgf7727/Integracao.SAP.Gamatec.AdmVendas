@@ -65,7 +65,7 @@ namespace SAP.Controllers
         /// * CFOP            - CFOP                          	             
         /// * BASE_CALC_ST    - Base de cálculo ICMS ST      	             
         /// * BASE_CALC_ICMS  - Base de cálculo ICMS      	             
-        /// * ALIQ_ICMS       - Alíquota ICMS      	             
+        /// * ALIQ_ICMS       - Alíquota ICMS    	             
         /// 
         ///  Exemplo:
         ///
