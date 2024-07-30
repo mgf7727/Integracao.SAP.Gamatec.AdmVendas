@@ -13,7 +13,7 @@ using System.IdentityModel.Tokens.Jwt;
 using System.Linq;
 using System.Security.Claims;
 using System.Text;
-using static SAP.Model.Users;
+using static SAP.Model.Users; 
 
 namespace SAP.Controllers
 {
