@@ -44,7 +44,7 @@ namespace SAP.Controllers
 
                 //Filters
                 List<string> Filters = new List<string>();
-                //  Filters.Add("BUKRS LIKE 'BM2%'");
+                 Filters.Add("BUTXT <> 'NÃO USAR'");
                 //  Filters.Add("OR BUKRS LIKE 'BM3%'");         
 
                 var returnAPI = SAP.SAPERPConnect.Tables.SAPReadTableGeneral.Get_Table_General(TableName, Fields, Filters);

@@ -46,7 +46,7 @@ namespace SAP
             {
                 c.SwaggerDoc("v1", new OpenApiInfo
                 {
-                    Title = "APIs apontando para o ambiente " + vg.Ambiente.Replace("_", " "),
+                    Title = $"APIs integração ambiente { vg.Ambiente.Replace("_", " ").Replace("SAP","") } - SAP S/4 HANA",
                     Version = "v1",
                     Description = "![Eternit](https://raw.githubusercontent.com/M7A7-TECNOLOGIA/IMAGENS/main/LogoEternitPequeno.jpg)   APIs responsaveis pela leitura de tabelas e chamadas RFC no **SAP**, estas APIs serão consumidas pelo produto **GAMATEC**",
                     Contact = new OpenApiContact

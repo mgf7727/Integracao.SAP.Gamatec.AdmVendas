@@ -51,7 +51,7 @@ namespace SAP.Controllers
 
                 if (returnAPI.Message != null)
                 {
-                   return StatusCode(returnAPI.StCode, returnAPI.Message);
+                    return StatusCode(returnAPI.StCode, returnAPI.Message);
                 }
 
                 string retornojson = JsonConvert.SerializeObject(returnAPI.Table[0]);
@@ -62,8 +62,8 @@ namespace SAP.Controllers
             catch (Exception e)
             {
                 string x = e.Message;
-                return StatusCode(500, "Falha de comunicação! Por favor, tente mais tarde."); 
-            }          
+                return StatusCode(500, "Falha de comunicação! Por favor, tente mais tarde.");
+            }
         }
     }
 }
