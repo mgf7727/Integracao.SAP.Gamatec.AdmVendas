@@ -68,10 +68,12 @@ namespace SAP.Controllers
         /// * CTLPC         - Administração de crédito: classe de risco
         /// * CRBLB         - Código: Bloqueio resultante da gestão de crédito ?
         /// * RPMKR         - Mercado regional 
+        /// * WAERS         - Moeda
+        /// * INDTYP        - Setor industrial
         /// 
         /// </remarks>
         /// <param name="I_BUKRS">Código da Empresa Ex.: BM20</param> 
-        /// <param name="I_KUNNR">Número do cliente Ex.: 34212</param> 
+        /// <param name="I_KUNNR">Número do cliente Ex.: 0000019622</param> 
         /// <returns>A string status</returns>
         /// <response code="200">Success</response>
         /// <response code="400">Data not valid</response>
@@ -185,6 +187,8 @@ namespace SAP.Controllers
         /// * TRANSPZONE    - Zona de Transporte
         /// * GBDAT	        - Data de Nascimento
         /// * NAME1	        - Nome 1
+        /// * WAERS         - Moeda
+        /// * INDTYP        - Setor industrial
         /// 
         /// LEGENDA: 
         ///  * [CHAVE] - É um campo obrigatório e não pode é modificavel
@@ -195,7 +199,7 @@ namespace SAP.Controllers
         ///     {
         ///       "I_ZSDFV_CLIENTE": [
         ///         {
-        ///          "KUNNR": "0000034212",
+        ///          "KUNNR": "0000019622",
         ///          "VKORG": "RELE", 
         ///          "VTWEG": "01",
         ///          "SPART": "01",
@@ -207,12 +211,12 @@ namespace SAP.Controllers
         ///          "ORT01": "RIO DE JANEIRO",
         ///          "MC_STREET": "AV SANTA CRUZ",
         ///          "STCD3": "76071675",
-        ///          "TELF1": "21 3338 7020-...",
+        ///          "TELF1": "2133387020",
         ///          "EMAIL_CONTATO": "nfe.realengo@chatuba.com.br",
         ///          "NOME": "FORNECEDORA CHATUBA DE NILOPOLIS LT",
         ///          "SORTL": "CHATUBA",
         ///          "REGIO": "RJ",
-        ///          "TAXJURCODE": "RJ23304557",
+        ///          "TAXJURCODE": "RJ13304557",
         ///          "PSTLZ": "21710-231",
         ///          "ORT02": "REALENGO",
         ///          "HOUSE_NUM1": "1301",
@@ -222,12 +226,14 @@ namespace SAP.Controllers
         ///          "COUNTRY": "BR",
         ///          "TRANSPZONE": "0000000000",
         ///          "GBDAT": "00.00.0000",
-        ///          "NAME1": ""
+        ///          "NAME1": "",
+        ///          "WAERS": "BRL",
+        ///          "INDTYP": "01"
         ///         }
         ///       ]
         ///     }
         /// </remarks>
-        /// <param name="I_KUNNR">Número do cliente Ex.: 34212</param> 
+        /// <param name="I_KUNNR">Número do cliente Ex.: 0000019622</param> 
         /// <returns>A string status</returns>
         /// <response code="200">Success</response>
         /// <response code="400">Data not valid</response>
@@ -365,12 +371,14 @@ namespace SAP.Controllers
         /// * ORT02         - ** Bairro do Endereço Principal do Cliente
         /// * HOUSE_NUM1    - ** Número do Endereço do Cliente
         /// * VWERK         - ** Código do Centro de Distribuição
-        /// TELFX         - Número do Telefone Celular
-        /// EMAIL_NOTA    - E-mail Comercial do Cliente
+        /// * TELFX         - Número do Telefone Celular
+        /// * EMAIL_NOTA    - E-mail Comercial do Cliente
         /// * COUNTRY       - ** País
         /// * TRANSPZONE    - ** Zona de Transporte
-        /// GBDAT	        - Data de Nascimento
-        /// NAME1	        - Nome 1    
+        /// * GBDAT	        - Data de Nascimento
+        /// * NAME1	        - Nome 1    
+        /// * WAERS         - Moeda
+        /// * INDTYP        - Setor industrial
         /// 
         /// LEGENDA: 
         ///  * [CHAVE] - É um campo obrigatório e não pode é modificavel
@@ -388,7 +396,7 @@ namespace SAP.Controllers
         ///                 "VKORG": "RELE", 
         ///                 "VTWEG": "01",
         ///                 "SPART": "01",
-        ///                 "CNPJ": "29911559000821",
+        ///                 "CNPJ": "92006719000158",
         ///                 "CPF": "",
         ///                 "BZIRK": "20000",
         ///                 "STKZN": "",
@@ -405,12 +413,12 @@ namespace SAP.Controllers
         ///                 "ORT01": "RIO DE JANEIRO",
         ///                 "MC_STREET": "AV SANTA CRUZ",
         ///                 "STCD3": "76071675",
-        ///                 "TELF1": "21 3338 7020",
+        ///                 "TELF1": "2133387020",
         ///                 "EMAIL_CONTATO": "nfe.realengo@chatuba.com.br",
         ///                 "NOME": "FORNECEDORA CHATUBA DE NILOPOLIS LT",
         ///                 "SORTL": "CHATUBA",
         ///                 "REGIO": "RJ",
-        ///                 "TAXJURCODE": "RJ23304557",
+        ///                 "TAXJURCODE": "RJ13304557",
         ///                 "PSTLZ": "21710-231",
         ///                 "ORT02": "REALENGO",
         ///                 "HOUSE_NUM1": "1301",
@@ -420,7 +428,9 @@ namespace SAP.Controllers
         ///                 "COUNTRY": "BR",
         ///                 "TRANSPZONE": "0000000000",
         ///                 "GBDAT": "00.00.0000",
-        ///                 "NAME1": ""
+        ///                 "NAME1": "",
+        ///                 "WAERS": "BRL",
+        ///                 "INDTYP": ""
         ///             }
         ///         ]
         ///     }

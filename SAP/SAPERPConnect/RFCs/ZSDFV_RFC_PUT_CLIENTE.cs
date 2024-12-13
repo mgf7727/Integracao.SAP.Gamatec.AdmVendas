@@ -71,6 +71,8 @@ namespace SAP.SAPERPConnect.RFCs
                     obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_CLIENTE[0]", "KTONR", 0, false, ref ErrorMsg); if (obj.Exist) { RFCHeader["KTONR"] = obj.FieldValue; } 
                     obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_CLIENTE[0]", "STKZN", 0, false, ref ErrorMsg); if (obj.Exist) { RFCHeader["STKZN"] = obj.FieldValue; }
                     obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_CLIENTE[0]", "GBDAT", 0, false, ref ErrorMsg); if (obj.Exist) { RFCHeader["GBDAT"] = obj.FieldValue; }
+                    obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_CLIENTE[0]", "WAERS", 0, false, ref ErrorMsg); if (obj.Exist) { RFCHeader["WAERS"] = obj.FieldValue; }
+                    obj = ValidaJson.DataFildValidate(_Json, "I_ZSDFV_CLIENTE[0]", "INDTYP", 0, false, ref ErrorMsg); if (obj.Exist) { RFCHeader["INDTYP"] = obj.FieldValue; }
                     #endregion
 
                     #region VERIFICA CAMPOS OBRIGATÓRIOS
