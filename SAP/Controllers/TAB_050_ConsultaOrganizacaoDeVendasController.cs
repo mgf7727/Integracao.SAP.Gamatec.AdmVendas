@@ -77,7 +77,7 @@ namespace SAP.Controllers
 
                 //Filters
                 List<string> Filters2 = new List<string>();
-                Filters2.Add("SPRAS = 'PT'");      
+                Filters2.Add("SPRAS = 'P'");      
 
                 returnAPI = SAP.SAPERPConnect.Tables.SAPReadTableGeneral.Get_Table_General(TableName2, Fields2, Filters2);
 
