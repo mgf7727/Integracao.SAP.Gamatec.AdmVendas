@@ -70,6 +70,7 @@ namespace SAP.Controllers
         /// * RPMKR         - Mercado regional 
         /// * WAERS         - Moeda
         /// * INDTYP        - Setor industrial
+        /// * ICMSTAXPAY    - Contribuinte ICMS [ 01 = Contribuinte ICMS (informar IE dest). , 02 = Contribuinte isento IE Cad. ICMS, 09 = Não Contribuinte (S/N IE Cad.Cont.ICMS) ou Vazio ] 
         /// 
         /// </remarks>
         /// <param name="I_BUKRS">Código da Empresa Ex.: BM20</param> 
@@ -189,6 +190,7 @@ namespace SAP.Controllers
         /// * NAME1	        - Nome 1
         /// * WAERS         - Moeda
         /// * INDTYP        - Setor industrial
+        /// * ICMSTAXPAY    - Contribuinte ICMS [ 01 = Contribuinte ICMS (informar IE dest). , 02 = Contribuinte isento IE Cad. ICMS, 09 = Não Contribuinte (S/N IE Cad.Cont.ICMS) ou Vazio ] 
         /// 
         /// LEGENDA: 
         ///  * [CHAVE] - É um campo obrigatório e não pode é modificavel
@@ -228,7 +230,8 @@ namespace SAP.Controllers
         ///          "GBDAT": "00.00.0000",
         ///          "NAME1": "",
         ///          "WAERS": "BRL",
-        ///          "INDTYP": "01"
+        ///          "INDTYP": "01",
+        ///          "ICMSTAXPAY": ""
         ///         }
         ///       ]
         ///     }
@@ -379,6 +382,7 @@ namespace SAP.Controllers
         /// * NAME1	        - Nome 1    
         /// * WAERS         - Moeda
         /// * INDTYP        - Setor industrial
+        /// * ICMSTAXPAY    - Contribuinte ICMS [ 01 = Contribuinte ICMS (informar IE dest). , 02 = Contribuinte isento IE Cad. ICMS, 09 = Não Contribuinte (S/N IE Cad.Cont.ICMS) ou Vazio ] 
         /// 
         /// LEGENDA: 
         ///  * [CHAVE] - É um campo obrigatório e não pode é modificavel
@@ -430,7 +434,8 @@ namespace SAP.Controllers
         ///                 "GBDAT": "00.00.0000",
         ///                 "NAME1": "",
         ///                 "WAERS": "BRL",
-        ///                 "INDTYP": ""
+        ///                 "INDTYP": "",
+        ///                 "ICMSTAXPAY": ""
         ///             }
         ///         ]
         ///     }
