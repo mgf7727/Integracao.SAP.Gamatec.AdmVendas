@@ -59,8 +59,7 @@ namespace SAP.Controllers
         /// <response code="401">Unauthorized</response>
         /// <response code="403">Prohibited</response>
         /// <response code="500">Internal Server Error</response>       
-        [HttpGet("{I_KUNNR}, {I_KKBER}")]
-        //[HttpGet]
+        [HttpGet("{I_KUNNR},{I_KKBER}")]
         public IActionResult GetRFCCliente(string I_KUNNR, string I_KKBER) //, MODEL_ZSDFV_RFC_GET_PEDIDO _JsonRecebidoPostAPI)
         {
             try
