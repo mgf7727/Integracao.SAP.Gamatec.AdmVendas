@@ -10,7 +10,7 @@ namespace SAP.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize(Roles = "Administrator,System")]
+ //   [Authorize(Roles = "Administrator,System")]
     public class TAB_170_ConsultaGrupoDeSubstituicaoFiscalDoCliente_ICMS_STController : ControllerBase
     {
         /// <summary>

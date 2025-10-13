@@ -1,5 +1,4 @@
 ﻿using ERPConnect;
-using Humanizer.Localisation;
 using Microsoft.CodeAnalysis.Differencing;
 using Newtonsoft.Json.Linq;
 using SAP.Model;
@@ -10,7 +9,6 @@ using System.Drawing;
 using System.Linq;
 using System.Threading.Tasks;
 using static System.Net.Mime.MediaTypeNames;
-using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace SAP.SAPERPConnect.RFCs
 {
@@ -85,6 +83,7 @@ namespace SAP.SAPERPConnect.RFCs
                             obj = ValidaJson.DataFildValidate(_Json, $"I_ZSDFV_ITEM_DO_PEDIDO[{i}]", "WERKS", 0, true, ref ErrorMsg); if (obj.Exist) { RFCIten["WERKS"] = obj.FieldValue; }
                             obj = ValidaJson.DataFildValidate(_Json, $"I_ZSDFV_ITEM_DO_PEDIDO[{i}]", "KWMENG", 0, true, ref ErrorMsg); if (obj.Exist) { RFCIten["KWMENG"] = obj.FieldValue; }
                             obj = ValidaJson.DataFildValidate(_Json, $"I_ZSDFV_ITEM_DO_PEDIDO[{i}]", "ZD07", 0, true, ref ErrorMsg); if (obj.Exist) { RFCIten["ZD07"] = obj.FieldValue; }
+                            obj = ValidaJson.DataFildValidate(_Json, $"I_ZSDFV_ITEM_DO_PEDIDO[{i}]", "ZPR0", 0, true, ref ErrorMsg); if (obj.Exist) { RFCIten["ZD07"] = obj.FieldValue; }
                         }
                     }
                     #endregion

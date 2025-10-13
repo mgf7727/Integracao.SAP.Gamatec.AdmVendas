@@ -1,19 +1,25 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Build.Tasks.Deployment.Bootstrapper;
+using Microsoft.VisualStudio.Web.CodeGenerators.Mvc.Templates.BlazorIdentity.Pages.Manage;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using SAP.Model;
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Data;
+using System.Drawing;
 using System.Net.Mime;
+using System.Security.Cryptography;
 using static SAP.Helpers.ConvertStringToJson;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace SAP.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize(Roles = "Administrator,System")]
+   [Authorize(Roles = "Administrator,System")]
     public class RFC_500_PedidoController : ControllerBase
     {
         #region GET -- ZSDFV_RFC_GET_PEDIDO --> LÊ PEDIDO DO SAP
@@ -456,21 +462,44 @@ namespace SAP.Controllers
         /// * ATUALIZ_REPR              - Atualiza representante no cadstro do cliente se = "X"  . Se o valor do campo VKGRP for diferente do informado no cadastro do cliente, preencher o campo ATUALIZ_REPR com X, caso contrário deixar em branco.
         ///       
         /// Campos para entrada (ITEM) - I_ZSDFV_ITEM_DO_PEDIDO
-        /// 
-        /// * POSNR                     - Item do documento de vendas
-        /// * MATNR                     - Código do Produto (Material)
-        /// * WERKS                     - Centro
-        /// * LGORT                     - Deposito
-        /// * EDATU                     - Data de Remessa Desejada para o Item Ex.: YYYYMMDD
-        /// * KWMENG                    - Quantidade de Venda
-        /// * YPPO                      - Valor Unitário do Produto
-        /// * TXT_VENDAS_MATERIAL       - Texto Item Venda Material
-        /// * TXT_NOTA_ITEM             - Texto Item Nota
-        /// * TXT_REMESSA               - Texto Item Remessa
-        /// * TXT_PEDIDO                - Texto Item Pedido
-        /// * TXT_PRODUCAO              - Texto Item Produção
-        /// * TXT_ITEM_NOTA_FISCAL      - Texto Item Nota Fiscal
-        /// * ACAO                      - I-Inclusão
+        ///    
+        /// * POSNR                 -  Item do documento de vendas
+        /// * MATNR                 -  Código do Produto(Material)
+        /// * EDATU                 -  Data de Remessa Desejada para o Item
+        /// * WERKS                 -  Centro
+        /// * LGORT                 -  Deposito
+        /// * KWMENG                -  Quantidade de Venda
+        /// * YPPO                  -  Valor Unitário do Produto
+        /// * YPR0                  -  Percentual Unitário do Lista Preço (Pricing); se não informado, zero
+        /// * YDRE                  -  Percentual Unitário do Politica Região; se não informado, zero
+        /// * YDCA                  -  Percentual Unitário do Politica Canal; se não informado, zero
+        /// * YDFP                  -  Percentual Unitário do Politica Famil.Prod.; se não informado, zero
+        /// * YDIM                  -  Percentual Unitário do Politica Imposto; se não informado, zero
+        /// * YDCP                  -  Valor Unitário do Politica Campanha; se não informado, zero
+        /// * YDNI                  -  Percentual Valor Unitário do Politica Nivel; se não informado, zero
+        /// * YDXP                  -  Valor Unitário do Fator de expedição; se não informado, zero
+        /// * YDNA                  -  Valor Unitário do Politica Nivel; se não informado, zero
+        /// * YPAL                  -  (novo item da segunda lista, descrição não informada)    
+        /// * TXT_VENDAS_MATERIAL   -  Texto Item Venda Material
+        /// * TXT_NOTA_ITEM         -  Texto Item Nota
+        /// * TXT_REMESSA           -  Texto Item Remessa
+        /// * TXT_PEDIDO            -  Texto Item Pedido
+        /// * TXT_PRODUCAO          -  Texto Item Produção
+        /// * TXT_ITEM_NOTA_FISCAL  -  Texto Item Nota Fiscal
+        /// * LPRIO                 -  Prioridade de remessa
+        /// * LFSTA                 -  Status de Remessa
+        /// * DESC_LFSTA            -  Descrição Status de Remessa
+        /// * LIFSP                 -  Bloqueio de remessa divisão
+        /// * DESC_LIFSP            -  Descrição Bloqueio de remessa divisão
+        /// * ABGRU                 -  Motivo de recusa p/cotações e ordens
+        /// * DESC_ABGRU            -  Descrição Motivo de recusa p/cotações e ordens
+        /// * NTGEW                 -  Peso Liquido
+        /// * BRGEW                 -  Peso Bruto
+        /// * GEWEI                 -  Unidade de Peso
+        /// * VALOR_LIQUIDO         -  Condition que esta lendo na price YPNF
+        /// * PERC_COMISSAO         -  Percentual Comissão
+        /// * VALOR_COMISSAO        -  Valor comissão
+        /// * ACAO                  - I-Inclusão
         /// 
         ///  Exemplo:
         ///

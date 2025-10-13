@@ -14,7 +14,7 @@ namespace SAP.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize(Roles = "Administrator,System")]
+ [Authorize(Roles = "Administrator,System")]
     public class RFC_530_RelatorioDeComissaoRepresentantesController : ControllerBase
     {
         #region GET -- ZSDFV_RFC_RELAT_COMISSAO --> LÊ PEDIDO DO SAP

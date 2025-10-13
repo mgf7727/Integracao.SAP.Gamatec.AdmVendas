@@ -7,7 +7,7 @@ namespace SAP.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize(Roles = "Administrator,System")]
+  [Authorize(Roles = "Administrator,System")]
     public class TAB_320_ConsultaCondicaoPagamentoOrgOVController : ControllerBase
     {
         /// <summary>

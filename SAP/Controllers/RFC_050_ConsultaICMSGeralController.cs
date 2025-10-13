@@ -11,7 +11,7 @@ namespace SAP.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize(Roles = "Administrator,System")]
+   [Authorize(Roles = "Administrator,System")]
     public class RFC_050_ConsultaICMSGeralController : ControllerBase
     {
         /// <summary>

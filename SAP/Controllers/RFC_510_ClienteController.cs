@@ -13,7 +13,7 @@ namespace SAP.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize(Roles = "Administrator,System")]
+ [Authorize(Roles = "Administrator,System")]
     public class RFC_510_ClienteController : ControllerBase
     {
         #region GET -- ZSDFV_RFC_GET_CLIENTE --> LÊ CLIENTE DO SAP
