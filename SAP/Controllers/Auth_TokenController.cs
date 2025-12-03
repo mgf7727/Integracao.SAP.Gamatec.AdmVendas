@@ -48,7 +48,7 @@ namespace SAP.Controllers
         ///     POST / Body
         ///     {
         ///       "userName": "string",
-        ///       "password": "string",
+        ///       "password": "string"
         ///     }
         /// 
         /// ## RESPONSE/RESPOSTA

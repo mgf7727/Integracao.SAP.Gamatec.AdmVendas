@@ -19,7 +19,7 @@ namespace SAP.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-   [Authorize(Roles = "Administrator,System")]
+    [Authorize(Roles = "Administrator,System")]
     public class RFC_500_PedidoController : ControllerBase
     {
         #region GET -- ZSDFV_RFC_GET_PEDIDO --> LÊ PEDIDO DO SAP
@@ -131,7 +131,7 @@ namespace SAP.Controllers
         /// <response code="500">Internal Server Error</response>       
         //[HttpGet("{I_VBELN}")]
         [HttpGet]
-        public IActionResult GetRFCCliente(string I_VBELN, string I_IHREZ) //, MODEL_ZSDFV_RFC_GET_PEDIDO _JsonRecebidoPostAPI)
+        public IActionResult GetRFCCliente(string? I_VBELN, string? I_IHREZ) //, MODEL_ZSDFV_RFC_GET_PEDIDO _JsonRecebidoPostAPI)
         {
             try
             {
