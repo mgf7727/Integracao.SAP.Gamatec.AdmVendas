@@ -714,8 +714,8 @@ GAMATEC → POST /api/RFC_500_Pedido
 | ---- | ----- |
 | **Projeto** | `SAP.Tests/SAP.Tests.csproj` |
 | **Framework** | xUnit 2.9.3 + .NET 8.0 |
-| **Total de testes** | 15 |
-| **Cobertura** | `ValidaJson` (7 testes) + `ConvertStringToJson` (8 testes) |
+| **Total de testes** | 54 |
+| **Cobertura** | `ValidaJson` (7) + `ConvertStringToJson` (8) + `OBJReturn` (6) + `RFCMap/RFCCampoValor` (6) + `LogApi/User/AppSettings` (9) + `Modelos SAP` (8) + `IntegrationDBContext` (6) |
 | **Status** | ✅ Todos passando |
 
 ### 14.2 Estrutura Atual
@@ -727,8 +727,13 @@ SAP.Tests/
 │   │   └── ConvertStringToJsonTests.cs
 │   ├── Validators/                # Testes de ValidaJson (7 testes)
 │   │   └── ValidaJsonTests.cs
-│   └── Models/                    # [Futuro] Testes de modelos
-├── Integration/                   # [Futuro] Testes de integração
+│   └── Models/                    # Testes de modelos (29 testes)
+│       ├── OBJReturnTests.cs      #   OBJReturn (6 testes)
+│       ├── RFCModelsTests.cs      #   RFCMap + RFCCampoValor (6 testes)
+│       ├── InfraModelTests.cs     #   LogApi + User + AppSettings (9 testes)
+│       └── SAPDomainModelTests.cs #   Modelos de domínio SAP (8 testes)
+├── Integration/                   # Testes de integração
+│   ├── IntegrationDBContextTests.cs # CRUD LogApi com EF Core InMemory (6 testes)
 │   ├── Controllers/               # [Futuro] Testes de endpoints
 │   └── SAPConnect/                # [Futuro] Testes de conexão SAP (mock)
 └── SAP.Tests.csproj
@@ -789,6 +794,8 @@ SAP.Tests/
 | 2025-07-10 | `6032836` | `docs` | Adição das regras pétreas 2.9 (testes obrigatórios) e 2.10 (planejamento antes da execução) |
 | 2025-07-10 | `8b94c5d` | `docs` | Atualiza hash do commit 6032836 no histórico |
 | 2025-07-10 | `8673d87` | `test` | BACKLOG-003: cria projeto SAP.Tests com 15 testes unitários (ValidaJson + ConvertStringToJson) |
+| 2025-07-10 | `beb6bf6` | `docs` | Atualiza hash do commit 8673d87 no histórico |
+| 2025-07-10 | — | `test` | Expande SAP.Tests de 15 para 54 testes: modelos, DTOs SAP, DataAnnotations e CRUD LogApi (EF InMemory) |
 
 ---
 
@@ -883,5 +890,5 @@ dotnet run --project SAP/SAP.csproj
 
 ---
 
-> 📅 **Última atualização**: 2025-07-10 — BACKLOG-003 concluído: projeto SAP.Tests criado com 15 testes unitários.
-> 🔄 **Versão do context.md**: 1.4.0
+> 📅 **Última atualização**: 2025-07-10 — Expansão do SAP.Tests para 54 testes cobrindo modelos, DTOs e integração com EF Core.
+> 🔄 **Versão do context.md**: 1.5.0
