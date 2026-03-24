@@ -788,7 +788,7 @@ SAP.Tests/
 | 2025-07-10 | `ac4f986` | `docs` | Criação de backlog.md, adr.md, seguranca.md e contribuicao.md — estrutura completa de governança do projeto |
 | 2025-07-10 | `6032836` | `docs` | Adição das regras pétreas 2.9 (testes obrigatórios) e 2.10 (planejamento antes da execução) |
 | 2025-07-10 | `8b94c5d` | `docs` | Atualiza hash do commit 6032836 no histórico |
-| 2025-07-10 | — | `test` | BACKLOG-003: cria projeto SAP.Tests com 15 testes unitários (ValidaJson + ConvertStringToJson) |
+| 2025-07-10 | `8673d87` | `test` | BACKLOG-003: cria projeto SAP.Tests com 15 testes unitários (ValidaJson + ConvertStringToJson) |
 
 ---
 
