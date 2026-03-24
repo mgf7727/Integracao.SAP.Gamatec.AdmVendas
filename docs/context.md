@@ -795,7 +795,7 @@ SAP.Tests/
 | 2025-07-10 | `8b94c5d` | `docs` | Atualiza hash do commit 6032836 no histórico |
 | 2025-07-10 | `8673d87` | `test` | BACKLOG-003: cria projeto SAP.Tests com 15 testes unitários (ValidaJson + ConvertStringToJson) |
 | 2025-07-10 | `beb6bf6` | `docs` | Atualiza hash do commit 8673d87 no histórico |
-| 2025-07-10 | — | `test` | Expande SAP.Tests de 15 para 54 testes: modelos, DTOs SAP, DataAnnotations e CRUD LogApi (EF InMemory) |
+| 2025-07-10 | `5bcf747` | `test` | Expande SAP.Tests de 15 para 54 testes: modelos, DTOs SAP, DataAnnotations e CRUD LogApi (EF InMemory) |
 
 ---
 
