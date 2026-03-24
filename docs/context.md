@@ -798,7 +798,7 @@ SAP.Tests/
 | 2025-07-10 | `5bcf747` | `test` | Expande SAP.Tests de 15 para 54 testes: modelos, DTOs SAP, DataAnnotations e CRUD LogApi (EF InMemory) |
 | 2025-07-10 | `3c3bebf` | `docs` | Atualiza hash do commit 5bcf747 no histórico |
 | 2025-07-10 | `3e27b8a` | `chore` | Renomeia solução de Integracao.SAP.sln para Integracao.SAP.Gamatec.AdmVendas.sln |
-| 2025-07-11 | `pendente` | `chore` | Migra repositório remoto de Integracao.SAP para Integracao.SAP.Gamatec.AdmVendas |
+| 2025-07-11 | `ec7b250` | `chore` | Migra repositório remoto de Integracao.SAP para Integracao.SAP.Gamatec.AdmVendas |
 
 ---
 
