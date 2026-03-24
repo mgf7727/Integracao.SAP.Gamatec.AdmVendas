@@ -769,7 +769,7 @@ Integracao.SAP/
 | 2025-07-10 | `09ffe4a` | `docs` | Criação da pasta /docs e arquivo context.md com documentação completa da solução |
 | 2025-07-10 | `60a212a` | `docs` | Adição das regras pétreas: Git obrigatório (local+remoto), documentação viva auto-atualizada e segurança do processo |
 | 2025-07-10 | `ac4f986` | `docs` | Criação de backlog.md, adr.md, seguranca.md e contribuicao.md — estrutura completa de governança do projeto |
-| 2025-07-10 | — | `docs` | Adição das regras pétreas 2.9 (testes obrigatórios) e 2.10 (planejamento antes da execução) |
+| 2025-07-10 | `6032836` | `docs` | Adição das regras pétreas 2.9 (testes obrigatórios) e 2.10 (planejamento antes da execução) |
 
 ---
 
