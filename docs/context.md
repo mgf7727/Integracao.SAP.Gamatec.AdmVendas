@@ -124,6 +124,45 @@ Formato: `tipo(escopo): descrição`
 - **Sempre documentar endpoints** com XML comments e Swagger annotations
 - **Sempre logar operações** na tabela `LogApi`
 
+### 2.6 Regras de Versionamento e Git (Imutáveis)
+
+> 🔒 **Estas regras são OBRIGATÓRIAS e devem ser seguidas em TODA sessão de trabalho.**
+
+| # | Regra | Descrição |
+| - | ----- | --------- |
+| 1 | **Commit obrigatório** | Toda sessão que crie ou modifique código/documentação **DEVE** terminar com commit local E push remoto para o GitHub. Nunca deixar alterações apenas locais. |
+| 2 | **Push sempre após commit** | O commit local **DEVE** ser seguido de `git push origin <branch>` imediatamente. Código não sincronizado com o remoto é considerado trabalho perdido. |
+| 3 | **Formato de commit** | Sempre usar o padrão semântico: `tipo(escopo): descrição em português com acento` (ver seção 2.4). |
+| 4 | **Mensagem de commit para o usuário** | Ao finalizar a sessão, a LLM **DEVE** fornecer a mensagem de commit formatada para o usuário colar no Git Changes do Visual Studio. |
+| 5 | **Aviso de fim de sessão** | A LLM **DEVE** avisar explicitamente que a sessão foi finalizada antes de apresentar a mensagem de commit. |
+
+### 2.7 Regras de Documentação Viva (Imutáveis)
+
+> 📝 **A documentação NUNCA pode ficar desatualizada. É um artefato vivo.**
+
+| # | Regra | Descrição |
+| - | ----- | --------- |
+| 1 | **Auto-atualização obrigatória** | Qualquer alteração em código, arquitetura, dependências, endpoints, modelos ou configurações **DEVE** ser refletida imediatamente neste arquivo `context.md`. Documentação desatualizada é considerada um **bug crítico**. |
+| 2 | **Histórico de commits** | A Seção 16 (Histórico de Commits) **DEVE** ser atualizada a cada commit com: data, hash resumido, tipo e descrição. |
+| 3 | **Pendências atualizadas** | A Seção 15 (Pendências e Melhorias) **DEVE** refletir o estado real do projeto. Itens concluídos devem ser marcados como `✅ Concluído` com a data. |
+| 4 | **Versão do context.md** | O campo `Versão do context.md` no rodapé **DEVE** ser incrementado a cada alteração neste arquivo (SemVer: MAJOR.MINOR.PATCH). |
+| 5 | **Data de atualização** | O campo `Última atualização` no rodapé **DEVE** conter a data/hora da última modificação no fuso de Brasília. |
+| 6 | **Fonte única de verdade** | Este arquivo é a **fonte única de verdade** sobre a solução. Qualquer LLM que leia este arquivo **DEVE** conseguir reconstruir o entendimento completo do estado atual do projeto, incluindo pendências, melhorias e decisões técnicas. |
+
+### 2.8 Regras de Segurança do Processo (Imutáveis)
+
+> 🛡️ **Garantias mínimas de segurança, qualidade e rastreabilidade.**
+
+| # | Regra | Descrição |
+| - | ----- | --------- |
+| 1 | **Build obrigatório** | Antes de qualquer commit, o projeto **DEVE** compilar com sucesso (`dotnet build` sem erros). Nunca commitar código que não compila. |
+| 2 | **Testes antes de commit** | Quando existirem testes no projeto, eles **DEVEM** passar antes de qualquer commit. Nunca commitar com testes falhando. |
+| 3 | **Sem dados sensíveis no repositório** | Credenciais, senhas, tokens, chaves de API e connection strings de produção **NUNCA** devem ser commitados. Usar User Secrets, variáveis de ambiente ou Azure Key Vault. |
+| 4 | **Revisão antes de alterar** | Antes de modificar qualquer arquivo, a LLM **DEVE** ler o conteúdo atual do arquivo para entender o contexto e evitar regressões. |
+| 5 | **Alterações mínimas** | Fazer apenas as modificações necessárias para atingir o objetivo. Não refatorar código que não está no escopo da tarefa sem aprovação explícita do usuário. |
+| 6 | **Rastreabilidade** | Toda alteração deve ser rastreável: commit semântico → histórico no context.md → código fonte. Deve ser possível entender o "porquê" de cada mudança. |
+| 7 | **Backup mental** | Ao iniciar uma nova sessão, a LLM **DEVE** ler `docs/context.md` para restaurar o contexto completo do projeto. Este arquivo é a "memória persistente" entre sessões. |
+
 ---
 
 ## 3. Arquitetura e Estrutura do Projeto
@@ -695,7 +734,8 @@ Integracao.SAP/
 
 | Data | Hash | Tipo | Descrição |
 | ---- | ---- | ---- | --------- |
-| <!-- DATA --> | <!-- HASH --> | `docs` | Criação da pasta /docs e arquivo context.md com documentação completa da solução |
+| 2025-07-10 | `09ffe4a` | `docs` | Criação da pasta /docs e arquivo context.md com documentação completa da solução |
+| 2025-07-10 | — | `docs` | Adição das regras pétreas: Git obrigatório (local+remoto), documentação viva auto-atualizada e segurança do processo |
 
 ---
 
@@ -743,19 +783,47 @@ dotnet run --project SAP/SAP.csproj
 
 ## 🤖 Instruções para LLMs
 
-> **Ao ler este arquivo, qualquer LLM deve:**
->
-> 1. **Respeitar todas as Regras Pétreas** (Seção 2) — são imutáveis
-> 2. **Usar a nomenclatura correta** — identificadores sem acento, textos com acento
-> 3. **Seguir os padrões de código** existentes (Seção 5)
-> 4. **Atualizar este arquivo** quando fizer alterações significativas na solução
-> 5. **Registrar commits** na Seção 16 com formato semântico
-> 6. **Consultar a Seção 15** para priorizar trabalho
-> 7. **Manter a documentação** em português do Brasil
-> 8. **Ao finalizar uma sessão**, fornecer a mensagem de commit semântica para o usuário colar no Git Changes do Visual Studio
-> 9. **Sempre avisar** que a sessão foi finalizada e apresentar a mensagem de commit
+> **Este bloco define o comportamento OBRIGATÓRIO de qualquer LLM ao trabalhar com esta solução.**
+
+### Ao Iniciar uma Sessão
+
+1. **Ler `docs/context.md` PRIMEIRO** — Este arquivo é a memória persistente. Restaure todo o contexto antes de qualquer ação.
+2. **Verificar o estado das pendências** (Seção 15) — Saber o que está pendente, em progresso e concluído.
+3. **Verificar o último commit** (Seção 16) — Entender o que foi feito na sessão anterior.
+4. **Confirmar o branch ativo** — Trabalhar sempre no branch correto.
+
+### Durante a Sessão
+
+5. **Respeitar TODAS as Regras Pétreas** (Seção 2) — São imutáveis, incluindo as seções 2.6, 2.7 e 2.8.
+6. **Usar a nomenclatura correta** — Identificadores SEM acento, textos COM acento (Seção 2.3).
+7. **Seguir os padrões de código** existentes (Seção 5) — Não inventar padrões novos.
+8. **Ler antes de alterar** — Sempre usar `get_file` antes de editar qualquer arquivo.
+9. **Build obrigatório** — Verificar que o projeto compila antes de considerar a tarefa concluída.
+10. **Atualizar `context.md` em tempo real** — Qualquer alteração significativa deve ser refletida imediatamente neste arquivo.
+
+### Ao Finalizar a Sessão
+
+11. **Atualizar Seção 15** — Marcar itens concluídos, adicionar novos se necessário.
+12. **Atualizar Seção 16** — Registrar o commit com data, hash, tipo e descrição.
+13. **Incrementar versão** — Atualizar `Versão do context.md` no rodapé.
+14. **Atualizar data** — Atualizar `Última atualização` no rodapé com data/hora de Brasília.
+15. **Commit + Push** — Executar `git add`, `git commit` (semântico) e `git push origin <branch>`.
+16. **Avisar o usuário** — Informar explicitamente: _"✅ Sessão finalizada."_
+17. **Fornecer mensagem de commit** — Apresentar a mensagem formatada para o usuário colar no Git Changes do Visual Studio.
+
+### Regras de Ouro para LLMs
+
+| # | Regra |
+| - | ----- |
+| 🧠 | **Este arquivo É a memória.** Se não está aqui, não aconteceu. |
+| 📝 | **Documentação desatualizada = bug crítico.** Trate com a mesma urgência. |
+| 🔒 | **Nunca commitar sem build bem-sucedido.** |
+| 🔄 | **Nunca deixar alterações apenas locais.** Push é obrigatório. |
+| 🛡️ | **Nunca expor credenciais.** Nem em exemplos, nem em comentários. |
+| 🎯 | **Alterações mínimas.** Não refatorar fora do escopo sem aprovação. |
+| 🇧🇷 | **Tudo em português do Brasil.** Código, docs, commits, mensagens. |
 
 ---
 
-> 📅 **Última atualização**: Gerado automaticamente na criação inicial da documentação.
-> 🔄 **Versão do context.md**: 1.0.0
+> 📅 **Última atualização**: 2025-07-10 — Adição das regras imutáveis de Git, documentação viva e segurança do processo.
+> 🔄 **Versão do context.md**: 1.1.0
