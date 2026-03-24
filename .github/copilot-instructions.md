@@ -24,8 +24,22 @@
 
 - **Nunca** expor credenciais, senhas, tokens ou chaves de API no repositorio
 - **Nunca** commitar codigo que nao compila
+- **Nunca** commitar com testes falhando — fluxo obrigatorio: build > testes > commit > push
 - **Nunca** alterar sem ler o arquivo antes (para evitar regressoes)
 - **Alteracoes minimas**: nao refatorar fora do escopo sem aprovacao do usuario
+
+## Regras de Testes
+
+- **Testes sao obrigatorios**: toda alteracao de codigo DEVE ter testes correspondentes no projeto `SAP.Tests`
+- **Testes antes de commit**: `dotnet build` + `dotnet test` DEVEM passar antes de qualquer commit
+- **Enquanto `SAP.Tests` nao existir**, a primeira tarefa de qualquer sprint de codigo DEVE ser cria-lo (BACKLOG-003)
+
+## Regras de Planejamento
+
+- **Classificar impacto**: antes de agir, classificar como Baixo (1-2 arquivos), Medio (3+ arquivos) ou Alto (estrutural)
+- **Plano obrigatorio**: impacto Medio ou Alto exige plano formal (objetivo, arquivos, riscos, testes, rollback) ANTES de alterar codigo
+- **Aprovacao**: impacto Alto requer aprovacao explicita do usuario antes da execucao
+- **Execucao incremental**: alteracoes de alto impacto devem ser feitas passo a passo com build+teste entre cada passo
 
 ## User Preferences
 

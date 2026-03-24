@@ -163,6 +163,33 @@ Formato: `tipo(escopo): descrição`
 | 6 | **Rastreabilidade** | Toda alteração deve ser rastreável: commit semântico → histórico no context.md → código fonte. Deve ser possível entender o "porquê" de cada mudança. |
 | 7 | **Backup mental** | Ao iniciar uma nova sessão, a LLM **DEVE** ler `docs/context.md` para restaurar o contexto completo do projeto. Este arquivo é a "memória persistente" entre sessões. |
 
+### 2.9 Regras de Testes Obrigatórios (Imutáveis)
+
+> 🧪 **Nenhuma alteração de código pode ser considerada concluída sem testes.**
+
+| # | Regra | Descrição |
+| - | ----- | --------- |
+| 1 | **Testes são obrigatórios** | Toda alteração de código (novo endpoint, refatoração, correção de bug) **DEVE** possuir testes correspondentes no projeto `SAP.Tests`. Código sem teste é considerado **incompleto**. |
+| 2 | **Testes antes de commit** | Todos os testes existentes **DEVEM** passar (`dotnet test` sem falhas) antes de qualquer commit. Commitar com testes falhando é **proibido**. |
+| 3 | **Cobertura mínima** | Novos métodos públicos **DEVEM** ter pelo menos um teste unitário que valide o caminho feliz (sucesso) e um que valide o caminho de erro (falha esperada). |
+| 4 | **Testes de regressão** | Ao corrigir um bug, **DEVE** ser criado um teste que reproduza o cenário do bug antes da correção, garantindo que o problema não retorne. |
+| 5 | **Ordem de execução** | O fluxo obrigatório é: `dotnet build` ✅ → `dotnet test` ✅ → `git commit` → `git push`. Nunca pular a etapa de testes. |
+| 6 | **Projeto de testes** | Enquanto o projeto `SAP.Tests` não existir, a primeira tarefa de qualquer sprint de código **DEVE** ser criá-lo (BACKLOG-003). Nenhuma melhoria de código pode ser iniciada sem o projeto de testes disponível. |
+
+### 2.10 Regras de Planejamento Antes da Execução (Imutáveis)
+
+> 🎯 **Pensar primeiro, agir depois. Alterações estruturais ou de grande impacto exigem plano formal.**
+
+| # | Regra | Descrição |
+| - | ----- | --------- |
+| 1 | **Classificação de impacto** | Antes de iniciar qualquer tarefa, a LLM **DEVE** classificar o impacto: **Baixo** (alteração isolada em 1-2 arquivos), **Médio** (alteração em 3+ arquivos ou nova funcionalidade), **Alto** (alteração estrutural, refatoração de arquitetura, mudança de padrão). |
+| 2 | **Plano obrigatório para impacto Médio/Alto** | Tarefas de impacto Médio ou Alto **DEVEM** ter um plano de ação documentado ANTES de qualquer alteração no código. O plano deve ser apresentado ao usuário para aprovação. |
+| 3 | **Estrutura do plano de ação** | O plano **DEVE** conter: (a) **Objetivo** — o que será feito e por quê; (b) **Arquivos afetados** — lista completa de arquivos que serão criados, modificados ou removidos; (c) **Riscos** — o que pode quebrar; (d) **Testes** — quais testes serão criados/executados para validar; (e) **Rollback** — como reverter caso algo dê errado. |
+| 4 | **Aprovação antes de executar** | Para tarefas de impacto Alto, o plano **DEVE** ser aprovado pelo usuário antes da execução. A LLM **NÃO DEVE** iniciar alterações estruturais sem aprovação explícita. |
+| 5 | **Execução incremental** | Alterações de impacto Alto **DEVEM** ser executadas em passos incrementais: uma mudança por vez, com build + teste entre cada passo. Nunca aplicar todas as mudanças de uma vez. |
+| 6 | **Checkpoint de validação** | Após cada passo incremental: (a) `dotnet build` deve passar; (b) `dotnet test` deve passar; (c) funcionalidades existentes não devem ter regressão. Se qualquer validação falhar, **REVERTER** a última alteração antes de continuar. |
+| 7 | **Documentação do plano executado** | Após conclusão de uma tarefa de impacto Alto, o plano executado **DEVE** ser registrado no `docs/adr.md` como decisão arquitetural para rastreabilidade futura. |
+
 ---
 
 ## 3. Arquitetura e Estrutura do Projeto
@@ -741,7 +768,8 @@ Integracao.SAP/
 | ---- | ---- | ---- | --------- |
 | 2025-07-10 | `09ffe4a` | `docs` | Criação da pasta /docs e arquivo context.md com documentação completa da solução |
 | 2025-07-10 | `60a212a` | `docs` | Adição das regras pétreas: Git obrigatório (local+remoto), documentação viva auto-atualizada e segurança do processo |
-| 2025-07-10 | — | `docs` | Criação de backlog.md, adr.md, seguranca.md e contribuicao.md — estrutura completa de governança do projeto |
+| 2025-07-10 | `ac4f986` | `docs` | Criação de backlog.md, adr.md, seguranca.md e contribuicao.md — estrutura completa de governança do projeto |
+| 2025-07-10 | — | `docs` | Adição das regras pétreas 2.9 (testes obrigatórios) e 2.10 (planejamento antes da execução) |
 
 ---
 
@@ -800,12 +828,15 @@ dotnet run --project SAP/SAP.csproj
 
 ### Durante a Sessão
 
-5. **Respeitar TODAS as Regras Pétreas** (Seção 2) — São imutáveis, incluindo as seções 2.6, 2.7 e 2.8.
+5. **Respeitar TODAS as Regras Pétreas** (Seção 2) — São imutáveis, incluindo as seções 2.6 a 2.10.
 6. **Usar a nomenclatura correta** — Identificadores SEM acento, textos COM acento (Seção 2.3).
 7. **Seguir os padrões de código** existentes (Seção 5) — Não inventar padrões novos.
 8. **Ler antes de alterar** — Sempre usar `get_file` antes de editar qualquer arquivo.
-9. **Build obrigatório** — Verificar que o projeto compila antes de considerar a tarefa concluída.
-10. **Atualizar `context.md` em tempo real** — Qualquer alteração significativa deve ser refletida imediatamente neste arquivo.
+9. **Classificar impacto ANTES de agir** — Baixo/Médio/Alto. Impacto Médio ou Alto exige plano de ação formal (Seção 2.10).
+10. **Plano antes de código** — Para alterações estruturais: documentar objetivo, arquivos afetados, riscos, testes e rollback. Apresentar ao usuário. Só executar após aprovação.
+11. **Execução incremental** — Alterações de alto impacto devem ser feitas passo a passo, com build + teste entre cada passo.
+12. **Build + Testes obrigatórios** — `dotnet build` ✅ → `dotnet test` ✅ antes de considerar qualquer tarefa concluída (Seção 2.9).
+13. **Atualizar `context.md` em tempo real** — Qualquer alteração significativa deve ser refletida imediatamente neste arquivo.
 
 ### Ao Finalizar a Sessão
 
@@ -824,12 +855,14 @@ dotnet run --project SAP/SAP.csproj
 | 🧠 | **Este arquivo É a memória.** Se não está aqui, não aconteceu. |
 | 📝 | **Documentação desatualizada = bug crítico.** Trate com a mesma urgência. |
 | 🔒 | **Nunca commitar sem build bem-sucedido.** |
+| 🧪 | **Nunca commitar sem testes passando.** Build ✅ → Testes ✅ → Commit. |
+| 🎯 | **Pensar antes de agir.** Impacto alto = plano formal → aprovação → execução incremental. |
 | 🔄 | **Nunca deixar alterações apenas locais.** Push é obrigatório. |
 | 🛡️ | **Nunca expor credenciais.** Nem em exemplos, nem em comentários. |
-| 🎯 | **Alterações mínimas.** Não refatorar fora do escopo sem aprovação. |
+| ⚡ | **Alterações mínimas.** Não refatorar fora do escopo sem aprovação. |
 | 🇧🇷 | **Tudo em português do Brasil.** Código, docs, commits, mensagens. |
 
 ---
 
-> 📅 **Última atualização**: 2025-07-10 — Criação da estrutura completa de governança (backlog, ADR, segurança, contribuição).
-> 🔄 **Versão do context.md**: 1.2.0
+> 📅 **Última atualização**: 2025-07-10 — Adição das regras pétreas de testes obrigatórios e planejamento antes da execução.
+> 🔄 **Versão do context.md**: 1.3.0
