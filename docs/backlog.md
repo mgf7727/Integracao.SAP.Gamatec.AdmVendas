@@ -60,15 +60,15 @@
 
 ### BACKLOG-003 🟠 Criar projeto de testes unitários
 
-- **Status**: ⬜ Não iniciado
-- **Arquivo(s)**: Novo projeto `SAP.Tests/SAP.Tests.csproj`
-- **Problema**: A solução não possui nenhum teste automatizado. Qualquer alteração pode introduzir regressões não detectadas.
-- **Solução proposta**: Criar projeto xUnit com testes para `ValidaJson`, `ConvertStringToJson` e modelos. Usar mocks para isolar a camada SAP.
+- **Status**: ✅ Concluído (2025-07-10)
+- **Arquivo(s)**: `SAP.Tests/SAP.Tests.csproj`, `SAP.Tests/Unit/Validators/ValidaJsonTests.cs`, `SAP.Tests/Unit/Helpers/ConvertStringToJsonTests.cs`
+- **Problema**: A solução não possuía nenhum teste automatizado. Qualquer alteração podia introduzir regressões não detectadas.
+- **Solução implementada**: Projeto xUnit (.NET 8.0) criado com 15 testes unitários cobrindo `ValidaJson` (7 testes) e `ConvertStringToJson` (8 testes).
 - **Critérios de aceite**:
-  - [ ] Projeto `SAP.Tests` criado e referenciado na solução
-  - [ ] Mínimo de 10 testes unitários cobrindo `ValidaJson` e `ConvertStringToJson`
-  - [ ] Todos os testes passando
-  - [ ] Build da solução sem erros
+  - [x] Projeto `SAP.Tests` criado e referenciado na solução
+  - [x] Mínimo de 10 testes unitários cobrindo `ValidaJson` e `ConvertStringToJson` (15 criados)
+  - [x] Todos os testes passando
+  - [x] Build da solução sem erros
 - **Esforço estimado**: 4h
 - **Dependências**: Nenhuma
 - **Risco se não feito**: 🟠 Regressões silenciosas em cada alteração

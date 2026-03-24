@@ -241,6 +241,15 @@ Integracao.SAP/
 │   ├── Startup.cs                     # ⚙️ Configuração de serviços e middleware
 │   ├── appsettings.json               # 📋 Configurações por ambiente
 │   └── SAP.csproj                     # 📦 Arquivo de projeto
+├── SAP.Tests/                         # 🧪 Projeto de testes (xUnit)
+│   ├── Unit/                          #     Testes unitários
+│   │   ├── Helpers/                   #     Testes de ConvertStringToJson
+│   │   ├── Validators/                #     Testes de ValidaJson
+│   │   └── Models/                    #     Testes de modelos
+│   ├── Integration/                   #     Testes de integração
+│   │   ├── Controllers/               #     Testes de endpoints
+│   │   └── SAPConnect/                #     Testes de conexão SAP (mock)
+│   └── SAP.Tests.csproj               # 📦 Arquivo de projeto de testes
 └── Integracao.SAP.sln                 # 🏠 Arquivo de solução
 ```
 
@@ -699,22 +708,30 @@ GAMATEC → POST /api/RFC_500_Pedido
 
 ### 14.1 Estado Atual
 
-> ⚠️ **A solução atualmente NÃO possui projeto de testes.**
+> ✅ **Projeto de testes `SAP.Tests` criado e operacional.**
 
-### 14.2 Estrutura Recomendada
+| Dado | Valor |
+| ---- | ----- |
+| **Projeto** | `SAP.Tests/SAP.Tests.csproj` |
+| **Framework** | xUnit 2.9.3 + .NET 8.0 |
+| **Total de testes** | 15 |
+| **Cobertura** | `ValidaJson` (7 testes) + `ConvertStringToJson` (8 testes) |
+| **Status** | ✅ Todos passando |
+
+### 14.2 Estrutura Atual
 
 ```
-Integracao.SAP/
-├── SAP/                        # Projeto principal
-├── SAP.Tests/                  # [A CRIAR] Projeto de testes
-│   ├── Unit/                   # Testes unitários
-│   │   ├── Helpers/            # Testes de ConvertStringToJson
-│   │   ├── Validators/         # Testes de ValidaJson
-│   │   └── Models/             # Testes de modelos
-│   ├── Integration/            # Testes de integração
-│   │   ├── Controllers/        # Testes de endpoints
-│   │   └── SAPConnect/         # Testes de conexão SAP (mock)
-│   └── SAP.Tests.csproj
+SAP.Tests/
+├── Unit/                          # Testes unitários
+│   ├── Helpers/                   # Testes de ConvertStringToJson (8 testes)
+│   │   └── ConvertStringToJsonTests.cs
+│   ├── Validators/                # Testes de ValidaJson (7 testes)
+│   │   └── ValidaJsonTests.cs
+│   └── Models/                    # [Futuro] Testes de modelos
+├── Integration/                   # [Futuro] Testes de integração
+│   ├── Controllers/               # [Futuro] Testes de endpoints
+│   └── SAPConnect/                # [Futuro] Testes de conexão SAP (mock)
+└── SAP.Tests.csproj
 ```
 
 ### 14.3 Prioridades de Teste
@@ -739,7 +756,7 @@ Integracao.SAP/
 | - | ------- | ---------- | --------- | ------ |
 | 1 | BACKLOG-001 | 🔴 Crítica | Credenciais hardcoded em `Auth_TokenController` (usuário/senha fixos) | ⬜ Não iniciado |
 | 2 | BACKLOG-002 | 🔴 Crítica | Credenciais SAP em `appsettings.json` sem criptografia | ⬜ Não iniciado |
-| 3 | BACKLOG-003 | 🟠 Alta | Ausência de projeto de testes unitários | ⬜ Não iniciado |
+| 3 | BACKLOG-003 | 🟠 Alta | Ausência de projeto de testes unitários | ✅ Concluído (2025-07-10) |
 | 4 | BACKLOG-004 | 🟠 Alta | Ausência de tratamento global de exceções (middleware) | ⬜ Não iniciado |
 | 5 | BACKLOG-005 | 🟡 Média | Classe `vg.cs` usa propriedades estáticas (não thread-safe) | ⬜ Não iniciado |
 | 6 | BACKLOG-006 | 🟡 Média | Ausência de Dependency Injection na camada SAP | ⬜ Não iniciado |
@@ -770,6 +787,8 @@ Integracao.SAP/
 | 2025-07-10 | `60a212a` | `docs` | Adição das regras pétreas: Git obrigatório (local+remoto), documentação viva auto-atualizada e segurança do processo |
 | 2025-07-10 | `ac4f986` | `docs` | Criação de backlog.md, adr.md, seguranca.md e contribuicao.md — estrutura completa de governança do projeto |
 | 2025-07-10 | `6032836` | `docs` | Adição das regras pétreas 2.9 (testes obrigatórios) e 2.10 (planejamento antes da execução) |
+| 2025-07-10 | `8b94c5d` | `docs` | Atualiza hash do commit 6032836 no histórico |
+| 2025-07-10 | — | `test` | BACKLOG-003: cria projeto SAP.Tests com 15 testes unitários (ValidaJson + ConvertStringToJson) |
 
 ---
 
@@ -864,5 +883,5 @@ dotnet run --project SAP/SAP.csproj
 
 ---
 
-> 📅 **Última atualização**: 2025-07-10 — Adição das regras pétreas de testes obrigatórios e planejamento antes da execução.
-> 🔄 **Versão do context.md**: 1.3.0
+> 📅 **Última atualização**: 2025-07-10 — BACKLOG-003 concluído: projeto SAP.Tests criado com 15 testes unitários.
+> 🔄 **Versão do context.md**: 1.4.0
