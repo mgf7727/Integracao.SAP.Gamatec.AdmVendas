@@ -170,7 +170,11 @@ Formato: `tipo(escopo): descrição`
 ```
 Integracao.SAP/
 ├── docs/                              # 📚 Documentação do projeto
-│   └── context.md                     # Este arquivo (memória da LLM)
+│   ├── context.md                     # 🧠 Memória principal (fonte única de verdade)
+│   ├── backlog.md                     # 📋 Backlog priorizado de melhorias
+│   ├── adr.md                         # 🏗️ Decisões arquiteturais (ADR)
+│   ├── seguranca.md                   # 🔒 Guia de segurança e vulnerabilidades
+│   └── contribuicao.md                # 📐 Guia de contribuição
 ├── SAP/                               # 🏗️ Projeto principal (Web API)
 │   ├── Controllers/                   # 🎮 Endpoints da API REST
 │   │   ├── Auth_TokenController.cs    #     Autenticação JWT
@@ -698,33 +702,34 @@ Integracao.SAP/
 
 ## 15. Pendências e Melhorias
 
+> 📋 **Detalhes completos, critérios de aceite e estimativas**: consultar [`docs/backlog.md`](backlog.md)
+> 🔒 **Vulnerabilidades de segurança**: consultar [`docs/seguranca.md`](seguranca.md)
+> 🏗️ **Decisões arquiteturais**: consultar [`docs/adr.md`](adr.md)
+
 ### 15.1 Pendências Técnicas (Tech Debt)
 
-| # | Prioridade | Descrição | Status |
-| - | ---------- | --------- | ------ |
-| 1 | 🔴 Alta | Credenciais hardcoded em `Auth_TokenController` (usuário/senha fixos) | Pendente |
-| 2 | 🔴 Alta | Credenciais SAP em `appsettings.json` sem criptografia | Pendente |
-| 3 | 🟡 Média | Classe `vg.cs` usa propriedades estáticas (não thread-safe) | Pendente |
-| 4 | 🟡 Média | Ausência de projeto de testes | Pendente |
-| 5 | 🟡 Média | Ausência de tratamento global de exceções (middleware) | Pendente |
-| 6 | 🟡 Média | Ausência de health checks | Pendente |
-| 7 | 🟢 Baixa | Migrar de `Startup.cs` para minimal API (Program.cs unificado) | Pendente |
-| 8 | 🟢 Baixa | Implementar versionamento de API | Pendente |
-| 9 | 🟢 Baixa | Implementar rate limiting | Pendente |
-| 10 | 🟢 Baixa | Implementar cache para consultas de tabelas | Pendente |
+| # | Backlog | Prioridade | Descrição | Status |
+| - | ------- | ---------- | --------- | ------ |
+| 1 | BACKLOG-001 | 🔴 Crítica | Credenciais hardcoded em `Auth_TokenController` (usuário/senha fixos) | ⬜ Não iniciado |
+| 2 | BACKLOG-002 | 🔴 Crítica | Credenciais SAP em `appsettings.json` sem criptografia | ⬜ Não iniciado |
+| 3 | BACKLOG-003 | 🟠 Alta | Ausência de projeto de testes unitários | ⬜ Não iniciado |
+| 4 | BACKLOG-004 | 🟠 Alta | Ausência de tratamento global de exceções (middleware) | ⬜ Não iniciado |
+| 5 | BACKLOG-005 | 🟡 Média | Classe `vg.cs` usa propriedades estáticas (não thread-safe) | ⬜ Não iniciado |
+| 6 | BACKLOG-006 | 🟡 Média | Ausência de Dependency Injection na camada SAP | ⬜ Não iniciado |
+| 7 | BACKLOG-007 | 🟡 Média | Ausência de health checks | ⬜ Não iniciado |
+| 8 | BACKLOG-008 | 🟢 Baixa | Implementar logging estruturado com Serilog | ⬜ Não iniciado |
+| 9 | BACKLOG-009 | 🟢 Baixa | Implementar Polly para resiliência em chamadas SAP | ⬜ Não iniciado |
+| 10 | BACKLOG-010 | 🟢 Baixa | Implementar versionamento de API | ⬜ Não iniciado |
+| 11 | BACKLOG-011 | 🟢 Baixa | Implementar rate limiting | ⬜ Não iniciado |
+| 12 | BACKLOG-012 | 🟢 Baixa | Implementar cache para consultas de tabelas | ⬜ Não iniciado |
 
-### 15.2 Melhorias Sugeridas
+### 15.2 Roadmap de Sprints
 
-| # | Categoria | Descrição |
-| - | --------- | --------- |
-| 1 | Segurança | Migrar credenciais para Azure Key Vault ou User Secrets |
-| 2 | Arquitetura | Implementar Dependency Injection para conexão SAP |
-| 3 | Arquitetura | Substituir `vg.cs` por `IOptions<SapConfig>` |
-| 4 | Observabilidade | Adicionar Application Insights ou Serilog estruturado |
-| 5 | Resiliência | Implementar Polly para retry em chamadas SAP |
-| 6 | Performance | Adicionar cache Redis para consultas frequentes |
-| 7 | CI/CD | Criar pipeline de build e deploy |
-| 8 | Documentação | Manter `context.md` atualizado a cada sprint |
+| Sprint | Foco | Itens | Esforço |
+| ------ | ---- | ----- | ------- |
+| **Sprint 0** | 🔒 Segurança e Fundação | BACKLOG-001 a 004 | ~11h |
+| **Sprint 1** | 🏗️ Arquitetura e Qualidade | BACKLOG-005 a 007 | ~17h |
+| **Sprint 2** | 📊 Observabilidade e Resiliência | BACKLOG-008 a 012 | ~18h |
 
 ---
 
@@ -735,7 +740,8 @@ Integracao.SAP/
 | Data | Hash | Tipo | Descrição |
 | ---- | ---- | ---- | --------- |
 | 2025-07-10 | `09ffe4a` | `docs` | Criação da pasta /docs e arquivo context.md com documentação completa da solução |
-| 2025-07-10 | — | `docs` | Adição das regras pétreas: Git obrigatório (local+remoto), documentação viva auto-atualizada e segurança do processo |
+| 2025-07-10 | `60a212a` | `docs` | Adição das regras pétreas: Git obrigatório (local+remoto), documentação viva auto-atualizada e segurança do processo |
+| 2025-07-10 | — | `docs` | Criação de backlog.md, adr.md, seguranca.md e contribuicao.md — estrutura completa de governança do projeto |
 
 ---
 
@@ -825,5 +831,5 @@ dotnet run --project SAP/SAP.csproj
 
 ---
 
-> 📅 **Última atualização**: 2025-07-10 — Adição das regras imutáveis de Git, documentação viva e segurança do processo.
-> 🔄 **Versão do context.md**: 1.1.0
+> 📅 **Última atualização**: 2025-07-10 — Criação da estrutura completa de governança (backlog, ADR, segurança, contribuição).
+> 🔄 **Versão do context.md**: 1.2.0

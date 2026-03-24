@@ -1,4 +1,5 @@
-﻿# Copilot Instructions — Integracao SAP
+﻿File: .github\copilot-instructions.md
+# Copilot Instructions — Integracao SAP
 
 ## Contexto da Solucao
 
@@ -29,5 +30,6 @@
 ## User Preferences
 
 - Fluxo de commits: ao final de cada sessao, fornecer a mensagem de commit semantica para o usuario colar no Git Changes do Visual Studio 2026. Sempre avisar que a sessao foi finalizada e apresentar a mensagem de commit.
-- Sempre ler `docs/context.md` ao iniciar uma nova sessao de trabalho
-- Atualizar versao e data do `context.md` a cada modificacao
+- Sempre ler `docs/context.md` ao iniciar uma nova sessao de trabalho para restaurar o contexto completo.
+- Atualizar versao e data do `context.md` a cada modificacao.
+
