@@ -32,8 +32,8 @@
 
 | Campo               | Valor                                                        |
 | ------------------- | ------------------------------------------------------------ |
-| **Nome**            | Integração SAP S/4 HANA                                     |
-| **Solução (.sln)**  | `Integracao.SAP.sln`                                         |
+| **Nome**            | Integração SAP S/4 HANA — GAMATEC Adm. Vendas               |
+| **Solução (.sln)**  | `Integracao.SAP.Gamatec.AdmVendas.sln`                       |
 | **Projeto (.csproj)** | `SAP\SAP.csproj`                                           |
 | **Tipo**            | ASP.NET Core Web API                                         |
 | **Framework**       | .NET 8.0                                                     |
@@ -250,7 +250,7 @@ Integracao.SAP/
 │   │   ├── Controllers/               #     Testes de endpoints
 │   │   └── SAPConnect/                #     Testes de conexão SAP (mock)
 │   └── SAP.Tests.csproj               # 📦 Arquivo de projeto de testes
-└── Integracao.SAP.sln                 # 🏠 Arquivo de solução
+└── Integracao.SAP.Gamatec.AdmVendas.sln # 🏠 Arquivo de solução
 ```
 
 ### Convenção de Nomes dos Controllers
@@ -796,6 +796,8 @@ SAP.Tests/
 | 2025-07-10 | `8673d87` | `test` | BACKLOG-003: cria projeto SAP.Tests com 15 testes unitários (ValidaJson + ConvertStringToJson) |
 | 2025-07-10 | `beb6bf6` | `docs` | Atualiza hash do commit 8673d87 no histórico |
 | 2025-07-10 | `5bcf747` | `test` | Expande SAP.Tests de 15 para 54 testes: modelos, DTOs SAP, DataAnnotations e CRUD LogApi (EF InMemory) |
+| 2025-07-10 | `3c3bebf` | `docs` | Atualiza hash do commit 5bcf747 no histórico |
+| 2025-07-10 | — | `chore` | Renomeia solução de Integracao.SAP.sln para Integracao.SAP.Gamatec.AdmVendas.sln |
 
 ---
 
@@ -890,5 +892,5 @@ dotnet run --project SAP/SAP.csproj
 
 ---
 
-> 📅 **Última atualização**: 2025-07-10 — Expansão do SAP.Tests para 54 testes cobrindo modelos, DTOs e integração com EF Core.
-> 🔄 **Versão do context.md**: 1.5.0
+> 📅 **Última atualização**: 2025-07-10 — Renomeia solução para Integracao.SAP.Gamatec.AdmVendas.sln.
+> 🔄 **Versão do context.md**: 1.6.0
