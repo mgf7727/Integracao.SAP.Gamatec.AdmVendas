@@ -41,7 +41,7 @@
 | **Consumidor**      | Sistema GAMATEC                                              |
 | **Propósito**       | API REST intermediária que conecta o sistema GAMATEC ao SAP S/4 HANA via chamadas RFC e leitura direta de tabelas SAP, utilizando a biblioteca ERPConnect. |
 | **Versão Atual**    | V4.0.01                                                      |
-| **Repositório**     | `https://github.com/mgf7727/Integracao.SAP`                 |
+| **Repositório**     | `https://github.com/mgf7727/Integracao.SAP.Gamatec.AdmVendas` |
 | **Branch Principal**| `master`                                                     |
 | **Responsável**     | Marcelo Fonseca (`marcelo.fonseca@eternit.com.br`)           |
 
@@ -797,7 +797,8 @@ SAP.Tests/
 | 2025-07-10 | `beb6bf6` | `docs` | Atualiza hash do commit 8673d87 no histórico |
 | 2025-07-10 | `5bcf747` | `test` | Expande SAP.Tests de 15 para 54 testes: modelos, DTOs SAP, DataAnnotations e CRUD LogApi (EF InMemory) |
 | 2025-07-10 | `3c3bebf` | `docs` | Atualiza hash do commit 5bcf747 no histórico |
-| 2025-07-10 | — | `chore` | Renomeia solução de Integracao.SAP.sln para Integracao.SAP.Gamatec.AdmVendas.sln |
+| 2025-07-10 | `3e27b8a` | `chore` | Renomeia solução de Integracao.SAP.sln para Integracao.SAP.Gamatec.AdmVendas.sln |
+| 2025-07-11 | `pendente` | `chore` | Migra repositório remoto de Integracao.SAP para Integracao.SAP.Gamatec.AdmVendas |
 
 ---
 
@@ -892,5 +893,5 @@ dotnet run --project SAP/SAP.csproj
 
 ---
 
-> 📅 **Última atualização**: 2025-07-10 — Renomeia solução para Integracao.SAP.Gamatec.AdmVendas.sln.
-> 🔄 **Versão do context.md**: 1.6.0
+> 📅 **Última atualização**: 2025-07-11 — Migra repositório remoto para Integracao.SAP.Gamatec.AdmVendas.
+> 🔄 **Versão do context.md**: 1.7.0
